@@ -2,19 +2,53 @@ const { test, expect } = require('@playwright/test');
 
 test.describe('Portfolio Website Tests', () => {
 
-  test('Home page loads and hero image exists', async ({ page }) => {
+  test('Home page is the bio, with nav and time/location', async ({ page }) => {
     await page.goto('/');
-    
-    // Check title
+
     await expect(page).toHaveTitle('Shane Janney — Portfolio');
-    
-    // Check nav exists and bio is present
-    const bioLink = page.locator('.nav-link', { hasText: 'bio' });
-    await expect(bioLink).toBeVisible();
-    
-    // Check hero image is fully visible
-    const heroImage = page.locator('#heroImage');
-    await expect(heroImage).toBeVisible();
+
+    // The bio is the home page; the header links home first, with no separate bio link
+    await expect(page.locator('.nav-link')).toHaveText(['home', 'creative work', 'contact', 'projects']);
+    await expect(page.locator('.nav-link', { hasText: 'home' })).toHaveAttribute('href', 'index.html');
+    await expect(page.locator('.nav-link', { hasText: 'home' })).toHaveAttribute('aria-current', 'page');
+
+    await expect(page.locator('#metaTime')).toBeVisible();
+    await expect(page.locator('#metaLocation')).toBeVisible();
+    await expect(page.locator('.bio-intro-text')).toBeVisible();
+    await expect(page.locator('.bio-image')).toBeVisible();
+  });
+
+  for (const viewport of [{ width: 1280, height: 720 }, { width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+    test(`Home bio fits one ${viewport.width}x${viewport.height} screen on the beige background`, async ({ page }) => {
+      await page.addInitScript(() => localStorage.setItem('permissionsPrompted', 'false'));
+      await page.setViewportSize(viewport);
+      await page.goto('/');
+
+      const layout = await page.evaluate(() => {
+        const footerTop = document.querySelector('.bio-footer').getBoundingClientRect().top;
+        const lastItem = document.querySelector('.pglang-item:last-child').getBoundingClientRect();
+        const intro = document.querySelector('.bio-intro-text').getBoundingClientRect();
+        return {
+          scrollHeight: document.scrollingElement.scrollHeight,
+          scrollWidth: document.scrollingElement.scrollWidth,
+          footerBottom: document.querySelector('.bio-footer').getBoundingClientRect().bottom,
+          overlapsFooter: lastItem.bottom > footerTop + 1 || intro.bottom > footerTop + 1,
+          background: getComputedStyle(document.body).backgroundColor,
+        };
+      });
+
+      expect(layout.scrollHeight).toBeLessThanOrEqual(viewport.height);
+      expect(layout.scrollWidth).toBeLessThanOrEqual(viewport.width);
+      expect(layout.footerBottom).toBeLessThanOrEqual(viewport.height);
+      expect(layout.overlapsFooter).toBe(false);
+      expect(layout.background).toBe('rgb(253, 251, 247)');
+    });
+  }
+
+  test('Old bio.html links redirect to the home page', async ({ page }) => {
+    await page.goto('/bio.html');
+    await expect(page).toHaveURL(/\/index\.html$/);
+    await expect(page.locator('.bio-intro-text')).toBeVisible();
   });
 
   test('Site uses the animated VHS favicon', async ({ page }) => {
@@ -42,7 +76,7 @@ test.describe('Portfolio Website Tests', () => {
   });
 
   test('Bio page includes the a16z College Fellow experience', async ({ page }) => {
-    await page.goto('/bio.html');
+    await page.goto('/');
 
     const fellowship = page.locator('.pglang-item').filter({ hasText: 'a16z College Fellow' });
     await expect(fellowship).toHaveCount(1);
@@ -56,7 +90,7 @@ test.describe('Portfolio Website Tests', () => {
     // First image shouldn't be lazy
     const firstImage = page.locator('.work-content img').first();
     await expect(firstImage).not.toHaveAttribute('loading', 'lazy');
-    await expect(firstImage).toHaveAttribute('src', /.*\.jpeg/);
+    await expect(firstImage).toHaveAttribute('src', /assets\/images\/web\/.*\.jpg$/);
     
     // Second image should be lazy loaded
     const secondImage = page.locator('.work-content img').nth(1);
@@ -85,15 +119,33 @@ test.describe('Portfolio Website Tests', () => {
     
     const gallery = page.locator('#slawnGallery');
     await expect(gallery).toBeVisible();
-    await expect(page.locator('.slawn-gallery-title')).toHaveText('slawn on w14th street');
-    await expect(page.locator('.slawn-gallery-item')).toHaveCount(20);
+    await expect(page.locator('.slawn-gallery-title')).toHaveText('slawn on w14th');
+    await expect(page.locator('.slawn-hero-intro')).toContainText('saatchi yates');
+
+    // The sculpture cover photo fills the first screen
+    const hero = await page.locator('.slawn-hero-image').evaluate(image => {
+      const rect = image.getBoundingClientRect();
+      return { width: rect.width, height: rect.height, top: rect.top, src: image.getAttribute('src') };
+    });
+    const viewport = page.viewportSize();
+    expect(hero.src).toBe('assets/images/web/slawn-hero.jpg');
+    expect(hero.top).toBe(0);
+    expect(Math.round(hero.width)).toBe(viewport.width);
+    expect(Math.round(hero.height)).toBe(viewport.height);
+
+    // The other 19 photos follow, uncropped, at their natural proportions
+    await expect(page.locator('.slawn-gallery-item')).toHaveCount(19);
+    await expect(page.locator('.slawn-gallery-item img[src*="IMG_1327"]')).toHaveCount(0);
     await expect(page.locator('.slawn-gallery-back')).toHaveText('← back to work');
 
-    const firstThumbnailIsSquare = await page.locator('.slawn-gallery-item').first().evaluate(element => {
-      const rect = element.getBoundingClientRect();
-      return Math.abs(rect.width - rect.height) < 1;
+    const firstThumbnail = page.locator('.slawn-gallery-item img').first();
+    await firstThumbnail.scrollIntoViewIfNeeded();
+    const keepsItsShape = await firstThumbnail.evaluate(async image => {
+      await image.decode();
+      const rect = image.getBoundingClientRect();
+      return Math.abs(rect.width / rect.height - image.naturalWidth / image.naturalHeight) < 0.03;
     });
-    expect(firstThumbnailIsSquare).toBe(true);
+    expect(keepsItsShape).toBe(true);
 
     await page.locator('.slawn-gallery-item').first().click();
     await expect(page.locator('.slawn-lightbox')).toHaveClass(/is-open/);
@@ -105,7 +157,7 @@ test.describe('Portfolio Website Tests', () => {
     await page.goto('/work-detail.html?id=0');
 
     await expect(page.locator('.slawn-gallery')).toBeVisible();
-    await expect(page.locator('.slawn-gallery-item')).toHaveCount(20);
+    await expect(page.locator('.slawn-gallery-item')).toHaveCount(19);
     await expect(page.locator('.slawn-gallery-item').first().locator('img'))
       .toHaveAttribute('loading', 'eager');
 
@@ -127,32 +179,59 @@ test.describe('Portfolio Website Tests', () => {
     await expect(page.locator('.slawn-gallery')).toBeHidden();
   });
 
-  test('Contact page navigation and ReflectiveCard live text sync works', async ({ page }) => {
+  test('Contact page follows the corner layout and sends the form', async ({ page }) => {
+    await page.route('https://formspree.io/**', route => route.fulfill({
+      status: 200, contentType: 'application/json', body: '{"ok":true}'
+    }));
     await page.goto('/contact.html');
 
-    // Check contact title
-    const title = page.locator('.contact-title');
-    await expect(title).toBeVisible();
-    await expect(title).toHaveText('get in touch');
+    await expect(page.locator('.contact-title')).toHaveText('get in touch');
+    await expect(page.locator('.nav-link[aria-current="page"]')).toHaveText('contact');
+    await expect(page.locator('.contact-links a[href="mailto:shanej97809@gmail.com"]')).toBeVisible();
+    await expect(page.locator('.contact-links a[href="https://instagram.com/shane_janney"]')).toBeVisible();
+    await expect(page.locator('a[href*="mrcameraman"]')).toHaveCount(0);
 
-    // Check initial default text on ReflectiveCard
-    const cardName = page.locator('#cardName');
-    const cardEmail = page.locator('#cardEmail');
-    const cardSubject = page.locator('#cardSubject');
+    // One screen, like the rest of the site: big title bottom left, form and links in the right column
+    const layout = await page.evaluate(() => {
+      const box = selector => document.querySelector(selector).getBoundingClientRect();
+      const title = box('.contact-title'), form = box('.contact-form'), links = box('.contact-links');
+      return {
+        scrollHeight: document.scrollingElement.scrollHeight,
+        titleBottomLeft: title.left < innerWidth / 2 && title.bottom > innerHeight * 0.75,
+        formRight: form.left > innerWidth / 2,
+        linksBelowForm: links.top >= form.bottom,
+        titleClearOfForm: title.right <= form.left || title.top >= form.bottom,
+      };
+    });
+    expect(layout.scrollHeight).toBeLessThanOrEqual(page.viewportSize().height);
+    expect(layout).toMatchObject({ titleBottomLeft: true, formRight: true, linksBelowForm: true, titleClearOfForm: true });
 
-    await expect(cardName).toHaveText('YOUR NAME');
-    await expect(cardEmail).toHaveText('YOUR@EMAIL.COM');
-    await expect(cardSubject).toHaveText('PROJECT INQUIRY');
+    // The old reflective card and webcam are gone
+    await expect(page.locator('#reflectiveCard, video')).toHaveCount(0);
+    const background = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    expect(background).toBe('rgb(253, 251, 247)');
 
-    // Type into form fields and verify live text sync onto card
     await page.fill('#contactName', 'Alex Doe');
-    await expect(cardName).toHaveText('ALEX DOE');
-
     await page.fill('#contactEmail', 'alex@example.com');
-    await expect(cardEmail).toHaveText('ALEX@EXAMPLE.COM');
+    await page.fill('#contactMessage', 'Hello!');
+    await page.locator('.contact-send').click();
+    await expect(page).toHaveURL(/success\.html$/);
+  });
 
-    await page.fill('#contactSubject', 'Custom Design Work');
-    await expect(cardSubject).toHaveText('CUSTOM DESIGN WORK');
+  test('Contact form keeps the message and offers email when sending fails', async ({ page }) => {
+    await page.route('https://formspree.io/**', route => route.fulfill({ status: 500, body: 'error' }));
+    await page.goto('/contact.html');
+
+    await page.fill('#contactName', 'Alex Doe');
+    await page.fill('#contactEmail', 'alex@example.com');
+    await page.fill('#contactMessage', 'Hello!');
+    await page.locator('.contact-send').click();
+
+    await expect(page.locator('#formStatus')).toContainText("couldn't send");
+    await expect(page.locator('#formStatus a[href^="mailto:"]')).toBeVisible();
+    await expect(page.locator('#contactMessage')).toHaveValue('Hello!');
+    await expect(page.locator('.contact-send')).toBeEnabled();
+    await expect(page).toHaveURL(/contact\.html$/);
   });
 
   test('Mobile layouts stay within the viewport', async ({ page }) => {
@@ -168,15 +247,16 @@ test.describe('Portfolio Website Tests', () => {
     expect(viewportHasNoHorizontalOverflow).toBe(true);
   });
 
-  test('Mobile contact page uses the touch-first contact pass', async ({ page }) => {
+  test('Mobile contact page stacks title, form, then links', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/contact.html');
 
-    await expect(page.locator('.mobile-contact-card')).toBeVisible();
-    await expect(page.locator('.contact-card-wrapper')).toBeHidden();
-
-    await page.fill('#contactName', 'Alex Doe');
-    await expect(page.locator('[data-mobile-preview="name"]')).toHaveText('alex doe');
+    const title = await page.locator('.contact-title').boundingBox();
+    const form = await page.locator('.contact-form').boundingBox();
+    const links = await page.locator('.contact-links').boundingBox();
+    expect(title.y + title.height).toBeLessThanOrEqual(form.y);
+    expect(form.y + form.height).toBeLessThanOrEqual(links.y);
+    await expect(page.locator('#contactName')).toHaveCSS('font-size', '16px');
 
     const viewportHasNoHorizontalOverflow = await page.evaluate(() => (
       document.documentElement.scrollWidth <= window.innerWidth
@@ -184,18 +264,44 @@ test.describe('Portfolio Website Tests', () => {
     expect(viewportHasNoHorizontalOverflow).toBe(true);
   });
 
-  test('Projects and dev work pages keep compact responsive layouts', async ({ page }) => {
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+    test(`Projects page opens on stem with its name in view at ${viewport.width}px`, async ({ page }) => {
+      const errors = [];
+      page.on('pageerror', error => errors.push(error.message));
+      await page.setViewportSize(viewport);
+      await page.goto('/projects.html');
+
+      await expect(page.locator('.nav-link[aria-current="page"]')).toHaveText('projects');
+      await expect(page.locator('.project')).toHaveCount(5);
+      const stem = page.locator('.project').first();
+      await expect(stem.locator('.project-name')).toHaveText('stem');
+      await expect(stem.locator('.project-line')).toHaveText('A visual design research tool for creatives.');
+
+      const video = stem.locator('video');
+      await expect(video).toHaveAttribute('src', 'assets/videos/stem-teaser.mp4');
+      await expect(video).toHaveJSProperty('muted', true);
+
+      // One whole card (media, name and line) fits on the first screen
+      const layout = await page.evaluate(() => {
+        const media = document.querySelector('.project-media').getBoundingClientRect();
+        const line = document.querySelector('.project-line').getBoundingClientRect();
+        return {
+          mediaTop: media.top,
+          mediaWidth: media.width,
+          contentWidth: document.querySelector('.projects').clientWidth,
+          lineBottom: line.bottom,
+          overflow: document.documentElement.scrollWidth > window.innerWidth,
+        };
+      });
+      expect(layout.lineBottom).toBeLessThanOrEqual(viewport.height);
+      expect(layout.mediaTop).toBeGreaterThanOrEqual(0);
+      expect(layout.overflow).toBe(false);
+      expect(errors).toEqual([]);
+    });
+  }
+
+  test('Dev work list stays reachable for the research articles', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-
-    await page.goto('/projects.html');
-    await expect(page.locator('.projects-title')).toHaveText('projects');
-    await expect(page.locator('.project-item')).toHaveCount(2);
-
-    const projectsHaveNoOverflow = await page.evaluate(() => (
-      document.documentElement.scrollWidth <= window.innerWidth
-    ));
-    expect(projectsHaveNoOverflow).toBe(true);
-
     await page.goto('/dev-work.html');
     await expect(page.locator('.dev-link')).toHaveCount(2);
     await expect(page.locator('.dev-link').first()).toBeVisible();
@@ -205,6 +311,61 @@ test.describe('Portfolio Website Tests', () => {
       document.documentElement.scrollWidth <= window.innerWidth
     ));
     expect(devWorkHasNoOverflow).toBe(true);
+  });
+
+  test('Home page shows no phone number', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('.bio-header')).not.toContainText(/\d{3}[-. ]\d{3}[-. ]\d{4}/);
+  });
+
+  test('Projects page lists the four new projects after stem, each opening its case study', async ({ page }) => {
+    const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/projects.html');
+    await expect(page.locator('.project')).toHaveCount(5);
+    const hrefs = await page.locator('.project-link').evaluateAll(els => els.map(e => e.getAttribute('href')));
+    expect(hrefs).toEqual(['stem.html', 'driftfix.html', 'togmi.html', 'prism.html', 'mario.html']);
+    const pages = [
+      { slug: 'driftfix', logo: 'Driftfix', link: 'https://driftfix-app.vercel.app/demo' },
+      { slug: 'togmi', logo: 'Togmi', link: null },
+      { slug: 'prism', text: 'prism', link: 'https://github.com/sjanney/prism' },
+      { slug: 'mario', text: 'mario rl', link: 'https://github.com/sjanney/mario_ml_project' },
+    ];
+    for (const p of pages) {
+      await page.goto(`/${p.slug}.html`);
+      if (p.logo) await expect(page.locator('.case-title img')).toHaveAttribute('alt', p.logo);
+      else await expect(page.locator('.case-title')).toHaveText(p.text);
+      await expect(page.locator('.case-hero video')).toHaveAttribute('src', `assets/videos/${p.slug}-teaser.mp4`);
+      await expect(page.locator('.case-feature')).toHaveCount(4);
+      if (p.link) await expect(page.locator('.case-facts a')).toHaveAttribute('href', p.link);
+      else await expect(page.locator('.case-facts a')).toHaveCount(0);
+      for (const src of await page.locator('video').evaluateAll(v => v.map(x => x.getAttribute('src')))) {
+        expect((await page.request.get('/' + src)).status(), src).toBe(200);
+      }
+      const textBottom = await page.locator('.case-hero-text').evaluate(el => el.getBoundingClientRect().bottom);
+      expect(textBottom).toBeLessThanOrEqual(900);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
+    }
+    expect(errors).toEqual([]);
+  });
+
+  test('stem card opens the stem case study', async ({ page }) => {
+    const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/projects.html');
+    await expect(page.locator('a.project-link[href="stem.html"]')).toHaveCount(1);
+    // Load directly: the headless test browser never finishes cross-page view transitions
+    await page.goto('/stem.html');
+    await expect(page.locator('.case-title img')).toHaveAttribute('alt', 'stem');
+    await expect(page.locator('.case-feature')).toHaveCount(4);
+    await expect(page.locator('.case-facts a')).toHaveAttribute('href', 'https://stem-kappa.vercel.app/');
+    const textBottom = await page.locator('.case-hero-text').evaluate(el => el.getBoundingClientRect().bottom);
+    expect(textBottom).toBeLessThanOrEqual(900);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
+    expect(overflow).toBe(false);
+    expect(errors).toEqual([]);
   });
 
 });

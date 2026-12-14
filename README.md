@@ -56,7 +56,7 @@ Playwright starts its own `python3` server on port `8080` through `playwright.co
 | `assets/js/grainient.js` | Footer canvas effect |
 | `tests/portfolio.spec.js` | Navigation, page, form, and mobile checks |
 
-Read `AGENTS.md` for the project conventions used when adding pages or changing interactions.
+Read `CLAUDE.md` for the project conventions used when adding pages or changing interactions.
 Then visit `http://localhost:8080` in your browser.
 
 ## Deployment

@@ -1,0 +1,219 @@
+/* ========================================
+   HOME (BIO) PAGE
+   One screen, no scrolling: type and spacing scale with the
+   viewport height so the whole bio fits on laptops and desktops.
+   ======================================== */
+.bio-page {
+    --bio-text: clamp(0.78rem, 1.65vh, 0.98rem);
+    --bio-small: clamp(0.66rem, 1.3vh, 0.8rem);
+    --bio-row-gap: clamp(0.35rem, 1.1vh, 0.8rem);
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    color: #111;
+}
+
+.bio-page .nav-link {
+    color: #111;
+}
+
+.bio-page .meta-info {
+    color: #111;
+    font-family: "Times New Roman", Times, serif;
+}
+
+.bio-container {
+    box-sizing: border-box;
+    height: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: clamp(4.5rem, 11vh, 6.5rem) 2rem clamp(1rem, 3vh, 2rem);
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    column-gap: clamp(2rem, 5vw, 5rem);
+    row-gap: clamp(0.75rem, 2vh, 1.5rem);
+}
+
+/* Left column: photo, contact, intro */
+.bio-top-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(0.75rem, 2vh, 1.5rem);
+    min-height: 0;
+}
+
+.bio-image-wrapper {
+    order: -1;
+    min-height: 0;
+    flex: 0 1 auto;
+}
+
+.bio-image {
+    display: block;
+    height: clamp(9rem, 32vh, 19rem);
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    /* The photo sits on white; multiply lets the page beige show through it */
+    mix-blend-mode: multiply;
+}
+
+.bio-header {
+    margin-bottom: 0.6em;
+    font-size: var(--bio-text);
+    line-height: 1.35;
+}
+
+.bio-intro-text {
+    font-size: var(--bio-text);
+    line-height: 1.45;
+    max-width: 34rem;
+}
+
+/* Right column: experience timeline */
+.pglang-list {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--bio-row-gap);
+    min-height: 0;
+}
+
+.pglang-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+    font-size: var(--bio-text);
+}
+
+.pglang-date {
+    color: #777;
+    width: 4.5em;
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-size: var(--bio-small);
+    padding-top: 0.15em;
+}
+
+.pglang-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+}
+
+.pglang-icon {
+    width: 1.05em;
+    height: 1.05em;
+    margin-top: 0.15em;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.pglang-title {
+    line-height: 1.3;
+}
+
+.pglang-desc {
+    display: block;
+    color: #555;
+    font-size: var(--bio-small);
+    margin-top: 0.1rem;
+}
+
+.bio-footer {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    padding-top: clamp(0.6rem, 1.5vh, 1rem);
+    border-top: 1px solid rgba(26, 26, 26, 0.08);
+    font-size: var(--bio-small);
+    color: #777;
+}
+
+.bio-footer a:hover {
+    color: #111;
+}
+
+/* Phones and narrow windows: one column, still a single screen */
+@media (max-width: 860px) {
+    .bio-page {
+        --bio-text: clamp(0.66rem, 1.33vh, 0.85rem);
+        --bio-small: clamp(0.58rem, 1.1vh, 0.72rem);
+        --bio-row-gap: clamp(0.2rem, 0.6vh, 0.5rem);
+    }
+
+    .bio-container {
+        padding: calc(env(safe-area-inset-top, 0px) + 4.25rem) 1rem calc(env(safe-area-inset-bottom, 0px) + 0.75rem);
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        row-gap: clamp(0.5rem, 1.5vh, 1rem);
+    }
+
+    /* Photo beside the contact block to save height */
+    .bio-top-section {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        column-gap: 1rem;
+        row-gap: 0.6rem;
+        align-items: end;
+    }
+
+    .bio-image-wrapper {
+        grid-row: 1;
+        grid-column: 1;
+    }
+
+    .bio-image {
+        height: clamp(5.5rem, 13vh, 9rem);
+    }
+
+    .bio-intro {
+        display: contents;
+    }
+
+    .bio-header {
+        grid-row: 1;
+        grid-column: 2;
+        margin: 0;
+    }
+
+    .bio-intro-text {
+        grid-column: 1 / -1;
+        max-width: none;
+    }
+
+    .pglang-list {
+        justify-content: flex-start;
+    }
+
+    .pglang-item {
+        gap: 0.5rem;
+    }
+
+    .pglang-date {
+        width: 4.1em;
+    }
+
+    .pglang-content {
+        gap: 0.5rem;
+    }
+
+    .bio-footer {
+        gap: 0.3rem 1.25rem;
+    }
+}
+
+/* Never hide content: if a window is too short to fit it all, let it scroll */
+@media (max-height: 560px), (max-width: 860px) and (max-height: 700px) {
+    .bio-page {
+        height: auto;
+        overflow-y: auto;
+    }
+
+    .bio-container {
+        height: auto;
+    }
+}

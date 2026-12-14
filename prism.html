@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Prism — Search driving data by describing what you want. Built by Shane Janney.">
+    <meta name="author" content="Shane Janney">
+    <meta name="theme-color" content="#fcfcfc">
+    <link rel="icon" type="image/gif" href="assets/images/vhs-tape.gif">
+    <meta property="og:title" content="Prism — Shane Janney">
+    <meta property="og:description" content="Search driving data by describing what you want.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="assets/images/web/prism-teaser-poster.jpg">
+    <title>Shane Janney — Prism</title>
+    <link rel="stylesheet" href="assets/css/styles.css?v=4">
+    <link rel="stylesheet" href="assets/css/case-study.css?v=7">
+</head>
+
+<body class="case-page">
+    <nav class="nav" id="nav">
+        <a href="index.html" class="nav-link">home</a>
+        <a href="work.html" class="nav-link">creative work</a>
+        <a href="contact.html" class="nav-link">contact</a>
+        <a href="projects.html" class="nav-link" aria-current="page">projects</a>
+    </nav>
+
+    <div class="meta-info" id="metaInfo">
+        <div class="meta-time" id="metaTime">--:-- --</div>
+        <div class="meta-location" id="metaLocation">locating...</div>
+    </div>
+
+    <main>
+        <!-- Cover: the same video as the projects card, grown to fill the screen -->
+        <section class="case-hero">
+            <div class="case-hero-media" style="view-transition-name: project-prism">
+                <video src="assets/videos/prism-teaser.mp4" poster="assets/images/web/prism-teaser-poster.jpg"
+                    width="1600" height="840" autoplay muted loop playsinline
+                    aria-label="Prism teaser: searching for city street at night in the terminal app and stepping through the matches"></video>
+            </div>
+            <div class="case-hero-text">
+                <p class="case-hero-intro">semantic search for autonomous vehicle and robotics data. find any frame by describing it, entirely on your machine.</p>
+                <h1 class="case-title case-title-text">prism</h1>
+            </div>
+        </section>
+
+        <!-- What it is -->
+        <section class="case-intro">
+            <p class="case-lede">Driving and robotics teams collect terabytes of camera frames, then can&#x27;t find the one they need. Prism indexes a folder with YOLOv8 and Google&#x27;s SigLIP and lets you search it in plain language, like “school bus” or “city street at night”, without any data leaving the machine.</p>
+            <p class="case-body">A Python gRPC engine with a Go terminal app on top. Open source under Apache 2.0.</p>
+            <ul class="case-facts">
+                <li>python · go</li>
+                <li>yolov8 + siglip</li>
+                <li>open source</li>
+                <li><a href="https://github.com/sjanney/prism" target="_blank" rel="noopener">view on github ↗</a></li>
+            </ul>
+        </section>
+
+        <!-- How it works: short silent clips that play while on screen -->
+        <section class="case-features" aria-label="How Prism works">
+            <figure class="case-feature">
+                <div class="case-feature-media">
+                    <video src="assets/videos/prism/search.mp4" poster="assets/images/web/prism/search.jpg"
+                        width="1280" height="742" muted loop playsinline preload="none"
+                        aria-label="Searching for school bus in Prism&#x27;s terminal app; matching frames listed with scores"></video>
+                </div>
+                <figcaption>
+                    <h2 class="case-feature-name">search by describing it</h2>
+                    <p class="case-feature-line">Type what you are looking for; results come back ranked, with what was detected in each frame.</p>
+                </figcaption>
+            </figure>
+
+            <figure class="case-feature">
+                <div class="case-feature-media">
+                    <video src="assets/videos/prism/index.mp4" poster="assets/images/web/prism/index.jpg"
+                        width="1280" height="742" muted loop playsinline preload="none"
+                        aria-label="Indexing a folder of 132 frames: 116 skipped as duplicates and 16 new ones embedded"></video>
+                </div>
+                <figcaption>
+                    <h2 class="case-feature-name">index a folder</h2>
+                    <p class="case-feature-line">New frames are embedded on the GPU; anything already indexed is skipped as a duplicate.</p>
+                </figcaption>
+            </figure>
+
+            <figure class="case-feature">
+                <div class="case-feature-media">
+                    <video src="assets/videos/prism/results.mp4" poster="assets/images/web/prism/results.jpg"
+                        width="1280" height="742" muted loop playsinline preload="none"
+                        aria-label="The photos behind Prism&#x27;s top matches for school bus, orange traffic cones and city street at night"></video>
+                </div>
+                <figcaption>
+                    <h2 class="case-feature-name">what it found</h2>
+                    <p class="case-feature-line">The top six frames for three queries, from 132 street photos with no tags or labels.</p>
+                </figcaption>
+            </figure>
+
+            <figure class="case-feature">
+                <div class="case-feature-media">
+                    <video src="assets/videos/prism/dashboard.mp4" poster="assets/images/web/prism/dashboard.jpg"
+                        width="1280" height="742" muted loop playsinline preload="none"
+                        aria-label="Prism&#x27;s dashboard: the logo, frame and vector counts and the active database"></video>
+                </div>
+                <figcaption>
+                    <h2 class="case-feature-name">the neural core</h2>
+                    <p class="case-feature-line">Frames, vectors and the device in use, at a glance.</p>
+                </figcaption>
+            </figure>
+        </section>
+
+        <footer class="case-footer">
+            <a href="https://github.com/sjanney/prism" target="_blank" rel="noopener">view on github ↗</a>
+            <a href="projects.html">← back to projects</a>
+        </footer>
+    </main>
+
+    <script src="assets/js/script.js?v=4" defer></script>
+    <script src="assets/js/case-study.js?v=3" defer></script>
+</body>
+
+</html>

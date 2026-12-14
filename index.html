@@ -3,66 +3,170 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="description" content="Shane Janney — Portfolio showcasing creative work, projects, and development.">
+    <meta name="description" content="Shane Janney — software developer, creative director, photographer, and independent AI researcher.">
     <meta name="author" content="Shane Janney">
     <meta name="theme-color" content="#FDFBF7">
     <link rel="icon" type="image/gif" href="assets/images/vhs-tape.gif">
 
     <!-- Open Graph -->
     <meta property="og:title" content="Shane Janney — Portfolio">
-    <meta property="og:description" content="Creative work, projects, and development by Shane Janney.">
+    <meta property="og:description" content="Software, creative work, and AI research by Shane Janney.">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="assets/images/IMG_1310.jpeg">
+    <meta property="og:image" content="assets/images/web/img.jpg">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Shane Janney — Portfolio">
-    <meta name="twitter:description" content="Creative work, projects, and development by Shane Janney.">
-    <meta name="twitter:image" content="assets/images/IMG_1310.jpeg">
+    <meta name="twitter:description" content="Software, creative work, and AI research by Shane Janney.">
+    <meta name="twitter:image" content="assets/images/web/img.jpg">
 
     <title>Shane Janney — Portfolio</title>
-    <link rel="stylesheet" href="assets/css/styles.css">
-    <link rel="preload" href="assets/images/IMG_1310.jpeg" as="image">
+    <link rel="stylesheet" href="assets/css/styles.css?v=4">
+    <link rel="stylesheet" href="assets/css/home.css?v=2">
 </head>
-<body class="home-page">
-    <main class="hero" id="hero">
-        <!-- Navigation - Top Left -->
-        <nav class="nav" id="nav">
-            <a href="bio.html" class="nav-link" data-index="1">bio</a>
-            <a href="work.html" class="nav-link" data-index="1">creative work</a>
-            <a href="contact.html" class="nav-link" data-index="2">contact</a>
-            <a href="projects.html" class="nav-link" data-index="3">projects</a>
-            <a href="dev-work.html" class="nav-link" data-index="4">dev work</a>
-        </nav>
+<body class="bio-page">
 
-        <!-- Time & Location - Top Right -->
-        <div class="meta-info" id="metaInfo">
-            <div class="meta-time" id="metaTime">--:-- --</div>
-            <div class="meta-location" id="metaLocation">locating...</div>
+    <nav class="nav" id="nav">
+        <a href="index.html" class="nav-link" aria-current="page">home</a>
+        <a href="work.html" class="nav-link" data-index="2">creative work</a>
+        <a href="contact.html" class="nav-link" data-index="3">contact</a>
+        <a href="projects.html" class="nav-link" data-index="4">projects</a>
+    </nav>
+
+    <div class="meta-info" id="metaInfo">
+        <div class="meta-time" id="metaTime">--:-- --</div>
+        <div class="meta-location" id="metaLocation">locating...</div>
+    </div>
+
+    <main class="bio-container">
+        
+        <div class="bio-top-section">
+            <div class="bio-intro">
+                <div class="bio-header">
+                    Shane Janney<br>
+                    shanej97809@gmail.com
+                </div>
+                <p class="bio-intro-text">
+                    I am mainly a software developer, but I also do creative director work and photography alongside independent AI research. I recently graduated from the University of Arizona with a degree in Computer Science, and over the past few years, I have built everything from backend infrastructure to authentication systems. I have had the chance to work on some really interesting projects at places like Microsoft and Akamai. Currently, I am working as a Software Engineer at CLEAR, while continuing to explore AI alignment as a Technical AI Safety Fellow at BlueDot Impact.
+                </p>
+            </div>
+            
+            <div class="bio-image-wrapper">
+                <img src="assets/images/web/img.jpg" width="720" height="900" alt="Shane Janney" class="bio-image" fetchpriority="high">
+            </div>
         </div>
 
-        <!-- Hero Image -->
-        <div class="hero-image-container" id="heroImageContainer">
-            <img 
-                src="assets/images/IMG_1310.jpeg" 
-                alt="Wooden sculpture at gallery exhibition" 
-                class="hero-image" 
-                id="heroImage"
-            >
-        </div>
+        <!-- pgLang Format List -->
+        <div class="pglang-list">
 
-        <!-- Name - Bottom Left -->
-        <h1 class="hero-name" id="heroName">
-            <span class="name-line" data-index="0">Shane Janney</span>
-        </h1>
+            <div class="pglang-item">
+                <div class="pglang-date">26-06-01</div>
+                <div class="pglang-content">
+                    <img src="assets/images/logos/bluedotimpact.png" alt="BlueDot Impact" class="pglang-icon">
+                    <span class="pglang-title">
+                        Technical AI Safety Fellow at BlueDot Impact
+                        <span class="pglang-desc">Participating in the technical AI safety fellowship.</span>
+                    </span>
+                </div>
+            </div>
+            
+            <div class="pglang-item">
+                <div class="pglang-date">26-06-01</div>
+                <div class="pglang-content">
+                    <img src="assets/images/logos/clear.png" alt="CLEAR" class="pglang-icon">
+                    <span class="pglang-title">
+                        Software Engineer at CLEAR
+                        <span class="pglang-desc">Building authentication and identity infrastructure on CLEAR’s Unified Auth Team.</span>
+                    </span>
+                </div>
+            </div>
 
-        <!-- Caption - Bottom Right -->
-        <div class="hero-caption" id="heroCaption">
-            <span class="caption-date" id="captionDate">07/16/26</span>
-            <span class="caption-text">slawn on w14th event</span>
+            <div class="pglang-item">
+                <div class="pglang-date">25-06-01</div>
+                <div class="pglang-content">
+                    <img src="assets/images/logos/clear.png" alt="CLEAR" class="pglang-icon">
+                    <span class="pglang-title">
+                        Software Engineering Intern at CLEAR
+                        <span class="pglang-desc">Developed an internal observability platform across 100+ microservices using Cortex APIs.</span>
+                    </span>
+                </div>
+            </div>
+
+            <div class="pglang-item">
+                <div class="pglang-date">24-06-01</div>
+                <div class="pglang-content">
+                    <img src="assets/images/logos/a16z.png" alt="a16z" class="pglang-icon">
+                    <span class="pglang-title">
+                        a16z College Fellow
+                        <span class="pglang-desc">Selected for the a16z College Fellow program.</span>
+                    </span>
+                </div>
+            </div>
+
+            <div class="pglang-item">
+                <div class="pglang-date">24-05-01</div>
+                <div class="pglang-content">
+                    <img src="assets/images/logos/akamai.png" alt="Akamai" class="pglang-icon">
+                    <span class="pglang-title">
+                        Software Engineering Intern at Akamai Technologies
+                        <span class="pglang-desc">Designed an internal VM orchestration platform automating workflows for 1,000+ users.</span>
+                    </span>
+                </div>
+            </div>
+
+            <div class="pglang-item">
+                <div class="pglang-date">23-08-01</div>
+                <div class="pglang-content">
+                    <img src="assets/images/logos/u_of_a.png" alt="University of Arizona" class="pglang-icon">
+                    <span class="pglang-title">
+                        Undergraduate Research Assistant at SensorLab, University of Arizona
+                        <span class="pglang-desc">Optimized data ingestion pipelines, increasing experimental throughput by 15%.</span>
+                    </span>
+                </div>
+            </div>
+
+            <div class="pglang-item">
+                <div class="pglang-date">23-05-01</div>
+                <div class="pglang-content">
+                    <img src="assets/images/logos/microsoft.png" alt="Microsoft" class="pglang-icon">
+                    <span class="pglang-title">
+                        Software Engineering Intern at Microsoft
+                        <span class="pglang-desc">Developed a decentralized Azure extension adopted by 1,000+ developers.</span>
+                    </span>
+                </div>
+            </div>
+
+            <div class="pglang-item">
+                <div class="pglang-date">22-08-01</div>
+                <div class="pglang-content">
+                    <img src="assets/images/logos/u_of_a.png" alt="University of Arizona" class="pglang-icon">
+                    <span class="pglang-title">
+                        Bachelor of Science in Computer Science, University of Arizona
+                        <span class="pglang-desc">Minor in Information Science. Quantitative Finance Club.</span>
+                    </span>
+                </div>
+            </div>
+
+            <div class="pglang-item">
+                <div class="pglang-date">22-06-01</div>
+                <div class="pglang-content">
+                    <img src="assets/images/logos/google.png" alt="Google" class="pglang-icon">
+                    <span class="pglang-title">
+                        Google Computer Science Summer Institute
+                        <span class="pglang-desc">Built 15 projects in JavaScript and delivered a live collaborative final project.</span>
+                    </span>
+                </div>
+            </div>
+
         </div>
+        
+        <footer class="bio-footer">
+            <a href="mailto:shanej97809@gmail.com">shanej97809@gmail.com</a>
+            <a href="https://instagram.com/shane_janney" target="_blank" rel="noopener">@shane_janney (personal)</a>
+        </footer>
+
     </main>
 
-    <script src="assets/js/script.js" defer></script>
+    <script src="assets/js/script.js?v=4" defer></script>
 </body>
 </html>

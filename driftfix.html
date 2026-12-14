@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Driftfix — Every breaking API change, delivered as a tested pull request. Built by Shane Janney.">
+    <meta name="author" content="Shane Janney">
+    <meta name="theme-color" content="#fcfcfc">
+    <link rel="icon" type="image/gif" href="assets/images/vhs-tape.gif">
+    <meta property="og:title" content="Driftfix — Shane Janney">
+    <meta property="og:description" content="Every breaking API change, delivered as a tested pull request.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="assets/images/web/driftfix-teaser-poster.jpg">
+    <title>Shane Janney — Driftfix</title>
+    <link rel="stylesheet" href="assets/css/styles.css?v=4">
+    <link rel="stylesheet" href="assets/css/case-study.css?v=7">
+</head>
+
+<body class="case-page">
+    <nav class="nav" id="nav">
+        <a href="index.html" class="nav-link">home</a>
+        <a href="work.html" class="nav-link">creative work</a>
+        <a href="contact.html" class="nav-link">contact</a>
+        <a href="projects.html" class="nav-link" aria-current="page">projects</a>
+    </nav>
+
+    <div class="meta-info" id="metaInfo">
+        <div class="meta-time" id="metaTime">--:-- --</div>
+        <div class="meta-location" id="metaLocation">locating...</div>
+    </div>
+
+    <main>
+        <!-- Cover: the same video as the projects card, grown to fill the screen -->
+        <section class="case-hero">
+            <div class="case-hero-media" style="view-transition-name: project-driftfix">
+                <video src="assets/videos/driftfix-teaser.mp4" poster="assets/images/web/driftfix-teaser-poster.jpg"
+                    width="1600" height="840" autoplay muted loop playsinline
+                    aria-label="Driftfix teaser: the landing page&#x27;s moving gradient, then the migration dashboard"></video>
+            </div>
+            <div class="case-hero-text">
+                <p class="case-hero-intro">migration delivery for API companies. every breaking change, shipped to customers as a tested pull request.</p>
+                <h1 class="case-title"><img class="case-logo" src="assets/images/web/driftfix/driftfix-logo.svg" width="178" height="48" alt="Driftfix"></h1>
+            </div>
+        </section>
+
+        <!-- What it is -->
+        <section class="case-intro">
+            <p class="case-lede">When an API company ships a breaking change, most customers find out when production breaks. Driftfix reads the provider&#x27;s changelog and migration guide, writes the fix for every affected customer repo, runs that repo&#x27;s own tests in a sandbox, and opens a pull request that says exactly what passed.</p>
+            <p class="case-body">Developers get it free as a GitHub App; API companies pay to see their customers actually migrate. I built it end to end, from the patch pipeline to both dashboards.</p>
+            <ul class="case-facts">
+                <li>typescript · node</li>
+                <li>github app</li>
+                <li>live in production</li>
+                <li><a href="https://driftfix-app.vercel.app/demo" target="_blank" rel="noopener">try the demo ↗</a></li>
+            </ul>
+        </section>
+
+        <!-- How it works: short silent clips that play while on screen -->
+        <section class="case-features" aria-label="How Driftfix works">
+            <figure class="case-feature">
+                <div class="case-feature-media">
+                    <video src="assets/videos/driftfix/inbox.mp4" poster="assets/images/web/driftfix/inbox.jpg"
+                        width="1280" height="742" muted loop playsinline preload="none"
+                        aria-label="Opening a repo in the Driftfix inbox: each step of a migration checked off, ending in a pull request with tests passed"></video>
+                </div>
+                <figcaption>
+                    <h2 class="case-feature-name">a pull request for every change</h2>
+                    <p class="case-feature-line">Each migration shows its work: it found the old API, wrote the fix from the guide, ran your tests and opened the PR.</p>
+                </figcaption>
+            </figure>
+
+            <figure class="case-feature">
+                <div class="case-feature-media">
+                    <video src="assets/videos/driftfix/provider.mp4" poster="assets/images/web/driftfix/provider.jpg"
+                        width="1280" height="742" muted loop playsinline preload="none"
+                        aria-label="The API company dashboard: affected repos, share migrated and a chart of migration by week"></video>
+                </div>
+                <figcaption>
+                    <h2 class="case-feature-name">migration status for API companies</h2>
+                    <p class="case-feature-line">Providers see how many affected repos have moved, how many Driftfix migrated, and what is blocking the rest.</p>
+                </figcaption>
+            </figure>
+
+            <figure class="case-feature">
+                <div class="case-feature-media">
+                    <video src="assets/videos/driftfix/deadlines.mp4" poster="assets/images/web/driftfix/deadlines.jpg"
+                        width="1280" height="742" muted loop playsinline preload="none"
+                        aria-label="The deadlines view: upcoming API shutdowns with progress bars and the repos left to migrate"></video>
+                </div>
+                <figcaption>
+                    <h2 class="case-feature-name">every deadline in one place</h2>
+                    <p class="case-feature-line">Each shutdown date, with how many of your repos are done and which ones still need to move.</p>
+                </figcaption>
+            </figure>
+
+            <figure class="case-feature">
+                <div class="case-feature-media">
+                    <video src="assets/videos/driftfix/driftbench.mp4" poster="assets/images/web/driftfix/driftbench.jpg"
+                        width="1280" height="742" muted loop playsinline preload="none"
+                        aria-label="DriftBench results: usage found, patches applied and tests passed for fixes grounded in the migration guide"></video>
+                </div>
+                <figcaption>
+                    <h2 class="case-feature-name">measured on real deprecations</h2>
+                    <p class="case-feature-line">DriftBench runs every fix against real public repos, grounded in the guide versus from model memory alone.</p>
+                </figcaption>
+            </figure>
+        </section>
+
+        <footer class="case-footer">
+            <a href="https://driftfix-app.vercel.app/demo" target="_blank" rel="noopener">try the demo ↗</a>
+            <a href="projects.html">← back to projects</a>
+        </footer>
+    </main>
+
+    <script src="assets/js/script.js?v=4" defer></script>
+    <script src="assets/js/case-study.js?v=3" defer></script>
+</body>
+
+</html>

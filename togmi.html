@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Togmi — A whiteboard with everyone on it. Built by Shane Janney.">
+    <meta name="author" content="Shane Janney">
+    <meta name="theme-color" content="#fcfcfc">
+    <link rel="icon" type="image/gif" href="assets/images/vhs-tape.gif">
+    <meta property="og:title" content="Togmi — Shane Janney">
+    <meta property="og:description" content="A whiteboard with everyone on it.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="assets/images/web/togmi-teaser-poster.jpg">
+    <title>Shane Janney — Togmi</title>
+    <link rel="stylesheet" href="assets/css/styles.css?v=4">
+    <link rel="stylesheet" href="assets/css/case-study.css?v=7">
+</head>
+
+<body class="case-page">
+    <nav class="nav" id="nav">
+        <a href="index.html" class="nav-link">home</a>
+        <a href="work.html" class="nav-link">creative work</a>
+        <a href="contact.html" class="nav-link">contact</a>
+        <a href="projects.html" class="nav-link" aria-current="page">projects</a>
+    </nav>
+
+    <div class="meta-info" id="metaInfo">
+        <div class="meta-time" id="metaTime">--:-- --</div>
+        <div class="meta-location" id="metaLocation">locating...</div>
+    </div>
+
+    <main>
+        <!-- Cover: the same video as the projects card, grown to fill the screen -->
+        <section class="case-hero">
+            <div class="case-hero-media" style="view-transition-name: project-togmi">
+                <video src="assets/videos/togmi-teaser.mp4" poster="assets/images/web/togmi-teaser-poster.jpg"
+                    width="1600" height="840" autoplay muted loop playsinline
+                    aria-label="Togmi teaser: two people sketching a diagram and adding a sticky note on a shared board"></video>
+            </div>
+            <div class="case-hero-text">
+                <p class="case-hero-intro">a whiteboard with everyone on it. draw, talk face to face and run code together on one board.</p>
+                <h1 class="case-title"><img class="case-logo" src="assets/images/web/togmi/togmi-logo.svg" width="330" height="96" alt="Togmi"></h1>
+            </div>
+        </section>
+
+        <!-- What it is -->
+        <section class="case-intro">
+            <p class="case-lede">Togmi puts the call on the board. Everyone shows up as a live video bubble or their own mascot, draws on the same infinite canvas in real time, and can drop in code blocks that actually run. Press ⌘J and the board&#x27;s AI answers questions about what is on it, live for everyone.</p>
+            <p class="case-body">Built on Excalidraw, Cloudflare Durable Objects and LiveKit. Boards save as you go and can be restored to any point in the last 30 days.</p>
+            <ul class="case-facts">
+                <li>excalidraw</li>
+                <li>cloudflare durable objects</li>
+                <li>livekit</li>
+                <li>alpha</li>
+            </ul>
+        </section>
+
+        <!-- How it works: short silent clips that play while on screen -->
+        <section class="case-features" aria-label="How Togmi works">
+            <figure class="case-feature">
+                <div class="case-feature-media">
+                    <video src="assets/videos/togmi/draw.mp4" poster="assets/images/web/togmi/draw.jpg"
+                        width="1280" height="742" muted loop playsinline preload="none"
+                        aria-label="Sketching two boxes and an arrow while a second person adds a sticky note"></video>
+                </div>
+                <figcaption>
+                    <h2 class="case-feature-name">draw together</h2>
+                    <p class="case-feature-line">One infinite canvas, with live cursors and names; a teammate&#x27;s note appears while you sketch.</p>
+                </figcaption>
+            </figure>
+
+            <figure class="case-feature">
+                <div class="case-feature-media">
+                    <video src="assets/videos/togmi/code.mp4" poster="assets/images/web/togmi/code.jpg"
+                        width="1280" height="742" muted loop playsinline preload="none"
+                        aria-label="Typing JavaScript into a code block and running it; the output appears below"></video>
+                </div>
+                <figcaption>
+                    <h2 class="case-feature-name">code that runs</h2>
+                    <p class="case-feature-line">Drop in a code block with a real editor and run JavaScript in a sandbox, right on the board.</p>
+                </figcaption>
+            </figure>
+
+            <figure class="case-feature">
+                <div class="case-feature-media">
+                    <video src="assets/videos/togmi/ai.mp4" poster="assets/images/web/togmi/ai.jpg"
+                        width="1280" height="742" muted loop playsinline preload="none"
+                        aria-label="Asking the board AI why the KV cache speeds up decoding; the answer streams onto the board"></video>
+                </div>
+                <figcaption>
+                    <h2 class="case-feature-name">ask the board</h2>
+                    <p class="case-feature-line">⌘J asks the board&#x27;s AI about what is on it, and the answer streams in for everyone.</p>
+                </figcaption>
+            </figure>
+
+            <figure class="case-feature">
+                <div class="case-feature-media">
+                    <video src="assets/videos/togmi/together.mp4" poster="assets/images/web/togmi/together.jpg"
+                        width="1280" height="742" muted loop playsinline preload="none"
+                        aria-label="The whole board with two people&#x27;s cursors moving and a celebrate reaction"></video>
+                </div>
+                <figcaption>
+                    <h2 class="case-feature-name">everyone on it</h2>
+                    <p class="case-feature-line">React, wander and talk: each person is a video bubble or their own mascot.</p>
+                </figcaption>
+            </figure>
+        </section>
+
+        <footer class="case-footer">
+            <a href="projects.html">← back to projects</a>
+        </footer>
+    </main>
+
+    <script src="assets/js/script.js?v=4" defer></script>
+    <script src="assets/js/case-study.js?v=3" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Mario RL — How the reward shapes what an RL agent learns to see. Built by Shane Janney.">
+    <meta name="author" content="Shane Janney">
+    <meta name="theme-color" content="#fcfcfc">
+    <link rel="icon" type="image/gif" href="assets/images/vhs-tape.gif">
+    <meta property="og:title" content="Mario RL — Shane Janney">
+    <meta property="og:description" content="How the reward shapes what an RL agent learns to see.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="assets/images/web/mario-teaser-poster.jpg">
+    <title>Shane Janney — Mario RL</title>
+    <link rel="stylesheet" href="assets/css/styles.css?v=4">
+    <link rel="stylesheet" href="assets/css/case-study.css?v=7">
+</head>
+
+<body class="case-page">
+    <nav class="nav" id="nav">
+        <a href="index.html" class="nav-link">home</a>
+        <a href="work.html" class="nav-link">creative work</a>
+        <a href="contact.html" class="nav-link">contact</a>
+        <a href="projects.html" class="nav-link" aria-current="page">projects</a>
+    </nav>
+
+    <div class="meta-info" id="metaInfo">
+        <div class="meta-time" id="metaTime">--:-- --</div>
+        <div class="meta-location" id="metaLocation">locating...</div>
+    </div>
+
+    <main>
+        <!-- Cover: the same video as the projects card, grown to fill the screen -->
+        <section class="case-hero">
+            <div class="case-hero-media" style="view-transition-name: project-mario">
+                <video src="assets/videos/mario-teaser.mp4" poster="assets/images/web/mario-teaser-poster.jpg"
+                    width="1600" height="840" autoplay muted loop playsinline
+                    aria-label="Mario RL teaser: a trained agent playing World 1-1 beside its Grad-CAM saliency map"></video>
+            </div>
+            <div class="case-hero-text">
+                <p class="case-hero-intro">does how you reward an agent change what it learns to see? a PPO interpretability study on Super Mario Bros.</p>
+                <h1 class="case-title case-title-text">mario rl</h1>
+            </div>
+        </section>
+
+        <!-- What it is -->
+        <section class="case-intro">
+            <p class="case-lede">I trained PPO agents on the same Mario level under four reward formulations (sparse, dense, milestone and exploit-permissive) and compared what each network learned inside, using CKA, linear probes and Grad-CAM. Two agents that both learned to play ended up with very different internals: linear CKA between them was 0.194.</p>
+            <p class="case-body">A live dashboard streams each agent&#x27;s gameplay beside its saliency map while training runs. The paper reports the results, including the hypotheses that came back untested.</p>
+            <ul class="case-facts">
+                <li>pytorch · ppo</li>
+                <li>interpretability</li>
+                <li>research paper</li>
+                <li><a href="https://github.com/sjanney/mario_ml_project" target="_blank" rel="noopener">view on github ↗</a></li>
+            </ul>
+        </section>
+
+        <!-- How it works: short silent clips that play while on screen -->
+        <section class="case-features" aria-label="How Mario RL works">
+            <figure class="case-feature">
+                <div class="case-feature-media">
+                    <video src="assets/videos/mario/switch.mp4" poster="assets/images/web/mario/switch.jpg"
+                        width="1280" height="742" muted loop playsinline preload="none"
+                        aria-label="Switching the dashboard from the dense agent to the milestone agent"></video>
+                </div>
+                <figcaption>
+                    <h2 class="case-feature-name">four rewards, one network</h2>
+                    <p class="case-feature-line">Switch between reward formulations and watch each agent play beside where it is looking.</p>
+                </figcaption>
+            </figure>
+
+            <figure class="case-feature">
+                <div class="case-feature-media">
+                    <video src="assets/videos/mario/compare.mp4" poster="assets/images/web/mario/compare.jpg"
+                        width="1280" height="742" muted loop playsinline preload="none"
+                        aria-label="The notable-moments feed and four mini views, one per reward formulation"></video>
+                </div>
+                <figcaption>
+                    <h2 class="case-feature-name">every run side by side</h2>
+                    <p class="case-feature-line">Notable moments and a live view of each formulation, detected as they happen.</p>
+                </figcaption>
+            </figure>
+
+            <figure class="case-feature">
+                <div class="case-feature-media">
+                    <video src="assets/videos/mario/metrics.mp4" poster="assets/images/web/mario/metrics.jpg"
+                        width="1280" height="742" muted loop playsinline preload="none"
+                        aria-label="The cross-formulation chart of episode reward by training step"></video>
+                </div>
+                <figcaption>
+                    <h2 class="case-feature-name">training, compared</h2>
+                    <p class="case-feature-line">The same metric for all four runs, aligned by training step.</p>
+                </figcaption>
+            </figure>
+
+            <figure class="case-feature">
+                <div class="case-feature-media">
+                    <video src="assets/videos/mario/paper.mp4" poster="assets/images/web/mario/paper.jpg"
+                        width="1280" height="742" muted loop playsinline preload="none"
+                        aria-label="Scrolling through the paper&#x27;s abstract and introduction"></video>
+                </div>
+                <figcaption>
+                    <h2 class="case-feature-name">the write-up</h2>
+                    <p class="case-feature-line">Methods, results and the negative ones, in a short paper.</p>
+                </figcaption>
+            </figure>
+        </section>
+
+        <footer class="case-footer">
+            <a href="https://github.com/sjanney/mario_ml_project" target="_blank" rel="noopener">view on github ↗</a>
+            <a href="projects.html">← back to projects</a>
+        </footer>
+    </main>
+
+    <script src="assets/js/script.js?v=4" defer></script>
+    <script src="assets/js/case-study.js?v=3" defer></script>
+</body>
+
+</html>

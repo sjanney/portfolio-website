@@ -4,8 +4,8 @@
   "description": "A beautiful, responsive, gallery-style portfolio website showcasing creative work.",
   "main": "assets/js/grainient.js",
   "scripts": {
-    "dev": "python3 -m http.server 8080",
-    "check:js": "node --check assets/js/script.js && node --check assets/js/slawn-gallery.js && node --check assets/js/huginn.js",
+    "dev": "python3 scripts/dev-server.py 8080",
+    "check:js": "node --check assets/js/script.js && node --check assets/js/slawn-gallery.js && node --check assets/js/huginn.js && node --check assets/js/learned-index.js && node --check assets/js/contact.js && node --check assets/js/case-study.js",
     "test": "playwright test",
     "test:headed": "playwright test --headed",
     "test:mobile": "playwright test -g \"Mobile layouts\"",
@@ -30,10 +30,7 @@
     "test": "tests"
   },
   "dependencies": {
-    "motion": "^12.23.26",
     "playwright": "^1.61.1",
-    "playwright-core": "^1.61.1",
-    "react": "^19.2.5",
-    "react-dom": "^19.2.5"
+    "playwright-core": "^1.61.1"
   }
 }

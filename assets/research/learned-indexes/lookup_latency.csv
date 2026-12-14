@@ -1,0 +1,5 @@
+distribution,n,array_ns,btree_ns,learned_ns
+uniform,10000,85.2,79.2,37.2
+uniform,100000,115.6,125.5,47.0
+uniform,1000000,212.9,298.0,78.0
+uniform,5000000,416.2,494.8,123.2

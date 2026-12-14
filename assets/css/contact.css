@@ -1,0 +1,244 @@
+/* ========================================
+   CONTACT PAGE
+   Same composition as the rest of the site: one screen, nav and
+   time pinned to the top corners, one big lowercase statement
+   bottom left, small black caption text on the right.
+   ======================================== */
+.contact-page {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+.contact-layout {
+    position: relative;
+    box-sizing: border-box;
+    height: 100%;
+    display: grid;
+    /* Same split as the creative work page: wide left area, 25% caption column */
+    grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    column-gap: 2rem;
+    padding:
+        calc(env(safe-area-inset-top, 0px) + 8.5rem)
+        calc(env(safe-area-inset-right, 0px) + var(--page-padding))
+        calc(env(safe-area-inset-bottom, 0px) + var(--page-padding))
+        calc(env(safe-area-inset-left, 0px) + var(--page-padding));
+}
+
+/* Bottom left: matches the old home-page name */
+.contact-page .contact-title {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: end;
+    /* About 20% smaller than the old home-page name (--name-size) */
+    font-size: clamp(2.75rem, 6.4vw, 5.6rem);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 0.92;
+    color: var(--text-primary);
+}
+
+/* Caption text: same size, weight and spacing as .caption-text */
+.contact-caption {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+    line-height: 1.5;
+    color: #000;
+    font-style: normal;
+}
+
+/* Right column, centred vertically: the form */
+.contact-page .contact-form {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    width: 100%;
+    max-width: 22rem;
+}
+
+.contact-form .contact-caption {
+    margin-bottom: 0.6rem;
+}
+
+.contact-field input,
+.contact-field textarea {
+    display: block;
+    width: 100%;
+    padding: 0.35rem 0;
+    color: #000;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid rgba(26, 26, 26, 0.15);
+    border-radius: 0;
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+    line-height: 1.5;
+    outline: none;
+    resize: none;
+    transition: border-color 0.3s ease;
+}
+
+.contact-field input::placeholder,
+.contact-field textarea::placeholder {
+    color: var(--text-caption);
+}
+
+.contact-field input:focus,
+.contact-field textarea:focus {
+    border-bottom-color: var(--text-primary);
+}
+
+.contact-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+    margin-top: 0.4rem;
+}
+
+/* Text button with the same growing underline as the nav links */
+.contact-send,
+.contact-links a {
+    position: relative;
+    width: fit-content;
+}
+
+.contact-send {
+    padding: 0.25rem 0;
+    color: #000;
+    background: none;
+    border: 0;
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+}
+
+.contact-send::after,
+.contact-links a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 1px;
+    background: currentColor;
+    transition: width 0.4s var(--transition-smooth);
+}
+
+.contact-send:hover::after,
+.contact-send:focus-visible::after,
+.contact-links a:hover::after,
+.contact-links a:focus-visible::after {
+    width: 100%;
+}
+
+.contact-send:disabled {
+    color: var(--text-caption);
+    cursor: default;
+}
+
+.contact-status {
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+    line-height: 1.5;
+    color: var(--text-secondary);
+}
+
+.contact-status:empty {
+    display: none;
+}
+
+.contact-status.is-error {
+    color: #000;
+}
+
+.contact-status a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+/* Bottom right: the caption with email and Instagram */
+.contact-links {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: end;
+    text-align: left;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* Phones and narrow windows: one column that scrolls, same pieces in reading order */
+@media (max-width: 768px) {
+    .contact-page {
+        height: auto;
+        overflow-y: auto;
+    }
+
+    .contact-layout {
+        height: auto;
+        min-height: 100vh;
+        min-height: 100dvh;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto 1fr auto;
+        row-gap: 2.75rem;
+        padding-top: calc(env(safe-area-inset-top, 0px) + 7rem);
+    }
+
+    .contact-page .contact-title {
+        grid-row: 1;
+        align-self: start;
+    }
+
+    .contact-page .contact-form {
+        grid-column: 1;
+        grid-row: 2;
+        max-width: none;
+    }
+
+    .contact-links {
+        grid-column: 1;
+        grid-row: 4;
+    }
+
+    /* 16px inputs keep iOS from zooming in on focus */
+    .contact-field input,
+    .contact-field textarea {
+        font-size: 16px;
+    }
+}
+
+/* Short laptop windows: let it scroll rather than overlap */
+@media (min-width: 769px) and (max-height: 620px) {
+    .contact-page {
+        height: auto;
+        overflow-y: auto;
+    }
+
+    .contact-layout {
+        height: auto;
+        min-height: 100vh;
+        row-gap: 3rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .contact-send::after,
+    .contact-links a::after,
+    .contact-field input,
+    .contact-field textarea {
+        transition: none;
+    }
+}

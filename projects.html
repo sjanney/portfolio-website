@@ -1,580 +1,112 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="description" content="Shane Janney — Projects">
-    <title>Shane Janney — Projects</title>
+    <meta name="description" content="Projects by Shane Janney.">
+    <meta name="author" content="Shane Janney">
+    <meta name="theme-color" content="#fcfcfc">
     <link rel="icon" type="image/gif" href="assets/images/vhs-tape.gif">
-    <link rel="stylesheet" href="assets/css/styles.css">
-    <link rel="stylesheet" href="assets/css/Stack.css">
-    <link rel="stylesheet" href="assets/css/Folder.css">
-    
-    <style>
-        .projects-content {
-            padding-top: 7rem;
-            padding-bottom: 4rem;
-            max-width: 1120px;
-            margin: 0 auto;
-            padding-left: 2rem;
-            padding-right: 2rem;
-        }
-        
-        .projects-header {
-            display: flex;
-            align-items: end;
-            justify-content: space-between;
-            gap: 2rem;
-            margin-bottom: 3rem;
-            padding-bottom: 1.25rem;
-            border-bottom: 1px solid rgba(26, 26, 26, 0.12);
-        }
-        
-        .projects-title {
-            font-size: 2.5rem;
-            font-weight: normal;
-            margin-bottom: 0.5rem;
-        }
-        
-        .projects-subtitle {
-            color: var(--text-secondary);
-            max-width: 20rem;
-            font-size: 0.95rem;
-            line-height: 1.45;
-            text-align: right;
-        }
-        
-        .project-item {
-            display: grid;
-            grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-            gap: 3rem;
-            align-items: center;
-            min-height: 30rem;
-            margin-bottom: 3.5rem;
-            padding: 0 0 3.5rem;
-            border-bottom: 1px solid rgba(26, 26, 26, 0.1);
-        }
-
-        .project-item:last-child {
-            margin-bottom: 0;
-        }
-
-        .project-index {
-            display: block;
-            margin-bottom: 1.25rem;
-            color: var(--text-caption);
-            font-size: 0.7rem;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-        }
-        
-        .project-info h2 {
-            font-size: 2rem;
-            font-weight: normal;
-            margin-bottom: 1rem;
-        }
-        
-        .project-info p {
-            max-width: 31rem;
-            font-size: 1rem;
-            line-height: 1.55;
-            color: var(--text-secondary);
-            margin-bottom: 0.85rem;
-        }
-        
-        .project-meta {
-            font-size: 0.95rem;
-            color: #888;
-            border-left: 2px solid #ddd;
-            padding-left: 1rem;
-            margin-top: 1.5rem;
-            line-height: 1.6;
-        }
-        
-        .project-stack-container {
-            width: 100%;
-            max-width: 550px;
-            height: 430px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .project-video {
-            width: 100%;
-            max-height: 430px;
-            border-radius: 1.25rem;
-            object-fit: contain;
-            box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.1);
-        }
-
-        @media (max-width: 768px) {
-            .project-item {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-                min-height: 0;
-                margin-bottom: 2.5rem;
-                padding-bottom: 2.5rem;
-            }
-            .project-stack-container {
-                height: 300px;
-                order: -1; /* Image stack above text on mobile */
-            }
-            .projects-header {
-                display: block;
-                margin-bottom: 2.25rem;
-            }
-            .projects-subtitle {
-                margin-top: 0.65rem;
-                text-align: left;
-            }
-            .projects-title {
-                font-size: 1.75rem;
-            }
-            .project-info h2 {
-                font-size: 1.5rem;
-            }
-            .projects-subtitle,
-            .project-info p {
-                font-size: 1rem;
-            }
-        }
-        
-        @media (max-width: 480px) {
-            .projects-content {
-                padding-top: 5.5rem;
-                padding-left: 1rem;
-                padding-right: 1rem;
-            }
-
-            .project-stack-container {
-                height: 250px;
-            }
-
-            .project-info h2 {
-                font-size: 1.35rem;
-            }
-
-            .project-info p {
-                font-size: 0.9rem;
-            }
-        }
-    </style>
+    <meta property="og:title" content="Shane Janney — Projects">
+    <meta property="og:description" content="Projects by Shane Janney.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="assets/images/web/stem-teaser-poster.jpg">
+    <title>Shane Janney — Projects</title>
+    <link rel="stylesheet" href="assets/css/styles.css?v=4">
+    <link rel="stylesheet" href="assets/css/projects.css?v=6">
 </head>
-<body class="dev-work-page">
-    <main class="dev-container">
-        <!-- Navigation -->
-        <nav class="nav" id="nav">
-            <a href="index.html" class="nav-link">home</a>
-            <a href="bio.html" class="nav-link">bio</a>
-            <a href="work.html" class="nav-link">creative work</a>
-            <a href="contact.html" class="nav-link">contact</a>
-            <a href="projects.html" class="nav-link active">projects</a>
-            <a href="dev-work.html" class="nav-link">dev work</a>
-        </nav>
 
-        <!-- Time & Location -->
-        <div class="meta-info" id="metaInfo">
-            <div class="meta-time" id="metaTime">--:-- --</div>
-            <div class="meta-location" id="metaLocation">locating...</div>
-        </div>
+<body class="projects-page">
+    <nav class="nav" id="nav">
+        <a href="index.html" class="nav-link">home</a>
+        <a href="work.html" class="nav-link">creative work</a>
+        <a href="contact.html" class="nav-link">contact</a>
+        <a href="projects.html" class="nav-link" aria-current="page">projects</a>
+    </nav>
 
-        <div class="projects-content">
-            <header class="projects-header">
-                <h1 class="projects-title">projects</h1>
-                <p class="projects-subtitle">startup ventures and independent work.</p>
-            </header>
-            
-            <article class="project-item">
-                <div class="project-info">
-                    <span class="project-index">01 / venture</span>
-                    <h2>Chord</h2>
-                    <p>
-                        A stealth-startup application designed to let people share and discover music purely through personal connections. 
-                    </p>
-                    <p>
-                        The platform focused on organic, relationship-driven music discovery rather than algorithmic curation. It successfully reached the pre-seed stage and gained meaningful early traction before ultimately shutting down.
-                    </p>
-                    <div class="project-meta">
-                        <strong>Role:</strong> Founder / Engineer<br>
-                        <strong>Status:</strong> Shut down (Pre-seed)
-                    </div>
-                </div>
-                
-                <div id="music-app-stack" class="project-stack-container"></div>
-            </article>
-            
-            <article class="project-item">
-                <div class="project-info">
-                    <span class="project-index">02 / venture</span>
-                    <h2><a href="https://stem-kappa.vercel.app/" target="_blank" style="text-decoration: underline; text-underline-offset: 2px; color: inherit;">stem ↗</a></h2>
-                    <p>
-                        A visual design research tool for creatives. 
-                    </p>
-                    <p>
-                        The platform was designed to help creatives streamline and manage their visual research process. It reached the pre-seed stage and is now out of stealth, though development is currently on pause.
-                    </p>
-                    <div class="project-meta">
-                        <strong>Role:</strong> Founder / Engineer<br>
-                        <strong>Status:</strong> On pause (Pre-seed)
-                    </div>
-                </div>
-                
-                <div class="project-stack-container">
-                    <video class="project-video" src="stem_teaser.mp4" autoplay loop muted playsinline></video>
-                </div>
-            </article>
-        </div>
+    <div class="meta-info" id="metaInfo">
+        <div class="meta-time" id="metaTime">--:-- --</div>
+        <div class="meta-location" id="metaLocation">locating...</div>
+    </div>
+
+    <main class="projects">
+        <h1 class="projects-heading">projects</h1>
+
+        <!-- One article per project: media on top, name and one line below.
+             Each grows into view as it scrolls in (assets/css/projects.css). -->
+        <article class="project" id="stem">
+            <a class="project-link" href="stem.html" aria-label="stem: a visual design research tool for creatives">
+            <div class="project-media" style="view-transition-name: project-stem">
+                <video src="assets/videos/stem-teaser.mp4" poster="assets/images/web/stem-teaser-poster.jpg"
+                    width="1600" height="840" autoplay muted loop playsinline preload="metadata"
+                    aria-label="stem teaser: a moodboard of images, sketches and colour palettes being arranged on a canvas"></video>
+            </div>
+            <div class="project-text">
+                <h2 class="project-name">stem</h2>
+                <p class="project-line">A visual design research tool for creatives.</p>
+            </div>
+            </a>
+        </article>
+
+        <article class="project" id="driftfix">
+            <a class="project-link" href="driftfix.html" aria-label="Driftfix: every breaking API change, delivered as a tested pull request">
+            <div class="project-media" style="view-transition-name: project-driftfix">
+                <video src="assets/videos/driftfix-teaser.mp4" poster="assets/images/web/driftfix-teaser-poster.jpg"
+                    width="1600" height="840" autoplay muted loop playsinline preload="metadata"
+                    aria-label="Driftfix teaser: the landing page&#x27;s moving gradient, then the migration dashboard"></video>
+            </div>
+            <div class="project-text">
+                <h2 class="project-name">driftfix</h2>
+                <p class="project-line">Every breaking API change, delivered as a tested pull request.</p>
+            </div>
+            </a>
+        </article>
+
+        <article class="project" id="togmi">
+            <a class="project-link" href="togmi.html" aria-label="Togmi: a whiteboard with everyone on it">
+            <div class="project-media" style="view-transition-name: project-togmi">
+                <video src="assets/videos/togmi-teaser.mp4" poster="assets/images/web/togmi-teaser-poster.jpg"
+                    width="1600" height="840" autoplay muted loop playsinline preload="metadata"
+                    aria-label="Togmi teaser: two people sketching a diagram and adding a sticky note on a shared board"></video>
+            </div>
+            <div class="project-text">
+                <h2 class="project-name">togmi</h2>
+                <p class="project-line">A whiteboard with everyone on it.</p>
+            </div>
+            </a>
+        </article>
+
+        <article class="project" id="prism">
+            <a class="project-link" href="prism.html" aria-label="Prism: search driving data by describing what you want">
+            <div class="project-media" style="view-transition-name: project-prism">
+                <video src="assets/videos/prism-teaser.mp4" poster="assets/images/web/prism-teaser-poster.jpg"
+                    width="1600" height="840" autoplay muted loop playsinline preload="metadata"
+                    aria-label="Prism teaser: searching for city street at night in the terminal app and stepping through the matches"></video>
+            </div>
+            <div class="project-text">
+                <h2 class="project-name">prism</h2>
+                <p class="project-line">Search driving data by describing what you want.</p>
+            </div>
+            </a>
+        </article>
+
+        <article class="project" id="mario">
+            <a class="project-link" href="mario.html" aria-label="Mario RL: how the reward shapes what an RL agent learns to see">
+            <div class="project-media" style="view-transition-name: project-mario">
+                <video src="assets/videos/mario-teaser.mp4" poster="assets/images/web/mario-teaser-poster.jpg"
+                    width="1600" height="840" autoplay muted loop playsinline preload="metadata"
+                    aria-label="Mario RL teaser: a trained agent playing World 1-1 beside its Grad-CAM saliency map"></video>
+            </div>
+            <div class="project-text">
+                <h2 class="project-name">mario rl</h2>
+                <p class="project-line">How the reward shapes what an RL agent learns to see.</p>
+            </div>
+            </a>
+        </article>
     </main>
 
-    <script src="assets/js/script.js" defer></script>
-    
-    <!-- React and ReactDOM -->
-    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-    
-    <!-- Framer Motion -->
-    <script src="https://unpkg.com/framer-motion@11.16.0/dist/framer-motion.js"></script>
-    
-    <!-- Babel for JSX -->
-    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-    
-    <script type="text/babel">
-        const { useState, useEffect } = React;
-        const { createRoot } = ReactDOM;
-        const { motion, useMotionValue, useTransform } = window.Motion;
-
-        function CardRotate({ children, onSendToBack, sensitivity, disableDrag = false }) {
-          const x = useMotionValue(0);
-          const y = useMotionValue(0);
-          const rotateX = useTransform(y, [-100, 100], [60, -60]);
-          const rotateY = useTransform(x, [-100, 100], [-60, 60]);
-
-          function handleDragEnd(_, info) {
-            if (Math.abs(info.offset.x) > sensitivity || Math.abs(info.offset.y) > sensitivity) {
-              onSendToBack();
-            } else {
-              x.set(0);
-              y.set(0);
-            }
-          }
-
-          if (disableDrag) {
-            return (
-              <motion.div className="card-rotate-disabled" style={{ x: 0, y: 0 }}>
-                {children}
-              </motion.div>
-            );
-          }
-
-          return (
-            <motion.div
-              className="card-rotate"
-              style={{ x, y, rotateX, rotateY }}
-              drag
-              dragConstraints={{ top: 0, right: 0, bottom: 0, left: 0 }}
-              dragElastic={0.6}
-              whileTap={{ cursor: 'grabbing' }}
-              onDragEnd={handleDragEnd}
-            >
-              {children}
-            </motion.div>
-          );
-        }
-
-        function Stack({
-          randomRotation = false,
-          sensitivity = 200,
-          cards = [],
-          animationConfig = { stiffness: 260, damping: 20 },
-          sendToBackOnClick = false,
-          autoplay = false,
-          autoplayDelay = 3000,
-          pauseOnHover = false,
-          mobileClickOnly = false,
-          mobileBreakpoint = 768
-        }) {
-          const [isMobile, setIsMobile] = useState(false);
-          const [isPaused, setIsPaused] = useState(false);
-
-          useEffect(() => {
-            const checkMobile = () => {
-              setIsMobile(window.innerWidth < mobileBreakpoint);
-            };
-
-            checkMobile();
-            window.addEventListener('resize', checkMobile);
-            return () => window.removeEventListener('resize', checkMobile);
-          }, [mobileBreakpoint]);
-
-          const shouldDisableDrag = mobileClickOnly && isMobile;
-          const shouldEnableClick = sendToBackOnClick || shouldDisableDrag;
-
-          const [stack, setStack] = useState(() => {
-            if (cards.length) {
-              return cards.map((content, index) => ({ id: index + 1, content }));
-            }
-            return [];
-          });
-
-          useEffect(() => {
-            if (cards.length) {
-              setStack(cards.map((content, index) => ({ id: index + 1, content })));
-            }
-          }, [cards]);
-
-          const sendToBack = id => {
-            setStack(prev => {
-              const newStack = [...prev];
-              const index = newStack.findIndex(card => card.id === id);
-              const [card] = newStack.splice(index, 1);
-              newStack.unshift(card);
-              return newStack;
-            });
-          };
-
-          useEffect(() => {
-            if (autoplay && stack.length > 1 && !isPaused) {
-              const interval = setInterval(() => {
-                const topCardId = stack[stack.length - 1].id;
-                sendToBack(topCardId);
-              }, autoplayDelay);
-
-              return () => clearInterval(interval);
-            }
-          }, [autoplay, autoplayDelay, stack, isPaused]);
-
-          return (
-            <div
-              className="stack-container"
-              onMouseEnter={() => pauseOnHover && setIsPaused(true)}
-              onMouseLeave={() => pauseOnHover && setIsPaused(false)}
-            >
-              {stack.map((card, index) => {
-                const randomRotate = randomRotation ? Math.random() * 10 - 5 : 0;
-                return (
-                  <CardRotate
-                    key={card.id}
-                    onSendToBack={() => sendToBack(card.id)}
-                    sensitivity={sensitivity}
-                    disableDrag={shouldDisableDrag}
-                  >
-                    <motion.div
-                      className="card"
-                      onClick={() => shouldEnableClick && sendToBack(card.id)}
-                      animate={{
-                        rotateZ: (stack.length - index - 1) * 4 + randomRotate,
-                        scale: 1 + index * 0.06 - stack.length * 0.06,
-                        transformOrigin: '90% 90%'
-                      }}
-                      initial={false}
-                      transition={{
-                        type: 'spring',
-                        stiffness: animationConfig.stiffness,
-                        damping: animationConfig.damping
-                      }}
-                    >
-                      {card.content}
-                    </motion.div>
-                  </CardRotate>
-                );
-              })}
-            </div>
-          );
-        }
-
-        const darkenColor = (hex, percent) => {
-          let color = hex.startsWith('#') ? hex.slice(1) : hex;
-          if (color.length === 3) {
-            color = color
-              .split('')
-              .map(c => c + c)
-              .join('');
-          }
-          const num = parseInt(color.slice(0, 6), 16);
-          let r = (num >> 16) & 0xff;
-          let g = (num >> 8) & 0xff;
-          let b = num & 0xff;
-          r = Math.max(0, Math.min(255, Math.floor(r * (1 - percent))));
-          g = Math.max(0, Math.min(255, Math.floor(g * (1 - percent))));
-          b = Math.max(0, Math.min(255, Math.floor(b * (1 - percent))));
-          return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1).toUpperCase();
-        };
-
-        const Folder = ({ color = '#5227FF', size = 1, items = [], className = '', isMobile = false }) => {
-          const maxItems = 3;
-          const papers = items.slice(0, maxItems);
-          while (papers.length < maxItems) {
-            papers.push(null);
-          }
-
-          const [open, setOpen] = useState(false);
-          const [paperOffsets, setPaperOffsets] = useState(Array.from({ length: maxItems }, () => ({ x: 0, y: 0 })));
-
-          const folderBackColor = darkenColor(color, 0.08);
-          const paper1 = darkenColor('#ffffff', 0.1);
-          const paper2 = darkenColor('#ffffff', 0.05);
-          const paper3 = '#ffffff';
-
-          const handleClick = () => {
-            setOpen(prev => !prev);
-            if (open) {
-              setPaperOffsets(Array.from({ length: maxItems }, () => ({ x: 0, y: 0 })));
-            }
-          };
-
-          const handlePaperMouseMove = (e, index) => {
-            if (!open) return;
-            const rect = e.currentTarget.getBoundingClientRect();
-            const centerX = rect.left + rect.width / 2;
-            const centerY = rect.top + rect.height / 2;
-            const offsetX = (e.clientX - centerX) * 0.15;
-            const offsetY = (e.clientY - centerY) * 0.15;
-            setPaperOffsets(prev => {
-              const newOffsets = [...prev];
-              newOffsets[index] = { x: offsetX, y: offsetY };
-              return newOffsets;
-            });
-          };
-
-          const handlePaperMouseLeave = (e, index) => {
-            setPaperOffsets(prev => {
-              const newOffsets = [...prev];
-              newOffsets[index] = { x: 0, y: 0 };
-              return newOffsets;
-            });
-          };
-
-          const folderStyle = {
-            '--folder-color': color,
-            '--folder-back-color': folderBackColor,
-            '--paper-1': paper1,
-            '--paper-2': paper2,
-            '--paper-3': paper3
-          };
-
-          const folderClassName = `folder ${open ? 'open' : ''}`.trim();
-          const scaleStyle = { transform: `scale(${size})` };
-
-          return (
-            <div style={scaleStyle} className={className}>
-              <div
-                className={folderClassName}
-                style={folderStyle}
-                onMouseEnter={() => { if (!isMobile) setOpen(true); }}
-                onMouseLeave={() => {
-                  if (!isMobile) {
-                    setOpen(false);
-                    setPaperOffsets(Array.from({ length: maxItems }, () => ({ x: 0, y: 0 })));
-                  }
-                }}
-                onClick={() => {
-                  if (isMobile) {
-                    handleClick();
-                  }
-                }}
-                onKeyDown={e => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    handleClick();
-                  }
-                }}
-                tabIndex={0}
-                role="button"
-                aria-expanded={open}
-                aria-label={open ? 'Close folder' : 'Open folder'}
-              >
-                <div className="folder__back">
-                  {papers.map((item, i) => (
-                    <div
-                      key={i}
-                      className={`paper paper-${i + 1}`}
-                      onMouseMove={e => handlePaperMouseMove(e, i)}
-                      onMouseLeave={e => handlePaperMouseLeave(e, i)}
-                      style={
-                        open
-                          ? {
-                              '--magnet-x': `${paperOffsets[i]?.x || 0}px`,
-                              '--magnet-y': `${paperOffsets[i]?.y || 0}px`
-                            }
-                          : {}
-                      }
-                    >
-                      {item}
-                    </div>
-                  ))}
-                  <div className="folder__front"></div>
-                  <div className="folder__front right"></div>
-                </div>
-              </div>
-            </div>
-          );
-        };
-
-        // Render the component
-        const images = [
-          "Image 8-15-25 at 2.58 PM.jpeg",
-          "Screenshot 2025-10-16 at 8.19.17 AM.png",
-          "1FD91DF7-9137-4BE3-B62D-88A75CC78880.jpeg"
-        ];
-
-        const cards = images.map((src, i) => (
-          <img 
-            key={i} 
-            src={src} 
-            alt={`project-image-${i}`} 
-            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-          />
-        ));
-
-        const FolderWrapper = ({ items }) => {
-          const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
-
-          useEffect(() => {
-            const handleResize = () => setIsMobile(window.innerWidth <= 768);
-            window.addEventListener('resize', handleResize);
-            return () => window.removeEventListener('resize', handleResize);
-          }, []);
-
-          return (
-            <div className="folder-container" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: isMobile ? '250px' : '400px' }}>
-              {isMobile ? (
-                <Stack 
-                  randomRotation={true}
-                  sensitivity={180}
-                  sendToBackOnClick={true}
-                  cards={items} 
-                />
-              ) : (
-                <React.Fragment>
-                  <Folder 
-                    color="#5227FF"
-                    size={2.5} 
-                    items={items} 
-                    isMobile={false}
-                  />
-                  <p style={{ 
-                    marginTop: '2.5rem', 
-                    color: 'var(--text-secondary)', 
-                    fontSize: '0.85rem', 
-                    letterSpacing: '0.05em',
-                    opacity: 0.6,
-                    pointerEvents: 'none'
-                  }}>
-                    hover me!
-                  </p>
-                </React.Fragment>
-              )}
-            </div>
-          );
-        };
-
-        const rootElement = document.getElementById('music-app-stack');
-        if (rootElement) {
-          const root = createRoot(rootElement);
-          root.render(<FolderWrapper items={cards} />);
-        }
-    </script>
+    <script src="assets/js/script.js?v=4" defer></script>
 </body>
+
 </html>

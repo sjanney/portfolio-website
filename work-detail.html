@@ -7,21 +7,17 @@
     <meta name="description" content="Shane Janney — Work Detail">
     <title>Shane Janney — Work Detail</title>
     <link rel="icon" type="image/gif" href="assets/images/vhs-tape.gif">
-    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/styles.css?v=4">
 </head>
 
 <body class="work-detail-page">
-    <!-- Cursor glow overlay -->
-    <div class="cursor-glow" id="cursorGlow"></div>
 
     <!-- Navigation -->
     <nav class="nav" id="nav">
-        <a href="index.html" class="nav-link" data-index="0">home</a>
-        <a href="bio.html" class="nav-link" data-index="1">bio</a>
+        <a href="index.html" class="nav-link">home</a>
         <a href="work.html" class="nav-link" data-index="2">creative work</a>
         <a href="contact.html" class="nav-link" data-index="3">contact</a>
         <a href="projects.html" class="nav-link" data-index="4">projects</a>
-        <a href="dev-work.html" class="nav-link" data-index="5">dev work</a>
     </nav>
 
     <!-- Meta info (Time/Location) -->
@@ -30,19 +26,22 @@
         <div class="meta-location" id="metaLocation">locating...</div>
     </div>
 
-    <!-- Slawn Gallery -->
+    <!-- Slawn Gallery: full-screen cover photo, then the rest of the event below -->
     <main class="slawn-gallery" id="slawnGallery" hidden>
-        <header class="slawn-gallery-header">
-            <div>
-                <span class="detail-date">04/17/24</span>
-                <h1 class="slawn-gallery-title">slawn on w14th street</h1>
+        <section class="slawn-hero">
+            <img src="assets/images/web/slawn-hero.jpg" width="1184" height="822"
+                alt="Olaolu Slawn's wooden sculpture of a child holding a soccer ball"
+                class="slawn-hero-image" fetchpriority="high">
+            <div class="slawn-hero-text">
+                <p class="slawn-hero-intro">an event hosted by saatchi yates, featuring new work by Olaolu Slawn for the nigeria national team<br class="slawn-hero-break"> along with some other related work</p>
+                <h1 class="slawn-gallery-title">slawn on w14th</h1>
             </div>
-            <p class="slawn-gallery-intro">gallery opening / new york</p>
-        </header>
+        </section>
 
-        <div class="slawn-gallery-grid" id="slawnGalleryGrid" aria-label="Slawn gallery photos"></div>
-
-        <a href="work.html" class="slawn-gallery-back">← back to work</a>
+        <section class="slawn-gallery-body">
+            <div class="slawn-gallery-grid" id="slawnGalleryGrid" aria-label="Slawn gallery photos"></div>
+            <a href="work.html" class="slawn-gallery-back">← back to work</a>
+        </section>
     </main>
 
     <!-- Main Detail Section -->
@@ -59,8 +58,8 @@
         </div>
     </main>
 
-    <script src="assets/js/script.js" defer></script>
-    <script src="assets/js/slawn-gallery.js" defer></script>
+    <script src="assets/js/script.js?v=4" defer></script>
+    <script src="assets/js/slawn-gallery.js?v=2" defer></script>
     <script>
         const workItems = [
             {

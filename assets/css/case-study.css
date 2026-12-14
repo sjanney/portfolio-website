@@ -1,0 +1,255 @@
+/* ========================================
+   CASE STUDY PAGE (stem.html; reuse for other projects)
+   A full-screen cover (same pattern as the event galleries), then a short
+   write-up and feature clips, on the same white as projects.
+   ======================================== */
+@view-transition {
+    navigation: auto;
+}
+
+.case-page {
+    background: #fcfcfc;
+}
+
+/* ---------- Cover ----------
+   The project's video fills the screen (same pattern as the event galleries).
+   It fades into the page white at the bottom, where the title sits, and a
+   little at the top, behind the header. */
+.case-hero {
+    position: relative;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    background: #fcfcfc;
+}
+
+.case-hero-media,
+.case-hero-media video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.case-hero-media video {
+    display: block;
+    object-fit: cover;
+}
+
+.case-hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(to bottom, rgba(252, 252, 252, 0.85), rgba(252, 252, 252, 0) 16%),
+        linear-gradient(to top, #fcfcfc 0%, rgba(252, 252, 252, 0.9) 14%, rgba(252, 252, 252, 0) 42%);
+    pointer-events: none;
+}
+
+.case-hero-text {
+    position: absolute;
+    z-index: 1;
+    left: calc(env(safe-area-inset-left, 0px) + var(--page-padding));
+    right: calc(env(safe-area-inset-right, 0px) + var(--page-padding));
+    bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(1.25rem, 4vh, 2.5rem));
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.case-hero-intro {
+    max-width: 24rem;
+    padding-bottom: 0.5em;
+    color: var(--text-secondary);
+    font-size: clamp(0.8rem, 1vw, 1.05rem);
+    line-height: 1.4;
+}
+
+.case-title {
+    flex: 0 0 auto;
+    line-height: 0;
+}
+
+/* The project's own logo stands in for the title */
+.case-logo {
+    display: block;
+    width: auto;
+    height: clamp(2.75rem, 4.8vw, 4.5rem);
+}
+
+/* Projects without a logo: the name, set at the logo's height */
+.case-title-text {
+    font-size: clamp(2.5rem, 4.6vw, 4.25rem);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1;
+}
+
+/* ---------- Write-up ---------- */
+.case-intro,
+.case-features,
+.case-footer {
+    padding-left: var(--page-padding);
+    padding-right: var(--page-padding);
+}
+
+.case-intro {
+    max-width: 62rem;
+    padding-top: clamp(5rem, 14vh, 9rem);
+    padding-bottom: clamp(4rem, 10vh, 7rem);
+}
+
+.case-lede {
+    font-size: clamp(1.15rem, 1.9vw, 1.9rem);
+    line-height: 1.35;
+    letter-spacing: -0.005em;
+}
+
+.case-body {
+    margin-top: 1.25em;
+    max-width: 38rem;
+    color: var(--text-secondary);
+    font-size: clamp(0.92rem, 1.1vw, 1.05rem);
+    line-height: 1.5;
+}
+
+.case-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(26, 26, 26, 0.1);
+    list-style: none;
+    color: #777;
+    font-size: 0.8rem;
+}
+
+.case-facts a,
+.case-footer a {
+    color: var(--text-primary);
+}
+
+.case-facts a:hover,
+.case-footer a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* ---------- Feature clips: 2 × 2, each like a small projects card ---------- */
+.case-features {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(3.5rem, 8vh, 6rem) clamp(1.5rem, 3vw, 3rem);
+}
+
+.case-feature-media {
+    aspect-ratio: 1280 / 742;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #eceae6;
+}
+
+.case-feature-media video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.case-feature figcaption {
+    margin-top: 1rem;
+}
+
+.case-feature-name {
+    font-size: clamp(1.15rem, 1.5vw, 1.6rem);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+}
+
+.case-feature-line {
+    margin-top: 0.35em;
+    max-width: 32rem;
+    color: var(--text-secondary);
+    font-size: clamp(0.88rem, 1vw, 1rem);
+    line-height: 1.45;
+}
+
+/* ---------- Footer ---------- */
+.case-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-top: clamp(6rem, 16vh, 10rem);
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 3rem);
+    font-size: 0.85rem;
+}
+
+/* ---------- Motion: the same scroll-linked grow as the projects page ---------- */
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .case-feature {
+            animation: case-rise linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 80%;
+        }
+    }
+}
+
+@keyframes case-rise {
+    from {
+        transform: translateY(2rem) scale(0.97);
+        opacity: 0;
+    }
+    to {
+        transform: none;
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation: none !important;
+    }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 768px) {
+    .case-hero-text {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+
+    .case-hero-intro {
+        max-width: 17rem;
+        padding-bottom: 0;
+        font-size: 0.78rem;
+    }
+
+
+    .case-logo {
+        height: 2.75rem;
+    }
+
+    .case-title-text {
+        font-size: 2.5rem;
+    }
+
+    .case-features {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .case-feature-media {
+        border-radius: 8px;
+    }
+
+
+    .case-footer {
+        flex-direction: column-reverse;
+        gap: 1rem;
+    }
+}

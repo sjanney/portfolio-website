@@ -8,27 +8,28 @@
 
     if (!gallery || !galleryGrid || id !== 0) return;
 
+    // [file, width, height] so each thumbnail reserves its space before it loads
+    // IMG_1327 is the cover photo (assets/images/web/slawn-hero.jpg)
     const photos = [
-        'IMG_1132.jpeg',
-        'IMG_1137.jpeg',
-        'IMG_1142.jpeg',
-        'IMG_1145.jpeg',
-        'IMG_1150.jpeg',
-        'IMG_1151.jpeg',
-        'IMG_1154.jpeg',
-        'IMG_1155.jpeg',
-        'IMG_1160.jpeg',
-        'IMG_1172.jpeg',
-        'IMG_1238.jpeg',
-        'IMG_1266.jpeg',
-        'IMG_1267.jpeg',
-        'IMG_1283.jpeg',
-        'IMG_1287.jpeg',
-        'IMG_1298.jpeg',
-        'IMG_1299.jpeg',
-        'IMG_1316.jpeg',
-        'IMG_1321.jpeg',
-        'IMG_1327.jpeg'
+        ['IMG_1132.jpeg', 1012, 1800],
+        ['IMG_1137.jpeg', 1012, 1800],
+        ['IMG_1142.jpeg', 1012, 1800],
+        ['IMG_1145.jpeg', 1012, 1800],
+        ['IMG_1150.jpeg', 1800, 1012],
+        ['IMG_1151.jpeg', 1800, 1200],
+        ['IMG_1154.jpeg', 1800, 1200],
+        ['IMG_1155.jpeg', 1012, 1800],
+        ['IMG_1160.jpeg', 1012, 1800],
+        ['IMG_1172.jpeg', 1012, 1800],
+        ['IMG_1238.jpeg', 1800, 1012],
+        ['IMG_1266.jpeg', 1200, 1800],
+        ['IMG_1267.jpeg', 1200, 1800],
+        ['IMG_1283.jpeg', 1800, 1200],
+        ['IMG_1287.jpeg', 1012, 1800],
+        ['IMG_1298.jpeg', 1012, 1800],
+        ['IMG_1299.jpeg', 1012, 1800],
+        ['IMG_1316.jpeg', 1800, 1012],
+        ['IMG_1321.jpeg', 1800, 1012]
     ];
 
     const randomizedPhotos = [...photos];
@@ -66,7 +67,7 @@
         document.body.classList.add('lightbox-open');
     }
 
-    randomizedPhotos.forEach((filename, index) => {
+    randomizedPhotos.forEach(([filename, width, height], index) => {
         const button = document.createElement('button');
         const image = document.createElement('img');
 
@@ -75,6 +76,8 @@
         button.setAttribute('aria-label', `Open Slawn photo ${index + 1}`);
         image.src = `assets/images/slawn/${filename}?v=3`;
         image.alt = `Slawn gallery photo ${index + 1}`;
+        image.width = width;
+        image.height = height;
         image.loading = index < (window.innerWidth <= 768 ? 2 : 5) ? 'eager' : 'lazy';
         image.fetchPriority = index === 0 ? 'high' : 'auto';
         image.decoding = 'async';
@@ -110,5 +113,5 @@
 
     gallery.hidden = false;
     if (detail) detail.hidden = true;
-    document.title = 'Shane Janney — slawn on w14th street';
+    document.title = 'Shane Janney — slawn on w14th';
 })();

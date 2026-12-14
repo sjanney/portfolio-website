@@ -1,0 +1,5 @@
+distribution,n,btree_bytes,learned_bytes,memory_ratio
+uniform,10000,676992,984,688
+uniform,100000,6480960,9408,689
+uniform,1000000,64533024,93792,688
+uniform,5000000,322533024,468792,688

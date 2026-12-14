@@ -1,18 +1,28 @@
 {
-  "slug": "project-slug",
-  "title": "Project title",
-  "date": "MM/DD/YY",
-  "location": "Venue / City",
-  "assetDirectory": "assets/images/project-slug",
-  "galleryScript": "assets/js/project-slug-gallery.js",
+  "slug": "event-slug",
+  "workIndex": 0,
+  "title": "event title (shown uppercase over the cover)",
+  "description": "one or two lines about the event, shown small above the title",
+  "descriptionBreakAfter": "text the first line should end with on desktop",
+  "cover": {
+    "source": "assets/images/event-slug/IMG_0000.jpeg",
+    "file": "assets/images/web/event-slug-hero.jpg",
+    "crop": "ffmpeg crop=W:H:X:Y, about 1.44:1, subject on the left, open wall/space on the right for the text",
+    "alt": "what the cover photo shows"
+  },
+  "assetDirectory": "assets/images/event-slug",
+  "galleryScript": "assets/js/event-slug-gallery.js",
   "photos": [
-    "IMG_0001.jpeg",
-    "IMG_0002.jpeg"
+    ["IMG_0001.jpeg", 1012, 1800],
+    ["IMG_0002.jpeg", 1800, 1200]
   ],
   "layout": {
+    "hero": "full-screen cover photo (100svh, object-fit cover); header, time/location and text overlay it",
+    "galleryBackground": "#fcfcfc",
     "desktopColumns": 5,
-    "mobileColumns": 2,
-    "thumbnailMode": "square-cover",
-    "lightboxMode": "natural-dimensions"
+    "mobileColumns": 3,
+    "thumbnailMode": "natural-proportions, same longest side",
+    "lightboxMode": "natural-dimensions",
+    "reference": "work-detail.html?id=0 (slawn on w14th)"
   }
 }

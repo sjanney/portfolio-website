@@ -1,0 +1,4 @@
+structure,label,n,insert_us,lookup_during_insert_ns
+array,Sorted array,200000,19.1,
+btree,Block B+tree,200000,2.78,250
+learned,Learned index,200000,1.14,117
