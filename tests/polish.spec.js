@@ -53,6 +53,19 @@ test.describe('Site polish', () => {
     expect(text).not.toMatch(/[←↑→↓↖↗↘↙↻\-‐‑‒–—―]/);
   });
 
+  test('every page sets its text in the one site font', async ({ page }) => {
+    for (const path of sitePages) {
+      await page.goto(path);
+      await waitForPolish(page);
+      const others = await page.evaluate(() => [...document.querySelectorAll('body *')]
+        .filter(el => el.getBoundingClientRect().width && !el.closest('code, pre, svg')
+          && [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()))
+        .map(el => getComputedStyle(el).fontFamily)
+        .filter(f => !f.startsWith('Helvetica')));
+      expect([...new Set(others)], path).toEqual([]);
+    }
+  });
+
   for (const width of [320, 390, 768]) {
     test(`Mobile layouts stay inside the viewport at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });

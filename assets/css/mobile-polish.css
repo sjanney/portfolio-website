@@ -537,8 +537,16 @@ select {
 }
 
 @media (max-width: 520px) {
+    /* Time and location stay in the header, small, top right beside the nav */
     .meta-info {
-        display: none !important;
+        top: calc(env(safe-area-inset-top, 0px) + var(--page-padding) + 0.35rem) !important;
+        right: calc(env(safe-area-inset-right, 0px) + 1rem) !important;
+    }
+
+    .meta-time,
+    .meta-location {
+        font-size: 0.66rem;
+        line-height: 1.35;
     }
 
     .home-page .hero-caption {
@@ -575,5 +583,12 @@ select {
 
     .causal-pulse {
         display: none;
+    }
+}
+
+/* Too narrow for the nav and the time side by side */
+@media (max-width: 374px) {
+    .meta-info {
+        display: none !important;
     }
 }

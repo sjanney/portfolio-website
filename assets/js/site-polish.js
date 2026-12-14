@@ -24,8 +24,8 @@
     }
 
     function loadResponsiveStyles() {
-        appendStylesheet('assets/css/mobile-polish.css', 'data-site-polish');
-        appendStylesheet('assets/css/mobile-polish-fixes.css', 'data-site-polish-fixes');
+        appendStylesheet('assets/css/mobile-polish.css?v=2', 'data-site-polish');
+        appendStylesheet('assets/css/mobile-polish-fixes.css?v=2', 'data-site-polish-fixes');
     }
 
     function loadHuginnResearch() {

@@ -274,7 +274,7 @@ test.describe('Portfolio Website Tests', () => {
       await expect(page.locator('.nav-link[aria-current="page"]')).toHaveText('projects');
       await expect(page.locator('.project')).toHaveCount(5);
       const stem = page.locator('.project').first();
-      await expect(stem.locator('.project-name')).toHaveText('stem');
+      await expect(stem.locator('.project-name img')).toHaveAttribute('alt', 'stem');
       await expect(stem.locator('.project-line')).toHaveText('A visual design research tool for creatives.');
 
       const video = stem.locator('video');
@@ -325,6 +325,11 @@ test.describe('Portfolio Website Tests', () => {
     await page.goto('/projects.html');
     await expect(page.locator('.project')).toHaveCount(5);
     const hrefs = await page.locator('.project-link').evaluateAll(els => els.map(e => e.getAttribute('href')));
+    // Projects with a real logo show it on the card; the others show their name
+    await expect(page.locator('.project-logo')).toHaveCount(3);
+    await expect(page.locator('#togmi .project-media img')).toHaveAttribute('src', /togmi-board/);
+    await expect(page.locator('#togmi .project-media video')).toHaveCount(0);
+    await expect(page.locator('#prism .project-name')).toHaveText('prism');
     expect(hrefs).toEqual(['stem.html', 'driftfix.html', 'togmi.html', 'prism.html', 'mario.html']);
     const pages = [
       { slug: 'driftfix', logo: 'Driftfix', link: 'https://driftfix-app.vercel.app/demo' },

@@ -17,12 +17,15 @@
     color: inherit;
 }
 
-.project-media video {
+.project-media video,
+.project-media img {
     transition: transform 0.8s var(--transition-smooth);
 }
 
 .project-link:hover .project-media video,
-.project-link:focus-visible .project-media video {
+.project-link:hover .project-media img,
+.project-link:focus-visible .project-media video,
+.project-link:focus-visible .project-media img {
     transform: scale(1.015);
 }
 
@@ -83,6 +86,17 @@
     line-height: 1;
 }
 
+.project-name-logo {
+    line-height: 0;
+}
+
+/* Projects with a logo show it in place of the name, at about the name's height */
+.project-logo {
+    display: block;
+    width: auto;
+    height: clamp(2.1rem, 2.9vw, 3.6rem);
+}
+
 .project-line {
     margin-top: 0.55em;
     font-size: clamp(0.92rem, 1.2vw, 1.4rem);
@@ -138,17 +152,63 @@
 }
 
 @media (max-width: 768px) {
+    /* Phones: a simple stacked list instead of one project per screen */
+    .projects {
+        padding-top: calc(env(safe-area-inset-top, 0px) + 5.25rem);
+        padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 3rem);
+    }
+
+    .project {
+        min-height: 0;
+        padding: 0;
+    }
+
+    .project + .project {
+        margin-top: 3.25rem;
+    }
+
     .project-media {
         height: auto;
         aspect-ratio: 1600 / 840;
         border-radius: 8px;
     }
 
+    .project-text {
+        margin-top: 0.9rem;
+    }
+
     .project-name {
-        font-size: 1.9rem;
+        font-size: 1.6rem;
+    }
+
+    .project-logo {
+        height: 1.85rem;
     }
 
     .project-line {
-        font-size: 0.95rem;
+        margin-top: 0.4em;
+        font-size: 0.92rem;
+        color: var(--text-secondary);
+    }
+}
+
+/* Small screens get a gentler grow so the cards never start tiny */
+@media (max-width: 768px) and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+        .project-media {
+            animation-name: project-grow-small;
+            animation-range: entry 0% entry 70%;
+        }
+    }
+}
+
+@keyframes project-grow-small {
+    from {
+        transform: scale(0.96);
+        opacity: 0.6;
+    }
+    to {
+        transform: none;
+        opacity: 1;
     }
 }
