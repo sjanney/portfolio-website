@@ -186,6 +186,12 @@
     font-size: 0.85rem;
 }
 
+.case-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+}
+
 /* ---------- Motion: the same scroll-linked grow as the projects page ---------- */
 @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
