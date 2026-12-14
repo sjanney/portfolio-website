@@ -216,3 +216,101 @@
         height: auto;
     }
 }
+
+/* Phones: readable sizes beat fitting one screen. The bio scrolls,
+   with the photo and name up top, then the intro, then the timeline. */
+@media (max-width: 768px) {
+    .bio-page {
+        --bio-text: 0.95rem;
+        --bio-small: 0.8rem;
+        height: auto;
+        overflow: visible;
+    }
+
+    .bio-container {
+        display: block;
+        height: auto;
+        padding: calc(env(safe-area-inset-top, 0px) + 5rem) var(--page-padding) calc(env(safe-area-inset-bottom, 0px) + 2rem);
+    }
+
+    .bio-top-section {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        column-gap: 1.1rem;
+        row-gap: 1.4rem;
+        align-items: end;
+    }
+
+    .bio-image {
+        height: 9.5rem;
+    }
+
+    .bio-header {
+        font-size: 0.92rem;
+        line-height: 1.45;
+        overflow-wrap: anywhere;
+    }
+
+    .bio-intro-text {
+        font-size: 0.98rem;
+        line-height: 1.55;
+    }
+
+    /* Timeline: date on its own line above each role, so titles get the full width */
+    .pglang-list {
+        display: block;
+        margin-top: 2.25rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid rgba(26, 26, 26, 0.08);
+    }
+
+    .pglang-item {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.3rem;
+        font-size: 0.95rem;
+    }
+
+    .pglang-item + .pglang-item {
+        margin-top: 1.35rem;
+    }
+
+    .pglang-date {
+        width: auto;
+        padding-top: 0;
+        font-size: 0.72rem;
+        letter-spacing: 0.04em;
+    }
+
+    .pglang-content {
+        gap: 0.6rem;
+    }
+
+    .pglang-icon {
+        width: 1.1rem;
+        height: 1.1rem;
+        margin-top: 0.1rem;
+    }
+
+    .pglang-title {
+        line-height: 1.35;
+    }
+
+    .pglang-desc {
+        margin-top: 0.25rem;
+        font-size: 0.84rem;
+        line-height: 1.45;
+    }
+
+    .bio-footer {
+        margin-top: 2.25rem;
+        padding-top: 1rem;
+        gap: 0.5rem 1.5rem;
+        font-size: 0.82rem;
+    }
+
+    .bio-footer a {
+        display: inline-block;
+        padding: 0.35rem 0;
+    }
+}

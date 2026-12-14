@@ -18,7 +18,26 @@ test.describe('Portfolio Website Tests', () => {
     await expect(page.locator('.bio-image')).toBeVisible();
   });
 
-  for (const viewport of [{ width: 1280, height: 720 }, { width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+  test('Home bio scrolls on phones with readable type and nothing cut off', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('permissionsPrompted', 'false'));
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+    const layout = await page.evaluate(() => ({
+      scrollWidth: document.scrollingElement.scrollWidth,
+      intro: parseFloat(getComputedStyle(document.querySelector('.bio-intro-text')).fontSize),
+      desc: parseFloat(getComputedStyle(document.querySelector('.pglang-desc')).fontSize),
+      footerTop: document.querySelector('.bio-footer').getBoundingClientRect().top + scrollY,
+      lastItemBottom: document.querySelector('.pglang-item:last-child').getBoundingClientRect().bottom + scrollY,
+      background: getComputedStyle(document.body).backgroundColor,
+    }));
+    expect(layout.scrollWidth).toBeLessThanOrEqual(390);
+    expect(layout.intro).toBeGreaterThanOrEqual(15);
+    expect(layout.desc).toBeGreaterThanOrEqual(13);
+    expect(layout.lastItemBottom).toBeLessThanOrEqual(layout.footerTop);
+    expect(layout.background).toBe('rgb(253, 251, 247)');
+  });
+
+  for (const viewport of [{ width: 1280, height: 720 }, { width: 1440, height: 900 }]) {
     test(`Home bio fits one ${viewport.width}x${viewport.height} screen on the beige background`, async ({ page }) => {
       await page.addInitScript(() => localStorage.setItem('permissionsPrompted', 'false'));
       await page.setViewportSize(viewport);

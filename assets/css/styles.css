@@ -1218,10 +1218,10 @@ a {
 }
 
 /* Phones: a soft fade behind the fixed nav and time, so text scrolling
-   underneath never collides with them. Full-bleed covers (home is a single
-   screen, and the creative work detail opens on a photo) keep a clear top. */
+   underneath never collides with them. The creative work detail opens on a
+   full-bleed photo, so it keeps a clear top. */
 @media (max-width: 768px) {
-    body:not(.work-detail-page):not(.bio-page)::before {
+    body:not(.work-detail-page)::before {
         content: '';
         position: fixed;
         top: 0;
