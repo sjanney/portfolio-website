@@ -346,7 +346,7 @@ test.describe('Portfolio Website Tests', () => {
     const hrefs = await page.locator('.project-link').evaluateAll(els => els.map(e => e.getAttribute('href')));
     // Projects with a real logo show it on the card; the others show their name
     await expect(page.locator('.project-logo')).toHaveCount(3);
-    await expect(page.locator('#togmi .project-media img')).toHaveAttribute('src', /togmi-board/);
+    await expect(page.locator('#togmi .project-media img')).toHaveAttribute('src', /togmi-mascots/);
     await expect(page.locator('#togmi .project-media video')).toHaveCount(0);
     await expect(page.locator('#prism .project-name')).toHaveText('prism');
     expect(hrefs).toEqual(['stem.html', 'driftfix.html', 'togmi.html', 'prism.html', 'mario.html']);
