@@ -82,7 +82,7 @@ test.describe('Learned indexes article', () => {
     await page.goto('/dev-work.html');
     await expect(page.locator('a[href="dev-huginn.html"]')).toBeVisible();
     await page.locator('a[href="dev-learned-indexes.html"]').click();
-    await expect(page).toHaveTitle('Learned Indexes for Filesystem Metadata: A From-Scratch Implementation and Benchmark Study — Shane Janney');
+    await expect(page).toHaveTitle('Learned Indexes for Filesystem Metadata: A From Scratch Implementation and Benchmark Study Shane Janney');
     await expect(page.locator('h1')).toContainText('Learned Indexes for Filesystem Metadata');
     await expect(page.locator('.dev-article-meta')).toContainText('Shane Janney');
     await expect(page.locator('body')).not.toContainText(/mermaid/i);

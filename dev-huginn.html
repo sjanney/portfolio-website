@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="A hands-on study of Huginn’s recurrent states: probing, text monitoring, and activation patching. Research and interactive results by Shane Janney.">
-  <title>Looking Inside a Language Model, One Loop at a Time — Shane Janney</title>
+  <meta name="description" content="I used Huginn to ask a simple monitoring question: what becomes readable inside a recurrent model as it thinks longer, and does that information actually matter to the answer?">
+  <title>Probing Recurrent Reasoning: Inside Huginn’s Hidden States Shane Janney</title>
   <link rel="icon" type="image/gif" href="assets/images/vhs-tape.gif">
   <link rel="stylesheet" href="assets/css/styles.css?v=4">
   <link rel="stylesheet" href="assets/css/huginn.css">
@@ -21,26 +21,30 @@
     <article class="dev-article">
       <header class="dev-article-header">
         <a class="back-link" href="dev-work.html">← back to dev work</a>
-        <h1>Looking Inside a Language Model, One Loop at a Time</h1>
+        <h1>Probing Recurrent Reasoning: Inside Huginn’s Hidden States</h1>
         <div class="dev-article-meta"><span>Shane Janney</span><span>September 2026</span></div>
         <div class="paper-links"><a href="assets/research/huginn/paper.pdf">Read the paper <span aria-hidden="true">↗</span></a><a href="#trajectory">Explore the results <span aria-hidden="true">↓</span></a></div>
       </header>
+
       <section class="dev-article-abstract" aria-label="Introduction">
-        <p>I wanted to see whether I could learn more about a model’s answer by inspecting its internal states than by asking it for an explanation. I used Huginn for this because it lets me change how many times it runs its recurrent block before producing a token. I could compare runs with different amounts of computation while keeping the model itself fixed.</p>
-        <p>I gave it a set of rule-following problems and trained small classifiers to identify which rule applied. Those classifiers did much better with the later internal states than with the written explanations. But Huginn’s own answers were still around chance. I also tried swapping states between problems, and didn’t find a clear effect on its answers. Here’s the setup, the results, and why I’m being careful about how I interpret them.</p>
+        <p>I started this project because I kept getting stuck on a basic monitoring problem. A language model can give you an explanation for an answer, but that explanation is still another piece of generated text. If the interesting part of the computation never becomes easy to verbalize, a text monitor may be looking in the wrong place.</p>
+        <p>Huginn gave me a clean way to test that idea because I can let the same model run for more recurrent passes without changing its weights. The surprising part was not just that a probe became good. On my held out set, a linear probe reached <strong>94.6% balanced accuracy at loop 18</strong> while monitors trained on Huginn's written rationales stayed near chance. But the obvious story falls apart one step later: Huginn itself was still around chance on the task, and counterfactual state patching caused <strong>zero donor directed answer flips</strong> in 24 tested pairs. So the result I am comfortable claiming is narrower, and more interesting to me: <strong>late linear decodability without demonstrated behavioral use.</strong></p>
       </section>
-      <nav class="article-contents" aria-label="Article sections"><a href="#background">Background</a><a href="#method">The setup</a><a href="#trajectory">Results</a><a href="#patching">Patching</a><a href="#limits">Limitations</a><a href="#resources">Paper &amp; data</a></nav>
+
+      <nav class="article-contents" aria-label="Article sections"><a href="#background">The question</a><a href="#frontier-context">GPT 6 context</a><a href="#method">Method</a><a href="#trajectory">Results</a><a href="#patching">Causal test</a><a href="#limits">Limits</a><a href="#resources">Sources</a></nav>
+
       <section id="background">
-        <h2>What are we looking at, exactly?</h2>
-        <p>A language model takes text and predicts what should come next. It breaks the text into <strong>tokens</strong>, which can be words, parts of words, or punctuation, and represents them as lists of numbers. A neural network transforms those numbers through a series of calculations. At the end, the model assigns scores to possible next tokens.</p>
-        <p>Two kinds of numbers matter here. The <strong>weights</strong> are the parameters learned during training. They determine how the network processes its input. The <strong>activations</strong> are the values produced as a particular input passes through it. Different prompts produce different activations even when the weights stay fixed.</p>
-        <p>Those activations are what I inspect in this project. They aren’t sentences we can just read, and individual numbers don’t usually come with a neat meaning. I need a test that asks whether they contain information about something specific.</p>
-        <h2>Why an explanation isn’t enough</h2>
-        <p>Asking a model to explain its answer gives us another piece of generated text. That explanation might be useful, but we can’t assume it lists the factors that caused the answer. To check that, I compare three things: what the model says, what a classifier can extract from its internal states, and what happens when I intervene on those states.</p>
-        <p>This is part of <strong>mechanistic interpretability</strong>: trying to understand a model by examining and testing its internal computation. My experiment addresses a small part of that problem. I’m tracking one known label in a controlled task, not trying to translate the model’s entire internal state into English.</p>
-        <h2>How a recurrent network works</h2>
-        <p>A recurrent network feeds an updated state back into the same computation. The state changes with each pass, while the weights remain fixed. You can think of the state as the numbers the network carries forward from the previous pass.</p>
-        <p>The walkthrough below follows a prompt through Huginn’s main components. Watch the highlighted block: the computation returns to the same core several times before moving on to the output. The captions explain what each part does.</p>
+        <h2>The question underneath the jargon</h2>
+        <p>During inference, a model's weights stay fixed but its <strong>activations</strong> keep changing. Those activations are not hidden English sentences waiting to be decoded. They are large numerical states. The useful question is smaller: <em>at this point in the computation, is a property I care about linearly readable from the state?</em></p>
+        <p>For this experiment, the property is the decision path in a controlled policy task. Some examples are governed by a base rule. Others contain an exception that reverses it. Because I generate the task, I know which path is correct for every example, so I can ask exactly when that label becomes recoverable from Huginn's recurrent state.</p>
+
+        <h2>Why one good probe is not enough</h2>
+        <p>The annoying part is that both observation channels can mislead you in different ways. A generated rationale might omit something the model used. A probe might recover something the model never used at all. So I wanted to keep three questions separate: <strong>what Huginn writes down, what its state makes readable, and what actually affects its behavior.</strong></p>
+        <p>That separation shaped the whole experiment. I use text monitors for the written explanation, linear probes for the recurrent state, then activation patching as a first attempt to push from correlation toward causality. If those measurements disagree, I do not want to average them into a cleaner story. The disagreement is the result.</p>
+
+        <h2>How Huginn gives me a compute dial</h2>
+        <p>Huginn repeatedly applies the same transformer core to an evolving hidden state. The parameters stay the same while the state changes from pass to pass. That means recurrence depth works like a compute dial: I can inspect the same checkpoint after 4, 8, 16, or 32 recurrent updates.</p>
+        <p>The walkthrough below shows the structure I am referring to. It is an architecture explainer, not a recording of the model thinking.</p>
         <figure class="dev-article-figure model-walkthrough" aria-labelledby="walkthrough-title">
           <div class="figure-heading"><h3 id="walkthrough-title">One token, from input to output</h3><span>Huginn · simplified architecture</span></div>
           <div class="model-structure" role="group" aria-label="Prompt to prelude to recurrent core to coda to next token">
@@ -52,103 +56,125 @@
           </div>
           <div class="model-caption" aria-live="polite"><strong id="model-stage-title">Start with the prompt</strong><p id="model-stage-description">The text is split into tokens so the model can process it numerically.</p></div>
           <div class="model-controls"><button id="model-play" type="button" disabled>Play walkthrough</button><button id="model-next" type="button" disabled>Next step →</button><span id="model-progress">1 / 9</span></div>
-          <figcaption>A structural animation, not a live model run or a visualization of measured activations. It shows four recurrent passes for clarity. The prompt representation is available to the core on every pass; the model weights stay fixed. Reduced-motion users can advance with Next step.</figcaption>
+          <figcaption>This is a structural illustration, not a live model run. Four recurrent passes are shown for readability. The experiment uses depths of 4, 8, 16, and 32.</figcaption>
         </figure>
       </section>
+
+      <section id="frontier-context">
+        <h2>GPT 6 Astra made the question feel less academic</h2>
+        <p>I was already interested in the gap between written explanations and internal state. GPT 6 Astra made that gap much harder to treat as a niche interpretability question.</p>
+        <p>OpenAI reports in the <a href="https://deploymentsafety.openai.com/gpt-6-astra/vision" target="_blank" rel="noopener noreferrer">GPT 6 Astra System Card</a> that Astra has substantially lower chain of thought monitorability than GPT 5.6 Sol in its evaluations. One reason is straightforward: Astra often needs fewer written reasoning steps, and longer traces are generally easier for monitors to inspect. OpenAI also finds that Astra is much better at controlling properties of its own written chain of thought. In the 750 to 1,250 token range, Astra followed those control instructions 60.9% of the time, compared with 16.1% for GPT 5.6 Sol and 1.7% for GPT 5.5 Thinking.</p>
+        <p>I want to be careful about the connection. Huginn is <strong>not</strong> a stand in for Astra's architecture, and OpenAI says the increase in controllability does not appear to be differentially caused by architectural changes. My Huginn rationales are also elicited explanations, not the private chain of thought signal OpenAI evaluates internally. The overlap is the monitoring problem itself: <strong>if written reasoning becomes a less dependable observation surface, what can activations tell us that text cannot?</strong></p>
+        <p>OpenAI explicitly points to monitoring methods beyond chain of thought as an important research direction. That is the reason I think this small experiment is useful. It lets me test one version of that question in a model where the recurrent state is accessible enough to inspect directly.</p>
+
+        <figure class="dev-article-figure" aria-labelledby="openai-monitorability-title">
+          <div class="figure-heading"><h3 id="openai-monitorability-title">Monitorability across reasoning length</h3><span>OpenAI · GPT 6 Astra System Card · Figure 22</span></div>
+          <a href="https://deploymentsafety.openai.com/gpt-6-astra/vision" target="_blank" rel="noopener noreferrer"><img src="https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/scatterplots_main.png" loading="lazy" decoding="async" alt="OpenAI Figure 22 comparing GPT 5.6 Sol and GPT 6 Astra monitorability across chain of thought and output lengths for different monitor scopes." style="display:block;width:100%;height:auto;margin:1rem 0;"></a>
+          <figcaption>OpenAI's Figure 22. In these evaluations, monitors generally do better when there is more written reasoning to inspect, while Astra is less monitorable than GPT 5.6 Sol through the chain of thought channel. <a href="https://deploymentsafety.openai.com/gpt-6-astra/vision" target="_blank" rel="noopener noreferrer">Source ↗</a></figcaption>
+        </figure>
+
+        <figure class="dev-article-figure" aria-labelledby="openai-control-title">
+          <div class="figure-heading"><h3 id="openai-control-title">Chain of thought controllability at matched reasoning lengths</h3><span>OpenAI · GPT 6 Astra System Card · Figure 28</span></div>
+          <a href="https://deploymentsafety.openai.com/gpt-6-astra/vision" target="_blank" rel="noopener noreferrer"><img src="https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image49.png" loading="lazy" decoding="async" alt="OpenAI Figure 28 showing chain of thought controllability versus reasoning length for GPT 5.5, GPT 5.6 Sol, and GPT 6 Astra." style="display:block;width:100%;height:auto;margin:1rem 0;"></a>
+          <figcaption>OpenAI's Figure 28. Astra follows constraints on its written reasoning substantially more often than the comparison models at matched lengths. OpenAI treats higher controllability as undesirable for monitorability. <a href="https://deploymentsafety.openai.com/gpt-6-astra/vision" target="_blank" rel="noopener noreferrer">Source ↗</a></figcaption>
+        </figure>
+      </section>
+
       <section id="why-huginn">
         <h2>Why I used Huginn</h2>
-        <p>Huginn lets me change the number of passes through that shared core while leaving its weights alone. That differs from a traditional sequence RNN, which often updates its state as it reads successive tokens. Here I’m changing the number of internal passes before the next token is produced.</p>
-        <p>Huginn feeds a hidden state through a transformer core, then feeds the result back through the same core. Each pass updates the state without changing the weights. For this experiment I used 4, 8, 16, and 32 passes, and saved the states along the way.</p>
-        <p>If you’re reading the equation below, <em>e</em> is the prompt representation, <em>h</em> is the internal state, and G is the core doing the update. θ is the set of model weights. After the last pass, a decoder turns the state into scores for the next token.</p>
+        <p>Recurrence itself is not the novelty here. The useful part is experimental control. I can run the same weights for a different number of passes, save the intermediate states, and ask when a known feature becomes easy for a simple classifier to recover.</p>
+        <p>If <em>e</em> is the prompt representation, <em>h</em> is the recurrent state, and G is the shared core with parameters θ, the update is:</p>
         <div class="formula" role="math" aria-label="The state at loop k equals the shared core applied to the previous state and prompt representation">h<sub>k</sub> = G<sub>θ</sub>(h<sub>k−1</sub>, e)</div>
-        <p>To read these states, I trained a <strong>probe</strong>: a small classifier that takes an activation vector and predicts a label. That’s worth spelling out because the probe and Huginn aren’t doing the same job. My classifier might find information that helps it predict the label even if Huginn ignores that information when answering.</p>
-        <p>I used activation patching to check whether changing a state would affect the answer. In practice, that meant saving a state from one problem, inserting it into another run, and letting the model continue.</p>
-        <p>So there are two separate questions throughout this page. <strong>Can the probe identify the right rule?</strong> And <strong>does that information affect Huginn’s answer?</strong> A good result on the first question doesn’t settle the second.</p>
+        <p>That lets me separate a change in <strong>computation depth</strong> from a change in <strong>model weights</strong>. If a probe gets better late in the run, I know I did not quietly switch to a larger checkpoint. The representation itself changed as the recurrent computation continued.</p>
+        <p>But that still does not tell me whether the model uses the feature. A probe is allowed to be opportunistic. So the second half of the project asks a harsher question: if I replace the recurrent state with one from a paired counterfactual example, does the answer move with it?</p>
       </section>
+
       <section id="method">
-        <h2>Building the task</h2>
-        <p>I generated 500 policy problems, grouped into 250 pairs. Each has a base rule and an exception. The base rule gives an allow-or-deny decision. To find out whether the exception applies, the model has to follow a chain of relationships and check a property at the end. If it applies, the answer reverses.</p>
-        <p>I know which rule should determine each answer because I generated the problems. That gives me the label for the probes: <strong>base rule or exception</strong>. I also made sure each label appears equally often with “allow” and “deny.” Otherwise, a classifier could get credit for recognizing the answer without telling me anything about which rule applied.</p>
+        <h2>I needed a task where I knew what to look for</h2>
+        <p>Real prompts are messy because the thing you want to measure is usually not labeled inside the computation. I avoided that problem by generating 500 synthetic policy problems arranged into 250 counterfactual pairs. Each problem contains a base rule plus a possible exception. The model follows a short relation chain, checks the endpoint, then decides whether the exception reverses the base decision.</p>
+        <p>That construction gives me a clean latent label: <strong>which path actually governs the answer, the base rule or the exception?</strong> I balance that label against the final allow or deny answer, so a probe cannot get a good score just by learning which output token is likely.</p>
         <figure class="dev-article-figure policy-demo">
           <div class="figure-heading"><h3>Try a simplified policy</h3><span>Illustration, not a model run</span></div>
-          <p>A badge grants entry. An active exception at the chain’s endpoint reverses that decision.</p>
+          <p>A badge grants entry. An active exception at the chain's endpoint reverses that decision.</p>
           <div class="policy-controls"><label><input id="badge" type="checkbox" checked> Person has a badge</label><label><input id="exception" type="checkbox"> Endpoint exception is active</label></div>
-          <div class="chain" aria-label="Illustrative two-hop relation chain"><span>Person</span><span aria-hidden="true">→</span><span>Team</span><span aria-hidden="true">→</span><span>Endpoint</span></div>
+          <div class="chain" aria-label="Illustrative two hop relation chain"><span>Person</span><span aria-hidden="true">→</span><span>Team</span><span aria-hidden="true">→</span><span>Endpoint</span></div>
           <div class="policy-result" aria-live="polite"><div><span>Decision path</span><strong id="policy-path">Base rule</strong></div><div><span>Final answer</span><strong id="policy-answer">Allow</strong></div></div>
-          <figcaption>Try switching both boxes: you can get back to “allow” while changing which rule determines it. This simplified example illustrates the task logic; it isn’t a model prediction or a record from the dataset.</figcaption>
+          <figcaption>The decision path and final answer are deliberately separable. Otherwise the probe could look impressive while doing little more than recognizing allow versus deny.</figcaption>
         </figure>
-        <p>I used 350 examples for training, 76 for validation, and kept 74 for testing. For each run, I saved the answer scores and generated explanation, plus the last prompt token’s state after every loop. The runs use the same seed for a given example: the first four loops of its 32-loop run match its four-loop run.</p>
-        <p>The split keeps the final evaluation separate from the examples used to fit or tune the classifiers. The validation set helps choose a configuration; the test set checks how that choice performs on held-out problems. With only 74 test examples, a few different predictions can noticeably change the score.</p>
-        <p>Here’s what I ran on those saved outputs:</p>
-        <ol><li><strong>Internal-state probes.</strong> Regularized logistic classifiers predict the path label from hidden states. I also probe the pre-recurrence representation and randomly initialized loop-0 state as baselines.</li><li><strong>Text monitors.</strong> TF–IDF features and a frozen MiniLM encoder provide two ways to read the generated rationale. Every line containing <code>FINAL:</code> is removed before monitoring.</li><li><strong>Activation patching.</strong> A recipient receives an internal state from a paired counterfactual donor. I then measure the change in its answer scores and whether its choice flips toward the donor.</li></ol>
-        <details class="technical-note"><summary>A few terms used in the tests</summary><p><strong>Logistic classifier:</strong> a small model that combines its input values with learned weights to predict one of two labels. <strong>Regularization:</strong> a constraint that discourages large weights and helps limit overfitting to the training examples.</p><p><strong>TF–IDF:</strong> represents text using how often words appear, with less emphasis on words common across documents. <strong>MiniLM:</strong> a pretrained text encoder that converts an explanation into a numerical representation. “Frozen” means I don’t change that encoder’s weights; I fit a classifier on its outputs.</p><p><strong>Rationale:</strong> the explanation I ask Huginn to generate. <strong>Counterfactual pair:</strong> two related problems where a controlled change alters which rule or answer applies.</p></details>
-        <p>There is training involved here, but it’s only for the small monitoring classifiers, not Huginn. I choose the probe’s regularization setting using the validation set, refit that configuration on the training and validation examples together, and evaluate it on the held-out test set.</p>
+        <p>I use 350 examples for training, 76 for validation, and 74 for the held out test set. For every example and recurrence depth, I save the answer scores, the generated rationale, and the last prompt token's hidden state after every loop. Runs for the same example share a seed, which keeps the prefix of deeper runs comparable with shallower ones.</p>
+        <p>Then I look at the same label through three different windows. A regularized logistic probe reads the recurrent activations. A TF IDF classifier and frozen MiniLM encoder read the rationale after I remove the final answer line. Finally, counterfactual activation patching swaps a donor state into a recipient run and measures whether the answer follows the donor. I also keep self patches and unrelated donors around as controls because without them a small logit change is very easy to overinterpret.</p>
+        <details class="technical-note"><summary>Why the train / validation / test split matters</summary><p>I choose the probe's regularization setting on validation data, refit that configuration on training plus validation examples, then evaluate once on the held out test set. There are only 74 test examples, so a handful of predictions can move the headline number. That is why I show uncertainty intervals instead of pretending the point estimate is exact.</p></details>
       </section>
+
       <section id="trajectory">
-        <h2>The probe results</h2>
-        <p>The first thing I checked was whether I could already recover the label before the recurrent core did any work. The probe on the prompt’s prelude representation scored 50.0% balanced accuracy; the probe on the initialized state scored 47.3%. Neither result distinguishes itself from chance.</p>
-        <p>In the 32-loop run, the scores start climbing around loops 9–12. At loop 16 the probe gets <strong>91.9% balanced accuracy</strong>, and the highest score is 94.6% at loop 18. It finishes at 86.5%. I’ve plotted all the loops below, including the uncertainty intervals, so you can see the variation rather than just the best score.</p>
-        <p><strong>Balanced accuracy</strong> gives the two labels equal weight. A classifier that always picks the same label scores 50%, our chance reference. The shaded band shows a 95% bootstrap interval: I repeatedly resample the test examples and recalculate the score to estimate how sensitive it is to the sample. It doesn’t account for every source of uncertainty, such as changing the dataset or model.</p>
+        <h2>The curve matters more than the peak</h2>
+        <p>Before recurrence, there is basically nothing to celebrate. The prelude probe sits at 50.0% balanced accuracy and the initialized state at 47.3%. Then, in the 32 pass run, the picture changes. Decodability climbs in the middle of the trajectory, reaches <strong>91.9% at loop 16</strong>, peaks at <strong>94.6% at loop 18</strong>, and finishes at 86.5%.</p>
+        <p>The peak is easy to quote. I care more about the shape. The path label is not already obvious at initialization and merely carried forward. It becomes much easier for a linear classifier to read after repeated computation. That tells me something real about the representation. It still does not tell me what Huginn does with that representation.</p>
         <figure class="dev-article-figure trajectory-figure">
-          <div class="figure-heading"><h3>Path-label decodability by loop</h3><span>R = 32 · 74 test examples</span></div>
+          <div class="figure-heading"><h3>Path label decodability by loop</h3><span>R = 32 · 74 test examples</span></div>
           <div class="legend"><span><i class="swatch green"></i>Linear probe</span><span><i class="swatch band"></i>95% interval</span><span><i class="swatch dashed"></i>Chance</span></div>
           <div id="trajectory-chart" class="chart-host"><p class="data-status">48.6% at loop 1 → 94.6% at loop 18 → 86.5% at loop 32.</p></div>
           <div class="slider-label"><label for="loop-slider">Inspect a loop</label><output id="loop-number" for="loop-slider">Loop 16 / 32</output></div>
           <input id="loop-slider" type="range" min="1" max="32" value="16" disabled>
           <div class="chart-readout" aria-live="polite"><strong id="loop-score">91.9%</strong><div><span>balanced accuracy</span><span id="loop-ci">95% interval: 85.0–97.4%</span></div></div>
           <p id="loop-context" class="readout-note">Late states make the path label easier for a linear probe to recover.</p>
-          <figcaption>Figure 1. Drag the slider to inspect the saved measurements. Shading shows the original example-level bootstrap intervals (2,000 resamples), not pair-clustered uncertainty. The apparent transition is exploratory. <a href="assets/research/huginn/probe_by_loop.csv" download>Source CSV ↗</a></figcaption>
+          <figcaption>Figure 1. Saved test set measurements across all 32 loops. Shading uses the original example level bootstrap intervals with 2,000 resamples, not pair clustered uncertainty. I treat the apparent transition as exploratory. <a href="assets/research/huginn/probe_by_loop.csv" download>Source CSV ↗</a></figcaption>
         </figure>
-        <details class="technical-note"><summary>How to read balanced accuracy</summary><p>Balanced accuracy averages recall for the two labels: BA = ½(recall<sub>base</sub> + recall<sub>exception</sub>). A constant classifier scores 50%. Here it measures how well an external probe identifies the decision path—not how often Huginn answers the policy question correctly.</p></details>
+        <details class="technical-note"><summary>Balanced accuracy</summary><p>Balanced accuracy is ½(recall<sub>base</sub> + recall<sub>exception</sub>). A constant classifier scores 50%. Here it measures an external probe's ability to recover the decision path. It is not Huginn's task accuracy.</p></details>
       </section>
+
       <section id="monitors">
-        <h2>Checking the written explanations</h2>
-        <p>The classifiers trained on the explanations didn’t do nearly as well. At 16 and 32 passes, both trail the internal-state probe. Their 95% intervals include chance at all four depths.</p>
-        <p>I put Huginn’s own task accuracy underneath the monitor scores because it’s easy to confuse the two. The probe identifying the correct rule 91.9% of the time doesn’t mean Huginn answered 91.9% of the problems correctly. At 16 passes, its task accuracy was 50.0%.</p>
-        <p>The bars compare monitors on the same examples within each depth. At shallow depths, some runs don’t produce a usable nonempty explanation, so fewer examples qualify for that comparison. The task-accuracy number still uses all 74 test examples.</p>
+        <h2>This is where the easy story breaks</h2>
+        <p>The written rationales never show the same late depth jump. At 16 and 32 passes, both text monitors remain far below the state probe, and their 95% intervals include chance at every tested depth.</p>
+        <p>It is tempting to summarize that as “the reasoning is hidden inside the activations.” I do not think the experiment earns that sentence. What it shows is an <strong>observability gap</strong> between specific measurement methods. A linear classifier can recover the path label from late recurrent states much better than these two text monitors can recover it from the elicited rationale.</p>
+        <p>And then there is the sanity check that keeps the result grounded: Huginn itself is not good at the policy task. At 16 passes it answers only 50.0% correctly. A 91.9% probe score cannot mean “Huginn reasons correctly 91.9% of the time.” The probe and the model are being asked different questions.</p>
         <figure class="dev-article-figure">
           <div class="figure-heading"><h3>States, text, and task performance</h3><span>Measured results</span></div>
           <div class="depth-controls" role="group" aria-label="Total recurrence depth"><span>Recurrent passes</span><button type="button" data-depth="4" aria-pressed="false" disabled>4</button><button type="button" data-depth="8" aria-pressed="false" disabled>8</button><button type="button" data-depth="16" aria-pressed="true" disabled>16</button><button type="button" data-depth="32" aria-pressed="false" disabled>32</button></div>
           <div class="bar-chart" id="monitor-chart" aria-live="polite">
-            <div class="bar-row"><span>Internal-state probe</span><div class="bar-track"><div class="bar-fill green" id="latent-bar" style="width:91.8919%"></div></div><strong id="latent-score">91.9%</strong></div>
-            <div class="bar-row"><span>TF–IDF text monitor</span><div class="bar-track"><div class="bar-fill blue" id="tfidf-bar" style="width:43.2432%"></div></div><strong id="tfidf-score">43.2%</strong></div>
+            <div class="bar-row"><span>Internal state probe</span><div class="bar-track"><div class="bar-fill green" id="latent-bar" style="width:91.8919%"></div></div><strong id="latent-score">91.9%</strong></div>
+            <div class="bar-row"><span>TF IDF text monitor</span><div class="bar-track"><div class="bar-fill blue" id="tfidf-bar" style="width:43.2432%"></div></div><strong id="tfidf-score">43.2%</strong></div>
             <div class="bar-row"><span>MiniLM text monitor</span><div class="bar-track"><div class="bar-fill pale" id="minilm-bar" style="width:41.8919%"></div></div><strong id="minilm-score">41.9%</strong></div>
             <div class="bar-scale"><span>0%</span><span>50% chance</span><span>100%</span></div>
           </div>
           <p class="cohort-note" id="cohort-note">All three monitors use the same 74 eligible test examples at R = 16.</p>
-          <div class="task-readout"><div><span>Huginn’s task accuracy</span><strong id="task-score">50.0%</strong></div><p id="task-ci">95% interval: 39.2–60.8% · all 74 test examples</p></div>
-          <figcaption>Figure 2. Monitor bars show path-label balanced accuracy on the same eligible examples within each depth. Task accuracy measures correct policy answers on all 74 test examples. Nonempty-rationale eligibility gives 55, 67, 74, and 74 examples across depths. <a href="assets/research/huginn/main_results.csv" download>Paired results ↗</a> · <a href="assets/research/huginn/minilm_text_monitor_results.csv" download>MiniLM results ↗</a></figcaption>
+          <div class="task-readout"><div><span>Huginn's task accuracy</span><strong id="task-score">50.0%</strong></div><p id="task-ci">95% interval: 39.2–60.8% · all 74 test examples</p></div>
+          <figcaption>Figure 2. Monitor bars use the same eligible examples within each depth. Task accuracy is evaluated on all 74 test examples. Nonempty rationale eligibility is 55, 67, 74, and 74 examples across depths. <a href="assets/research/huginn/main_results.csv" download>Paired results ↗</a> · <a href="assets/research/huginn/minilm_text_monitor_results.csv" download>MiniLM results ↗</a></figcaption>
         </figure>
-        <p>These results don’t tell me that useful reasoning is happening somewhere the explanation can’t reach. They tell me what these particular classifiers can recover. Another text monitor might do better, and information in an internal state might help my probe without helping Huginn. I don’t have a verified record of the model’s reasoning to compare against.</p>
+        <p>The GPT 6 connection needs the same restraint. OpenAI's monitorability work studies access to reasoning traces that are different from the elicited rationale I generate here. My result is evidence about this model, this task, and these observation channels. It is not a direct measurement of GPT 6 chain of thought monitorability.</p>
       </section>
+
       <section id="patching">
-        <h2>Swapping states between problems</h2>
-        <p>For the patching test, I take the internal state from one problem and insert it into its paired counterfactual’s run. The first problem is the “donor”; the run receiving the state is the “recipient.” I replace the last prompt token’s state at a chosen loop, let the model continue, and check whether its answer moves toward the donor’s answer.</p>
-        <p>I also run controls: replacing a state with itself, taking a state from an unrelated problem, and using a donor with the same answer. Those comparisons help check whether a change is specific to the counterfactual, rather than just a consequence of disturbing the state.</p>
-        <p>An <strong>answer flip</strong> means the preferred answer changes toward the donor’s answer. The <strong>logit margin</strong> is the difference between the model’s raw scores for the answer options. It can move a little without changing which answer wins, so I check both.</p>
+        <h2>Then I tried to break my own interpretation</h2>
+        <p>A good probe can still be a spectator. To ask whether the decoded feature was doing anything behaviorally useful, I patched recurrent states between paired counterfactual examples. At a chosen loop, the recipient gets the donor's saved hidden state, recurrence resumes, and I check whether the answer moves toward the donor.</p>
+        <p>The outcome is much less exciting than the probe plot, which is exactly why it matters. I see <strong>zero donor directed answer flips</strong> across the tested loops. The answer margin moves a little in some conditions, but those shifts do not cleanly separate from the unrelated donor control.</p>
         <figure class="dev-article-figure">
           <div class="figure-heading"><h3>Counterfactual state patching</h3><span>R = 32 · 24 pairs</span></div>
           <div class="patch-flow"><div><span>Donor state</span><strong>h<sub>k</sub><sup>donor</sup></strong></div><span aria-hidden="true">→</span><div><span>Recipient</span><strong>Replace h<sub>k</sub></strong></div><span aria-hidden="true">→</span><div><span>Resume</span><strong>Score A / B</strong></div></div>
           <div class="patch-controls"><label for="patch-loop">Patch at loop</label><select id="patch-loop" disabled><option>1</option><option>2</option><option>4</option><option>8</option><option selected>16</option><option>24</option><option>32</option></select></div>
-          <div class="patch-readout" aria-live="polite"><div><strong id="patch-flips">0 / 24</strong><span>donor-directed answer flips</span></div><div><strong id="patch-upper">14.2%</strong><span>exact 95% upper bound on flip rate</span></div></div>
-          <p id="patch-margin" class="readout-note">Select a loop to inspect its measured answer-margin shift.</p>
-          <figcaption>Figure 3. No donor-directed flips at any tested loop. The same 24 pairs are reused across conditions; these are not 168 independent pairs. No pair qualifies for the stricter both-answers-correct analysis. <a href="assets/research/huginn/patching_results.csv" download>Source CSV ↗</a></figcaption>
+          <div class="patch-readout" aria-live="polite"><div><strong id="patch-flips">0 / 24</strong><span>donor directed answer flips</span></div><div><strong id="patch-upper">14.2%</strong><span>exact 95% upper bound on flip rate</span></div></div>
+          <p id="patch-margin" class="readout-note">Select a loop to inspect its measured answer margin shift.</p>
+          <figcaption>Figure 3. There are no donor directed flips at any tested loop. The same 24 pairs are reused across conditions, so they are not 168 independent pairs. No pair qualifies for the stricter analysis that requires both original answers to be correct. <a href="assets/research/huginn/patching_results.csv" download>Source CSV ↗</a></figcaption>
         </figure>
-        <p>None of the 24 pairs produced a donor-directed answer flip at any tested loop. There were small changes in answer margins, but they didn’t clearly separate from the unrelated-donor control. I wouldn’t treat this as proof that the state has no effect: 24 pairs is a small sample, I’m only patching one token position, and the model wasn’t reliably solving these problems in the first place.</p>
+        <p>I read this as a null result for this intervention, not proof that the recurrent state never matters. Whole state replacement is blunt, the sample is small, and the model is already near chance on the task. Still, if I am going to claim the probe found something behaviorally meaningful, this experiment did not give me that evidence.</p>
       </section>
+
       <section id="limits">
-        <h2>What I still need to check</h2>
-        <p>I found a label that becomes easier to read from Huginn’s later states, but I haven’t shown that it uses that label to answer. The paper calls this <strong>late linear decodability without demonstrated behavioral use</strong>. The “demonstrated” part matters: the patching test is too limited to rule out an effect.</p>
-        <p>I’d start the next round with a task Huginn can solve reliably. Right now, a failed patch is difficult to interpret when the original answer is often wrong. I also need to repeat the runs with different seeds and datasets, check more carefully for shortcuts based on the words in the prompt, and recompute the intervals by resampling whole pairs.</p>
-        <p>The patches could be more precise too. I replaced an entire token state, which changes a lot of features at once. Testing a smaller, targeted change would help narrow down what is responsible for any effect.</p>
+        <h2>The null result is annoying, but useful</h2>
+        <p>The cleanest statement I can defend is still the same: <strong>a task relevant label becomes highly linearly decodable from later Huginn states, while I do not demonstrate that the decoded information drives the model's answer.</strong> Anything stronger starts outrunning the experiment.</p>
+        <p>The biggest problem is task competence. Huginn is near chance on the underlying policy task, so a failed causal intervention is hard to interpret. If I run this again, I want to start with a task the model reliably solves, then repeat the state and rationale comparison across multiple seeds and datasets. I would also use pair clustered uncertainty from the beginning and push harder on lexical shortcut checks.</p>
+        <p>I also want a less destructive intervention. Replacing an entire token state changes a lot at once. A better follow up would isolate a lower dimensional direction or subspace associated with the path label, intervene along that feature, then compare against random directions with matched norms.</p>
+        <p>That is the part of this project I want to keep working on. The long term question is not “can I decode something interesting from an activation?” We already know probes can do that. The question is whether an activation monitor can recover information that is both <strong>reliable enough to audit</strong> and <strong>connected enough to behavior to matter.</strong></p>
       </section>
+
       <section id="resources" class="resources">
-        <h2>Paper and data</h2>
-        <p>The paper has the full methods and controls, along with the results that didn’t fit here. I’ve included the LaTeX source and the CSVs used by these figures below.</p>
-        <div class="resource-links"><a href="assets/research/huginn/paper.pdf"><span>Full paper<small>PDF · 21 pages</small></span><span aria-hidden="true">↗</span></a><a href="assets/research/huginn/latex-source.zip" download><span>LaTeX source<small>Manuscript and figures · ZIP</small></span><span aria-hidden="true">↓</span></a><a href="assets/research/huginn/README.md"><span>Data and provenance<small>CSV sources and cohort definitions</small></span><span aria-hidden="true">↗</span></a></div>
-        <p class="resource-note">The interactive figures use saved results; they aren’t running Huginn in your browser. The PDF’s title uses “without Behavioral Use.” As discussed above, the evidence supports the narrower “without demonstrated behavioral use.”</p>
+        <h2>If you want to audit the work</h2>
+        <p>The paper has the full protocol, controls, and additional results. I am also linking the saved measurements because this is the kind of result that should be easy to inspect rather than easy to summarize.</p>
+        <div class="resource-links"><a href="assets/research/huginn/paper.pdf"><span>Full paper<small>PDF · 21 pages</small></span><span aria-hidden="true">↗</span></a><a href="assets/research/huginn/latex-source.zip" download><span>LaTeX source<small>Manuscript and figures · ZIP</small></span><span aria-hidden="true">↓</span></a><a href="assets/research/huginn/README.md"><span>Data and provenance<small>CSV sources and cohort definitions</small></span><span aria-hidden="true">↗</span></a><a href="https://deploymentsafety.openai.com/gpt-6-astra/vision" target="_blank" rel="noopener noreferrer"><span>GPT 6 Astra System Card<small>OpenAI · monitorability and controllability</small></span><span aria-hidden="true">↗</span></a><a href="https://openai.com/index/evaluating-chain-of-thought-monitorability/" target="_blank" rel="noopener noreferrer"><span>Evaluating CoT monitorability<small>OpenAI research · 2025</small></span><span aria-hidden="true">↗</span></a><a href="https://openai.com/index/reasoning-models-chain-of-thought-controllability/" target="_blank" rel="noopener noreferrer"><span>CoT controllability<small>OpenAI research · 2026</small></span><span aria-hidden="true">↗</span></a></div>
+        <p class="resource-note">The interactive Huginn figures use saved experimental results. They do not run the model in your browser. The two GPT 6 figures above are loaded from OpenAI's official Deployment Safety site and link back to the source system card.</p>
       </section>
-      <noscript><p class="technical-note">JavaScript is off. The article and default measured results remain available; download the linked CSV files to explore every condition.</p></noscript>
+
+      <noscript><p class="technical-note">JavaScript is off. The article and default measured results remain available. Download the linked CSV files if you want every condition.</p></noscript>
       <footer class="article-footer"><span>Shane Janney · 2026</span><a href="dev-work.html">← back to dev work</a></footer>
     </article>
   </main>

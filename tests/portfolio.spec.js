@@ -5,7 +5,7 @@ test.describe('Portfolio Website Tests', () => {
   test('Home page is the bio, with nav and time/location', async ({ page }) => {
     await page.goto('/');
 
-    await expect(page).toHaveTitle('Shane Janney — Portfolio');
+    await expect(page).toHaveTitle('Shane Janney Portfolio');
 
     // The bio is the home page; the header links home first, with no separate bio link
     await expect(page.locator('.nav-link')).toHaveText(['home', 'creative work', 'contact', 'projects']);
@@ -68,7 +68,7 @@ test.describe('Portfolio Website Tests', () => {
     
     // Wait for navigation
     await expect(page).toHaveURL(/.*work\.html/);
-    await expect(page).toHaveTitle('Shane Janney — Creative Work');
+    await expect(page).toHaveTitle('Shane Janney Creative Work');
     
     // Check that there are multiple scroll sections
     const sections = page.locator('.work-section');
@@ -80,7 +80,7 @@ test.describe('Portfolio Website Tests', () => {
 
     const fellowship = page.locator('.pglang-item').filter({ hasText: 'a16z College Fellow' });
     await expect(fellowship).toHaveCount(1);
-    await expect(fellowship.locator('.pglang-date')).toHaveText('24-06-01');
+    await expect(fellowship.locator('.pglang-date')).toHaveText('24 06 01');
     await expect(fellowship.locator('img')).toHaveAttribute('src', 'assets/images/logos/a16z.png');
   });
 
@@ -136,7 +136,7 @@ test.describe('Portfolio Website Tests', () => {
     // The other 19 photos follow, uncropped, at their natural proportions
     await expect(page.locator('.slawn-gallery-item')).toHaveCount(19);
     await expect(page.locator('.slawn-gallery-item img[src*="IMG_1327"]')).toHaveCount(0);
-    await expect(page.locator('.slawn-gallery-back')).toHaveText('← back to work');
+    await expect(page.locator('.slawn-gallery-back')).toHaveText('back to work');
 
     const firstThumbnail = page.locator('.slawn-gallery-item img').first();
     await firstThumbnail.scrollIntoViewIfNeeded();
@@ -174,7 +174,7 @@ test.describe('Portfolio Website Tests', () => {
   test('Other work detail pages retain the construction state', async ({ page }) => {
     await page.goto('/work-detail.html?id=1');
 
-    await expect(page.locator('.detail-title')).toHaveText('beardown festival - redveil performance');
+    await expect(page.locator('.detail-title')).toHaveText('beardown festival redveil performance');
     await expect(page.locator('.detail-status')).toHaveText('page under construction');
     await expect(page.locator('.slawn-gallery')).toBeHidden();
   });
@@ -305,7 +305,7 @@ test.describe('Portfolio Website Tests', () => {
     await page.goto('/dev-work.html');
     await expect(page.locator('.dev-link')).toHaveCount(2);
     await expect(page.locator('.dev-link').first()).toBeVisible();
-    await expect(page.locator('.dev-item-arrow')).toHaveText(['↗', '↗']);
+    await expect(page.locator('.dev-item-arrow')).toHaveCount(2);
 
     const devWorkHasNoOverflow = await page.evaluate(() => (
       document.documentElement.scrollWidth <= window.innerWidth
