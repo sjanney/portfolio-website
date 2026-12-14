@@ -354,7 +354,7 @@ test.describe('Portfolio Website Tests', () => {
       { slug: 'driftfix', logo: 'Driftfix', link: 'https://driftfix-app.vercel.app/demo' },
       { slug: 'togmi', logo: 'Togmi', link: null },
       { slug: 'prism', text: 'prism', link: 'https://github.com/sjanney/prism' },
-      { slug: 'mario', text: 'mario rl', link: 'https://github.com/sjanney/mario_ml_project', paper: 'https://github.com/sjanney/mario_ml_project/blob/master/paper/main.pdf' },
+      { slug: 'mario', text: 'mario rl', link: 'https://github.com/sjanney/mario_ml_project', paper: 'assets/research/mario/mario-rl-reward-representations.pdf' },
     ];
     for (const p of pages) {
       await page.goto(`/${p.slug}.html`);
@@ -363,6 +363,11 @@ test.describe('Portfolio Website Tests', () => {
       await expect(page.locator('.case-hero video')).toHaveAttribute('src', `assets/videos/${p.slug}-teaser.mp4`);
       await expect(page.locator('.case-feature')).toHaveCount(4);
       if (p.paper) await expect(page.locator('.case-facts a', { hasText: 'read the paper' })).toHaveAttribute('href', p.paper);
+      if (p.paper) {
+        const pdf = await page.request.get('/' + p.paper);
+        expect(pdf.status()).toBe(200);
+        expect(pdf.headers()['content-type']).toContain('pdf');
+      }
       if (p.link) await expect(page.locator('.case-facts a').last()).toHaveAttribute('href', p.link);
       else await expect(page.locator('.case-facts a')).toHaveCount(0);
       for (const src of await page.locator('video').evaluateAll(v => v.map(x => x.getAttribute('src')))) {
