@@ -19,9 +19,12 @@ test.describe('Learned indexes article', () => {
   });
 
   test('Walkthrough plays once, pauses, and can replay', async ({ page }) => {
-    await page.clock.install();
+    // Pause the clock after load so only runFor moves the walkthrough;
+    // with time flowing, a slow CI machine could step it between checks.
+    await page.clock.install({ time: new Date('2026-01-01T08:00:00') });
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.goto('/dev-learned-indexes.html');
+    await page.clock.pauseAt(new Date('2026-01-01T08:00:05'));
     await page.locator('#lookup-next').click();
     await page.locator('#lookup-play').click();
     await page.clock.runFor(2200);
@@ -38,6 +41,7 @@ test.describe('Learned indexes article', () => {
     await page.locator('#lookup-play').click();
     await expect(page.locator('#lookup-progress')).toHaveText('1 / 9');
     await page.emulateMedia({ reducedMotion: 'reduce' });
+    await expect(page.locator('#lookup-play')).toBeDisabled();
     await page.clock.runFor(4400);
     await expect(page.locator('#lookup-progress')).toHaveText('1 / 9');
   });
