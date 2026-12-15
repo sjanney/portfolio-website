@@ -301,7 +301,8 @@ a {
     .work-content {
         flex-direction: column;
         align-items: flex-start;
-        margin-top: 5rem;
+        margin-top: 0;
+        gap: 0.7rem;
     }
     
     .work-content img {
@@ -319,10 +320,15 @@ a {
         scroll-snap-type: none;
     }
 
+    /* Projects stack close together; only the first clears the header */
     .work-section {
         min-height: auto;
-        padding-top: calc(var(--page-padding) + 5rem);
-        padding-bottom: 3rem;
+        padding-top: 0;
+        padding-bottom: 2.25rem;
+    }
+
+    .work-section:first-child {
+        padding-top: calc(env(safe-area-inset-top, 0px) + 5.25rem);
     }
 }
 
@@ -1217,24 +1223,81 @@ a {
     }
 }
 
-/* Phones: a soft fade behind the fixed nav and time, so text scrolling
-   underneath never collides with them. The creative work detail opens on a
-   full-bleed photo, so it keeps a clear top. */
+/* Header band: once the page scrolls, a band in the page colour sits behind
+   the fixed nav and time, so content never shows through them. At the top
+   of the page it is invisible, so full-bleed covers keep a clear top. */
+body {
+    --header-band: var(--bg);
+}
+
+.case-page,
+.projects-page {
+    --header-band: #fcfcfc;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 19;
+    /* Covers the nav and the two-line time and location, then fades out */
+    height: calc(env(safe-area-inset-top, 0px) + var(--page-padding) + 4.6rem);
+    background: linear-gradient(to bottom, var(--header-band) calc(100% - 1rem), transparent);
+    pointer-events: none;
+}
+
 @media (max-width: 768px) {
-    body:not(.work-detail-page)::before {
-        content: '';
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        z-index: 19;
-        height: calc(env(safe-area-inset-top, 0px) + 4.25rem);
-        background: linear-gradient(to bottom, var(--bg) 62%, rgba(253, 251, 247, 0));
-        pointer-events: none;
+    body::before {
+        height: calc(env(safe-area-inset-top, 0px) + 5rem);
+    }
+}
+
+@supports (animation-timeline: scroll()) {
+    body::before {
+        animation: header-band-in linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 3rem;
+    }
+}
+
+/* A creative work detail opens on a full-screen photo: the header stays clear
+   over the photo and the band comes in only as the gallery reaches the top */
+@supports (animation-timeline: scroll()) {
+    .work-detail-page::before {
+        animation-range: calc(100svh - 7rem) calc(100svh - 5rem);
+    }
+}
+
+/* The creative work page scrolls inside .scroll-container, not the page */
+@supports (animation-timeline: scroll()) {
+    body:has(.scroll-container) {
+        timeline-scope: --page-scroll;
     }
 
-    .case-page::before,
-    .projects-page::before {
-        background: linear-gradient(to bottom, #fcfcfc 62%, rgba(252, 252, 252, 0)) !important;
+    .scroll-container {
+        scroll-timeline: --page-scroll block;
+    }
+
+    body:has(.scroll-container)::before {
+        animation-timeline: --page-scroll;
+    }
+}
+
+@keyframes header-band-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Browsers without scroll timelines: keep covers clear rather than banded */
+@supports not (animation-timeline: scroll()) {
+    .work-detail-page::before,
+    .case-page::before {
+        display: none;
     }
 }

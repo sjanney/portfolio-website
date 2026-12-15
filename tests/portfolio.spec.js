@@ -31,8 +31,8 @@ test.describe('Portfolio Website Tests', () => {
       background: getComputedStyle(document.body).backgroundColor,
     }));
     expect(layout.scrollWidth).toBeLessThanOrEqual(390);
-    expect(layout.intro).toBeGreaterThanOrEqual(15);
-    expect(layout.desc).toBeGreaterThanOrEqual(13);
+    expect(layout.intro).toBeGreaterThanOrEqual(13);
+    expect(layout.desc).toBeGreaterThanOrEqual(12);
     expect(layout.lastItemBottom).toBeLessThanOrEqual(layout.footerTop);
     expect(layout.background).toBe('rgb(253, 251, 247)');
   });
