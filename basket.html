@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Basket: a Mac notes app that keeps the shopping list for you. Built by Shane Janney.">
+    <meta name="author" content="Shane Janney">
+    <meta name="theme-color" content="#fcfcfc">
+    <link rel="icon" type="image/gif" href="assets/images/vhs-tape.gif">
+    <meta property="og:title" content="Basket Shane Janney">
+    <meta property="og:description" content="A notes app that keeps the shopping list for you.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="assets/images/web/basket-teaser-poster.jpg">
+    <title>Shane Janney Basket</title>
+    <link rel="stylesheet" href="assets/css/styles.css?v=9">
+    <link rel="stylesheet" href="assets/css/case-study.css?v=10">
+</head>
+
+<body class="case-page">
+    <nav class="nav" id="nav">
+        <a href="index.html" class="nav-link">home</a>
+        <a href="work.html" class="nav-link">creative work</a>
+        <a href="contact.html" class="nav-link">contact</a>
+        <a href="projects.html" class="nav-link" aria-current="page">projects</a>
+    </nav>
+
+    <div class="meta-info" id="metaInfo">
+        <div class="meta-time" id="metaTime">--:-- --</div>
+        <div class="meta-location" id="metaLocation">locating...</div>
+    </div>
+
+    <main>
+        <!-- Cover: the same video as the projects card, grown to fill the screen -->
+        <section class="case-hero">
+            <div class="case-hero-media" style="view-transition-name: project-basket">
+                <video src="assets/videos/basket-teaser.mp4" poster="assets/images/web/basket-teaser-poster.jpg"
+                    width="1600" height="840" autoplay muted loop playsinline
+                    aria-label="Basket teaser: a study note with a rendered equation, a table and a TypeScript code block"></video>
+            </div>
+            <div class="case-hero-text">
+                <p class="case-hero-intro">a notes app that keeps the shopping list for you. write the way you think, and what you need ends up on a priced list.</p>
+                <h1 class="case-title"><img class="case-logo" src="assets/images/web/basket/basket-logo.png" width="408" height="112" alt="Basket"></h1>
+            </div>
+        </section>
+
+        <!-- What it is -->
+        <section class="case-intro">
+            <p class="case-lede">Basket is a local notes app for the Mac with real writing tools: tables, code blocks, LaTeX and linked notes. As you write, it brings up related notes and turns dates into plans. When a note says you need something, that item goes on a shopping list with estimated prices, and things you already have or ruled out stay off it.</p>
+            <p class="case-body">Built with Electron, React and TipTap. Jev, a TypeSafe decision model, judges relevance and purchase intent instead of writing text, and Kroger&#x27;s API fills a real cart for you to review. Notes stay on your Mac. These clips use sample notes, with Jev&#x27;s decisions answered by a local stand-in.</p>
+        </section>
+
+        <!-- How it works: short silent clips that play while on screen, each in one of Basket's themes -->
+        <section class="case-features" aria-label="How Basket works">
+            <figure class="case-feature">
+                <div class="case-feature-media">
+                    <video src="assets/videos/basket/write.mp4" poster="assets/images/web/basket/write.jpg"
+                        width="1280" height="742" muted loop playsinline preload="none"
+                        aria-label="In dark mode, a new note: the slash menu, a checklist and an equation that renders inline"></video>
+                </div>
+                <figcaption>
+                    <h2 class="case-feature-name">write with real tools</h2>
+                    <p class="case-feature-line">Type / for checklists, tables, code and equations. LaTeX renders as you type.</p>
+                </figcaption>
+            </figure>
+
+            <figure class="case-feature">
+                <div class="case-feature-media">
+                    <video src="assets/videos/basket/context.mp4" poster="assets/images/web/basket/context.jpg"
+                        width="1280" height="742" muted loop playsinline preload="none"
+                        aria-label="Writing about dessert in the dinner note while the Guests note appears beside it with the allergy"></video>
+                </div>
+                <figcaption>
+                    <h2 class="case-feature-name">context while you write</h2>
+                    <p class="case-feature-line">Mention a friend and their note comes up: vegetarian, allergic to walnuts.</p>
+                </figcaption>
+            </figure>
+
+            <figure class="case-feature">
+                <div class="case-feature-media">
+                    <video src="assets/videos/basket/shopping.mp4" poster="assets/images/web/basket/shopping.jpg"
+                        width="1280" height="742" muted loop playsinline preload="none"
+                        aria-label="Typing what the dinner still needs; oat milk, basil and parmesan land in a priced cart, pasta and bread do not"></video>
+                </div>
+                <figcaption>
+                    <h2 class="case-feature-name">a list that fills itself</h2>
+                    <p class="case-feature-line">Write what you still need and it becomes a priced cart. The pasta you have and the bread you ruled out stay off.</p>
+                </figcaption>
+            </figure>
+
+            <figure class="case-feature">
+                <div class="case-feature-media">
+                    <video src="assets/videos/basket/plans.mp4" poster="assets/images/web/basket/plans.jpg"
+                        width="1280" height="742" muted loop playsinline preload="none"
+                        aria-label="Adding dinner with Priya on Friday at 8 PM to the Lisbon note; it appears as a plan under the flight"></video>
+                </div>
+                <figcaption>
+                    <h2 class="case-feature-name">plans from your words</h2>
+                    <p class="case-feature-line">A day and a time in a note become a plan you can send to Reminders.</p>
+                </figcaption>
+            </figure>
+        </section>
+
+        <footer class="case-footer">
+            <a href="projects.html">back to projects</a>
+        </footer>
+    </main>
+
+    <script src="assets/js/script.js?v=4" defer></script>
+    <script src="assets/js/case-study.js?v=3" defer></script>
+</body>
+
+</html>

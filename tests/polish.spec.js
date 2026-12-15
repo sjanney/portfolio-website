@@ -12,6 +12,7 @@ const sitePages = [
   '/togmi.html',
   '/prism.html',
   '/mario.html',
+  '/basket.html',
   '/dev-work.html',
   '/dev-huginn.html',
   '/dev-learned-indexes.html',
