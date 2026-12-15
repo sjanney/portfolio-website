@@ -352,7 +352,7 @@ test.describe('Portfolio Website Tests', () => {
     expect(hrefs).toEqual(['stem.html', 'driftfix.html', 'togmi.html', 'prism.html', 'mario.html']);
     const pages = [
       { slug: 'driftfix', logo: 'Driftfix', link: 'https://driftfix-app.vercel.app/demo' },
-      { slug: 'togmi', logo: 'Togmi', link: null },
+      { slug: 'togmi', logo: 'Togmi', link: 'https://claude.ai/artifact/Lfbdh6ZaJkz4DBX725o1y7' },
       { slug: 'prism', text: 'prism', link: 'https://github.com/sjanney/prism' },
       { slug: 'mario', text: 'mario rl', link: 'https://github.com/sjanney/mario_ml_project', paper: 'assets/research/mario/mario-rl-reward-representations.pdf' },
     ];
@@ -399,3 +399,32 @@ test.describe('Portfolio Website Tests', () => {
   });
 
 });
+
+test.describe('Togmi deck and contact photo', () => {
+  test('Togmi page shows and links its pitch deck', async ({ page }) => {
+    await page.goto('/togmi.html');
+    const deck = page.locator('.case-deck-link');
+    await expect(deck).toHaveAttribute('href', 'https://claude.ai/artifact/Lfbdh6ZaJkz4DBX725o1y7');
+    await expect(page.locator('.case-facts a', { hasText: 'pitch deck' })).toHaveCount(1);
+    await deck.scrollIntoViewIfNeeded();
+    await expect(deck.locator('img')).toBeVisible();
+    expect(await deck.locator('img').evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
+  });
+
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+    test(`contact photo sits right above the title at ${viewport.width}px`, async ({ page }) => {
+      await page.setViewportSize(viewport);
+      await page.goto('/contact.html');
+      const img = page.locator('.contact-photo img');
+      await expect(img).toBeVisible();
+      const gap = await page.evaluate(() => {
+        const i = document.querySelector('.contact-photo img').getBoundingClientRect();
+        const t = document.querySelector('.contact-title').getBoundingClientRect();
+        return t.top - i.bottom;
+      });
+      expect(gap).toBeGreaterThanOrEqual(0);
+      expect(gap).toBeLessThan(48);
+    });
+  }
+});
+

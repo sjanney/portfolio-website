@@ -39,6 +39,28 @@
     color: var(--text-primary);
 }
 
+/* Photo: fills the space above the title, bottom aligned so it sits
+   right on top of it, never taller than the room the page leaves */
+.contact-photo {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: end;
+    min-height: 0;
+    height: 100%;
+    margin: 0 0 clamp(1rem, 2.5vh, 1.75rem);
+    display: flex;
+    align-items: flex-end;
+}
+
+.contact-photo img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: min(100%, 44rem);
+    max-height: 100%;
+    object-fit: contain;
+}
+
 /* Caption text: same size, weight and spacing as .caption-text */
 .contact-caption {
     display: flex;
@@ -192,25 +214,36 @@
         min-height: 100vh;
         min-height: 100dvh;
         grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: auto auto 1fr auto;
+        grid-template-rows: auto auto auto 1fr auto;
         row-gap: 2.75rem;
         padding-top: calc(env(safe-area-inset-top, 0px) + 7rem);
     }
 
-    .contact-page .contact-title {
+    .contact-photo {
         grid-row: 1;
+        height: auto;
+        margin-bottom: -1.5rem;
+    }
+
+    .contact-photo img {
+        width: 100%;
+        max-width: none;
+    }
+
+    .contact-page .contact-title {
+        grid-row: 2;
         align-self: start;
     }
 
     .contact-page .contact-form {
         grid-column: 1;
-        grid-row: 2;
+        grid-row: 3;
         max-width: none;
     }
 
     .contact-links {
         grid-column: 1;
-        grid-row: 4;
+        grid-row: 5;
     }
 
     /* 16px inputs keep iOS from zooming in on focus */
