@@ -4,17 +4,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="description" content="Anvil: a desktop app for training open models with a coding agent. Built by Shane Janney.">
+    <meta name="description" content="Anvil: an open source app Shane Janney is trying to build for training models with coding agents.">
     <meta name="author" content="Shane Janney">
     <meta name="theme-color" content="#fcfcfc">
     <link rel="icon" type="image/gif" href="assets/images/vhs-tape.gif">
     <meta property="og:title" content="Anvil Shane Janney">
-    <meta property="og:description" content="Train open models with your coding agent.">
-    <meta property="og:type" content="website">
+    <meta property="og:description" content="An open source app I&#x27;m trying to build for training models with coding agents.">
+    <meta property="og:type" content="article">
     <meta property="og:image" content="assets/images/web/anvil-teaser-poster.jpg">
     <title>Shane Janney Anvil</title>
     <link rel="stylesheet" href="assets/css/styles.css?v=9">
     <link rel="stylesheet" href="assets/css/case-study.css?v=10">
+    <link rel="stylesheet" href="assets/css/post.css?v=2">
 </head>
 
 <body class="case-page">
@@ -39,71 +40,136 @@
                     aria-label="Anvil teaser: starting a training run and watching its loss curve fall until it completes"></video>
             </div>
             <div class="case-hero-text">
-                <p class="case-hero-intro">a desktop app for training open models, with a coding agent doing as much of the work as you like.</p>
+                <p class="case-hero-intro">an open source app I'm trying to build for training models with coding agents.</p>
                 <h1 class="case-title"><img class="case-logo" src="assets/images/web/anvil/anvil-logo.svg" width="144" height="48" alt="Anvil"></h1>
             </div>
         </section>
 
-        <!-- What it is -->
-        <section class="case-intro">
-            <p class="case-lede">Pick an open model and some data, train it, then try the result next to the model you started from. Claude Code, Codex or another coding agent can start the runs, read the metrics and repeat what worked, within limits you set. Anvil records the code, data and packages behind every run, and it won&#x27;t call a lucky seed a win.</p>
-            <p class="case-body">Training runs on your own Mac or NVIDIA GPUs, using MLX on Apple chips and PEFT everywhere else. Anvil is open source under MIT. It started as a fork of Paradev, the open source workspace for coding agents, and the training side is what I added. The clips show real runs with the waiting cut out, and the chat picture uses sample data.</p>
+        <!-- The post -->
+        <article class="post">
+            <h2 class="post-title">Trying to build an open source app for training models</h2>
+            <p class="post-byline"><span>Shane Janney</span><span>December 2026</span><span>5 min read</span></p>
+
+            <p>Anvil is something I'm trying to build as open source. It's a desktop app for training open models with coding agents. It's still early, and plenty of it is still changing.</p>
+            <p>Coding agents can already write a training script and start it. The messy part comes after. It's running in some terminal, and a day later it's hard to tell which version of the code gave you the good checkpoint. I wanted one place where an agent can do the training and I can see what it did, compare the runs, and try the model at the end.</p>
+            <p>It's a fork of <a href="https://github.com/paradevai/paradev" target="_blank" rel="noopener noreferrer">Paradev</a>, an open source app for running coding agents side by side, so the chats, terminals and Git parts were already there and I could focus on the training. This is actually my second try. I wiped the first one and started over from a clean fork on December 19, and four days later there was a version you could download. Coding agents write the code. I decide what it should do, try it out, and send things back when they're not right. It's all on GitHub if you want to try it or help out.</p>
             <ul class="case-facts">
                 <li><a href="https://github.com/sjanney/Anvil/releases/latest" target="_blank" rel="noopener">download for mac or linux</a></li>
                 <li><a href="https://github.com/sjanney/Anvil" target="_blank" rel="noopener">view on github</a></li>
             </ul>
-        </section>
 
-        <!-- How it works: short silent clips that play while on screen, and one still -->
-        <section class="case-features" aria-label="How Anvil works">
-            <figure class="case-feature">
+            <h2>What a run looks like</h2>
+            <p>You pick an open model, give it a file of examples and press start. By default it uses <a href="https://arxiv.org/abs/2106.09685" target="_blank" rel="noopener noreferrer">LoRA</a>, which leaves the original model alone and trains a small add on, so you can do it on a laptop. It uses <a href="https://github.com/ml-explore/mlx-lm" target="_blank" rel="noopener noreferrer">MLX</a> on Apple chips and <a href="https://huggingface.co/docs/peft" target="_blank" rel="noopener noreferrer">PEFT</a> everywhere else.</p>
+
+            <figure class="case-feature post-figure post-wide">
                 <div class="case-feature-media">
                     <video src="assets/videos/anvil/train.mp4" poster="assets/images/web/anvil/train.jpg"
                         width="1280" height="742" muted loop playsinline preload="none"
                         aria-label="Filling in the New run form with a small model and a data file, starting it, and watching the loss fall until the run completes"></video>
                 </div>
-                <figcaption>
-                    <h2 class="case-feature-name">train on your own data</h2>
-                    <p class="case-feature-line">Pick an open model and a data file, press start and watch the loss fall. This run took 16 seconds on an M4 Pro.</p>
-                </figcaption>
+                <figcaption>A real run on a small 135M model. It took 16 seconds on an M4 Pro, with the waiting cut out.</figcaption>
             </figure>
 
-            <figure class="case-feature">
-                <div class="case-feature-media">
-                    <img src="assets/images/web/anvil/agent.jpg" width="1280" height="742" loading="lazy" decoding="async"
-                        style="display: block; width: 100%; height: auto"
-                        alt="A chat with an agent: an eval that went from 64% to 82%, and a training run still going with its loss curve">
-                </div>
-                <figcaption>
-                    <h2 class="case-feature-name">hand it to an agent</h2>
-                    <p class="case-feature-line">Ask Claude Code or Codex in a chat. It starts runs, reads the results and suggests what to try next.</p>
-                </figcaption>
-            </figure>
+            <h2>Finding out what was broken</h2>
+            <p>Before I made the repo public, I had an agent go through the app pretending to be different people, like a beginner, a researcher, and someone who leaves training running overnight.</p>
+            <p>The beginner got stuck right away. The starter model takes 0.08 seconds to train and saves a 9 KB file, but it sat in the queue because Anvil wanted 10.7 GB of free disk for every run. The Mac user was running on the GPU while the app said there wasn't one. The big one was that you couldn't fine tune a model in Anvil and then try it in Anvil, which is kind of the whole idea.</p>
+            <p>So that got built next. Now you can ask your model and the one it came from the same question and see both answers.</p>
 
-            <figure class="case-feature">
-                <div class="case-feature-media">
-                    <video src="assets/videos/anvil/compare.mp4" poster="assets/images/web/anvil/compare.jpg"
-                        width="1280" height="742" muted loop playsinline preload="none"
-                        aria-label="Selecting three runs in the list and comparing their loss curves on one chart"></video>
-                </div>
-                <figcaption>
-                    <h2 class="case-feature-name">know when a win is real</h2>
-                    <p class="case-feature-line">Compare runs side by side. A setup only counts as better when every seed agrees, so luck gets called luck.</p>
-                </figcaption>
-            </figure>
-
-            <figure class="case-feature">
+            <figure class="case-feature post-figure post-wide">
                 <div class="case-feature-media">
                     <video src="assets/videos/anvil/playground.mp4" poster="assets/images/web/anvil/playground.jpg"
                         width="1280" height="742" muted loop playsinline preload="none"
                         aria-label="Asking the trained model and its base model to triage the same support ticket; the trained one answers with a team and a priority"></video>
                 </div>
-                <figcaption>
-                    <h2 class="case-feature-name">ask the model you made</h2>
-                    <p class="case-feature-line">Put the same question to your model and the one it came from. Here it learned to sort support tickets.</p>
-                </figcaption>
+                <figcaption>The trained model learned to sort support tickets. The other answer is from the model it started as.</figcaption>
             </figure>
-        </section>
+
+            <h2>The tacky redesign</h2>
+            <p>The first version of the interface was a bunch of separate pages with big titles and cards. If you wanted to know whether a run was better and what you'd changed, you had to click through a few of them and work it out yourself.</p>
+            <p>I asked for a redesign, and the first mockup looked really tacky, so I said so and asked the agent to go look at how other agent apps are laid out. It looked at tools like Cursor, Conductor and Linear and came back with something a lot better. Now the list of runs, the run you picked and the agent are all on one screen.</p>
+
+            <div class="post-wide post-pair">
+                <figure class="post-figure post-still">
+                <img src="assets/images/web/anvil/before.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="The old Anvil home page, with a large title and separate cards for training runs and results">
+                <figcaption>Before.</figcaption>
+            </figure>
+                <figure class="post-figure post-still">
+                <img src="assets/images/web/anvil/after.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="The new Anvil workbench, with a list of runs beside the open run and its loss curves">
+                <figcaption>After. Both show demo data.</figcaption>
+            </figure>
+            </div>
+
+            <h2>Is it better, or just lucky?</h2>
+            <p>Training is partly random. If you run the same thing again with a different seed, you get a different score. <a href="https://arxiv.org/abs/2109.08203" target="_blank" rel="noopener noreferrer">One paper</a> tried up to 10,000 seeds and found that &quot;it is surprisingly easy to find an outlier that performs much better or much worse than the average.&quot; If you leave an agent running all night, there's a good chance it finds one of those and tells you it worked.</p>
+            <p>So Anvil asks for at least two seeds of each setup, and it only says one is better if the results don't overlap. If there's only one seed, it tells you it's not proven yet.</p>
+
+            <figure class="post-figure post-chart post-wide">
+                <p class="post-chart-title">Both seeds of rank 16 beat both seeds of rank 2, so this one counts</p>
+                <div class="post-legend"><span data-s="a">validation loss of one seed, lower is better</span></div>
+                <div class="post-rows">
+                    <div class="post-row has-values"><span>rank 16</span><div class="post-track"><b data-s="a" style="--at: 9.1"></b><b data-s="a" style="--at: 13.7"></b></div><small>0.0007618<br>0.0009414</small></div>
+                    <div class="post-row has-values"><span>rank 8</span><div class="post-track"><b data-s="a" style="--at: 32.3"></b><b data-s="a" style="--at: 42.8"></b></div><small>0.002215<br>0.003592</small></div>
+                    <div class="post-row has-values"><span>rank 2</span><div class="post-track"><b data-s="a" style="--at: 82.3"></b><b data-s="a" style="--at: 85.0"></b></div><small>0.02212<br>0.02503</small></div>
+                </div>
+                <p class="post-scale"><span>0.0005</span><span>0.005</span><span>0.05</span></p>
+                <figcaption>Six real runs on my Mac. Rank is the size of the add on. Each label on the scale is ten times the one before it.</figcaption>
+            </figure>
+
+            <figure class="post-figure post-still post-wide">
+                <img src="assets/images/web/anvil/experiment.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="An experiment page in Anvil that says rank 16 is better than the baseline with every seed, with loss curves and a table of seeds">
+                <figcaption>The same six runs in the app.</figcaption>
+            </figure>
+
+            <p>Two seeds still isn't a lot. Making this fairer is <a href="https://github.com/sjanney/Anvil/issues/12" target="_blank" rel="noopener noreferrer">on the list</a>.</p>
+
+            <h2>Two bugs that were hard to spot</h2>
+            <p>For a while the scores were off. On Apple chips the loss was being calculated in half precision, so small losses got rounded in steps of about 0.06, or down to zero. If you look at my first experiment, every score is an exact multiple of 0.000625, which should have been a clue. <a href="https://github.com/sjanney/Anvil/pull/5" target="_blank" rel="noopener noreferrer">The fix</a> was only a couple of lines.</p>
+            <p>The other one only happened with real runs. There's a tab that shows what changed in the code since an earlier run, and it kept saying &quot;first run&quot; every time. It worked fine in the demo, because the demo data had a field that <a href="https://github.com/sjanney/Anvil/pull/3" target="_blank" rel="noopener noreferrer">real runs didn&#x27;t send</a>.</p>
+
+            <h2>Letting the agent run things</h2>
+            <p>Agents can start and cancel training on their own, without asking me first. When a run ends, Anvil sends the agent a message, so it can look at the result and decide what to try next.</p>
+
+            <figure class="case-feature post-figure post-wide">
+                <div class="case-feature-media">
+                    <img src="assets/images/web/anvil/agent.jpg" width="1280" height="742" loading="lazy" decoding="async"
+                        style="display: block; width: 100%; height: auto"
+                        alt="A chat with an agent: an eval that went from 64% to 82%, and a training run still going with its loss curve">
+                </div>
+                <figcaption>Runs and results show up as cards in the chat. This one uses sample data.</figcaption>
+            </figure>
+
+            <p>Anything that costs money is different. You can rent a GPU through Anvil, but the spending limit starts at $0 and an agent can only suggest a paid run. A person has to approve it.</p>
+
+            <figure class="case-feature post-figure post-wide">
+                <div class="case-feature-media">
+                    <video src="assets/videos/anvil/compare.mp4" poster="assets/images/web/anvil/compare.jpg"
+                        width="1280" height="742" muted loop playsinline preload="none"
+                        aria-label="Selecting three runs in the list and comparing their loss curves on one chart"></video>
+                </div>
+                <figcaption>Three runs on one chart, along with the settings that changed.</figcaption>
+            </figure>
+
+            <h2>What I haven't tested</h2>
+            <p>I don't have an NVIDIA card, so the part that reads one has only been tested with readings recorded from other cards. Training over SSH or on a rented Runpod machine has only been tested against fake ones. If you try any of it, start small, and please <a href="https://github.com/sjanney/Anvil/issues" target="_blank" rel="noopener noreferrer">open an issue</a> if something breaks.</p>
+
+            <figure class="post-figure post-still post-wide">
+                <img src="assets/images/web/anvil/compute.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="The Compute page in Anvil, with usage charts for two GPUs and a timeline of which run used which machine">
+                <figcaption>The Compute page with demo data. I don't own two 4090s.</figcaption>
+            </figure>
+
+            <h2>What's next</h2>
+            <p>The <a href="https://github.com/sjanney/Anvil/issues" target="_blank" rel="noopener noreferrer">roadmap</a> is public. Some of the bigger things on it are test sets the agent can't peek at, overnight research that ends with a morning report, and sending a finished model to Ollama or LM Studio.</p>
+            <p>I've been using it while I build it, too. The robot dog in <a href="medidog.html">my Medidog post</a> was made in an Anvil workspace.</p>
+
+            <h2>More to read</h2>
+            <ul class="post-reading">
+                <li><a href="https://arxiv.org/abs/2106.09685" target="_blank" rel="noopener noreferrer">LoRA</a>Hu and others. The idea behind most of the fine tuning in Anvil.</li>
+                <li><a href="https://arxiv.org/abs/2109.08203" target="_blank" rel="noopener noreferrer">Torch.manual_seed(3407) is all you need</a>Picard, on how much a lucky seed can change a result. The title is a joke, and the numbers are real.</li>
+                <li><a href="https://arxiv.org/abs/1709.06560" target="_blank" rel="noopener noreferrer">Deep Reinforcement Learning that Matters</a>Henderson and others, on why so many results are hard to repeat.</li>
+                <li><a href="https://huggingface.co/HuggingFaceTB/SmolLM2-135M" target="_blank" rel="noopener noreferrer">SmolLM2 135M</a>The small open model in the clips. It is a good first model to train.</li>
+                <li><a href="https://github.com/sjanney/Anvil/blob/main/docs/anvil/training.md" target="_blank" rel="noopener noreferrer">The Anvil training guide</a>How to do all of this yourself.</li>
+            </ul>
+        </article>
 
         <footer class="case-footer">
             <a href="https://github.com/sjanney/Anvil" target="_blank" rel="noopener">view on github</a>

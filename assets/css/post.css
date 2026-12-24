@@ -371,3 +371,52 @@
         font-size: 0.82rem;
     }
 }
+
+/* ---------- Single stills and the seeds chart ---------- */
+.post-still img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+.post .case-facts a {
+    text-decoration: none;
+}
+
+.post .case-facts a:hover {
+    text-decoration: underline;
+}
+
+.post-row.has-values {
+    grid-template-columns: 4.5rem minmax(0, 1fr) 9.5rem;
+}
+
+.post-row.has-values .post-track {
+    margin-right: 0;
+}
+
+.post-row small {
+    color: var(--post-muted);
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.post-scale {
+    display: flex;
+    justify-content: space-between;
+    margin: 0.4rem 10.5rem 0 5.5rem;
+    color: var(--post-muted);
+    font-size: 0.78rem;
+}
+
+@media (max-width: 768px) {
+    .post-row.has-values {
+        grid-template-columns: 3.5rem minmax(0, 1fr) 4.2rem;
+    }
+
+    .post-scale {
+        margin: 0.4rem 4.7rem 0 4rem;
+    }
+}
