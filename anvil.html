@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Anvil: a desktop app for training open models with a coding agent. Built by Shane Janney.">
+    <meta name="author" content="Shane Janney">
+    <meta name="theme-color" content="#fcfcfc">
+    <link rel="icon" type="image/gif" href="assets/images/vhs-tape.gif">
+    <meta property="og:title" content="Anvil Shane Janney">
+    <meta property="og:description" content="Train open models with your coding agent.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="assets/images/web/anvil-teaser-poster.jpg">
+    <title>Shane Janney Anvil</title>
+    <link rel="stylesheet" href="assets/css/styles.css?v=9">
+    <link rel="stylesheet" href="assets/css/case-study.css?v=10">
+</head>
+
+<body class="case-page">
+    <nav class="nav" id="nav">
+        <a href="index.html" class="nav-link">home</a>
+        <a href="work.html" class="nav-link">creative work</a>
+        <a href="contact.html" class="nav-link">contact</a>
+        <a href="projects.html" class="nav-link" aria-current="page">projects</a>
+    </nav>
+
+    <div class="meta-info" id="metaInfo">
+        <div class="meta-time" id="metaTime">--:-- --</div>
+        <div class="meta-location" id="metaLocation">locating...</div>
+    </div>
+
+    <main>
+        <!-- Cover: the same video as the projects card, grown to fill the screen -->
+        <section class="case-hero">
+            <div class="case-hero-media" style="view-transition-name: project-anvil">
+                <video src="assets/videos/anvil-teaser.mp4" poster="assets/images/web/anvil-teaser-poster.jpg"
+                    width="1600" height="840" autoplay muted loop playsinline
+                    aria-label="Anvil teaser: starting a training run and watching its loss curve fall until it completes"></video>
+            </div>
+            <div class="case-hero-text">
+                <p class="case-hero-intro">a desktop app for training open models, with a coding agent doing as much of the work as you like.</p>
+                <h1 class="case-title"><img class="case-logo" src="assets/images/web/anvil/anvil-logo.svg" width="144" height="48" alt="Anvil"></h1>
+            </div>
+        </section>
+
+        <!-- What it is -->
+        <section class="case-intro">
+            <p class="case-lede">Pick an open model and some data, train it, then try the result next to the model you started from. Claude Code, Codex or another coding agent can start the runs, read the metrics and repeat what worked, within limits you set. Anvil records the code, data and packages behind every run, and it won&#x27;t call a lucky seed a win.</p>
+            <p class="case-body">Training runs on your own Mac or NVIDIA GPUs, using MLX on Apple chips and PEFT everywhere else. Anvil is open source under MIT. It started as a fork of Paradev, the open source workspace for coding agents, and the training side is what I added. The clips show real runs with the waiting cut out, and the chat picture uses sample data.</p>
+            <ul class="case-facts">
+                <li><a href="https://github.com/sjanney/Anvil/releases/latest" target="_blank" rel="noopener">download for mac or linux</a></li>
+                <li><a href="https://github.com/sjanney/Anvil" target="_blank" rel="noopener">view on github</a></li>
+            </ul>
+        </section>
+
+        <!-- How it works: short silent clips that play while on screen, and one still -->
+        <section class="case-features" aria-label="How Anvil works">
+            <figure class="case-feature">
+                <div class="case-feature-media">
+                    <video src="assets/videos/anvil/train.mp4" poster="assets/images/web/anvil/train.jpg"
+                        width="1280" height="742" muted loop playsinline preload="none"
+                        aria-label="Filling in the New run form with a small model and a data file, starting it, and watching the loss fall until the run completes"></video>
+                </div>
+                <figcaption>
+                    <h2 class="case-feature-name">train on your own data</h2>
+                    <p class="case-feature-line">Pick an open model and a data file, press start and watch the loss fall. This run took 16 seconds on an M4 Pro.</p>
+                </figcaption>
+            </figure>
+
+            <figure class="case-feature">
+                <div class="case-feature-media">
+                    <img src="assets/images/web/anvil/agent.jpg" width="1280" height="742" loading="lazy" decoding="async"
+                        style="display: block; width: 100%; height: auto"
+                        alt="A chat with an agent: an eval that went from 64% to 82%, and a training run still going with its loss curve">
+                </div>
+                <figcaption>
+                    <h2 class="case-feature-name">hand it to an agent</h2>
+                    <p class="case-feature-line">Ask Claude Code or Codex in a chat. It starts runs, reads the results and suggests what to try next.</p>
+                </figcaption>
+            </figure>
+
+            <figure class="case-feature">
+                <div class="case-feature-media">
+                    <video src="assets/videos/anvil/compare.mp4" poster="assets/images/web/anvil/compare.jpg"
+                        width="1280" height="742" muted loop playsinline preload="none"
+                        aria-label="Selecting three runs in the list and comparing their loss curves on one chart"></video>
+                </div>
+                <figcaption>
+                    <h2 class="case-feature-name">know when a win is real</h2>
+                    <p class="case-feature-line">Compare runs side by side. A setup only counts as better when every seed agrees, so luck gets called luck.</p>
+                </figcaption>
+            </figure>
+
+            <figure class="case-feature">
+                <div class="case-feature-media">
+                    <video src="assets/videos/anvil/playground.mp4" poster="assets/images/web/anvil/playground.jpg"
+                        width="1280" height="742" muted loop playsinline preload="none"
+                        aria-label="Asking the trained model and its base model to triage the same support ticket; the trained one answers with a team and a priority"></video>
+                </div>
+                <figcaption>
+                    <h2 class="case-feature-name">ask the model you made</h2>
+                    <p class="case-feature-line">Put the same question to your model and the one it came from. Here it learned to sort support tickets.</p>
+                </figcaption>
+            </figure>
+        </section>
+
+        <footer class="case-footer">
+            <a href="https://github.com/sjanney/Anvil" target="_blank" rel="noopener">view on github</a>
+            <a href="projects.html">back to projects</a>
+        </footer>
+    </main>
+
+    <script src="assets/js/script.js?v=4" defer></script>
+    <script src="assets/js/case-study.js?v=3" defer></script>
+</body>
+
+</html>

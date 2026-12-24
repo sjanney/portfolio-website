@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Medidog: a simulated Boston Dynamics Spot that learned to carry medical supplies through a flood. Built by Shane Janney.">
+    <meta name="author" content="Shane Janney">
+    <meta name="theme-color" content="#fcfcfc">
+    <link rel="icon" type="image/gif" href="assets/images/vhs-tape.gif">
+    <meta property="og:title" content="Medidog Shane Janney">
+    <meta property="og:description" content="Teaching a robot dog to carry medical supplies through a flood.">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="assets/images/web/medidog-teaser-poster.jpg">
+    <title>Shane Janney Medidog</title>
+    <link rel="stylesheet" href="assets/css/styles.css?v=9">
+    <link rel="stylesheet" href="assets/css/case-study.css?v=10">
+    <link rel="stylesheet" href="assets/css/post.css?v=1">
+</head>
+
+<body class="case-page">
+    <nav class="nav" id="nav">
+        <a href="index.html" class="nav-link">home</a>
+        <a href="work.html" class="nav-link">creative work</a>
+        <a href="contact.html" class="nav-link">contact</a>
+        <a href="projects.html" class="nav-link" aria-current="page">projects</a>
+    </nav>
+
+    <div class="meta-info" id="metaInfo">
+        <div class="meta-time" id="metaTime">--:-- --</div>
+        <div class="meta-location" id="metaLocation">locating...</div>
+    </div>
+
+    <main>
+        <!-- Cover: the same video as the projects card, grown to fill the screen -->
+        <section class="case-hero">
+            <div class="case-hero-media" style="view-transition-name: project-medidog">
+                <video src="assets/videos/medidog-teaser.mp4" poster="assets/images/web/medidog-teaser-poster.jpg"
+                    width="1600" height="840" autoplay muted loop playsinline
+                    aria-label="Medidog teaser: a yellow robot dog carrying medical supplies past hanging steel and over a plank across a river"></video>
+            </div>
+            <div class="case-hero-text">
+                <p class="case-hero-intro">a simulated Boston Dynamics Spot that learned to carry loose medical supplies through a flooding valley.</p>
+                <h1 class="case-title case-title-text">medidog</h1>
+            </div>
+        </section>
+
+        <!-- The post -->
+        <article class="post">
+            <h2 class="post-title">Teaching a robot dog to hurry, carefully</h2>
+            <p class="post-byline"><span>Shane Janney</span><span>December 2026</span><span>7 min read</span></p>
+
+            <p>I wanted to see a robot dog carry medical supplies through a disaster without dropping them. The brief I wrote had one rule that mattered more than the rest: going fast should be risky for the supplies, and going slow should be risky for the robot. With only half of that rule the answer is boring. The dog crawls everywhere, or it sprints everywhere, and there is nothing to learn.</p>
+            <p>About two hours later I had a simulated Boston Dynamics Spot walking out of a ruined city, over a river and up into a forest with four loose supplies on its back. On the way there it learned to stand perfectly still, it learned to freeze in front of small gaps, and it tripped over a tree.</p>
+            <p>I wrote the brief and made the calls about where the project should go. Coding agents wrote the code and ran the training, in a workspace in <a href="anvil.html">Anvil</a>. All of it is simulation and all of it ran on my Mac. The dog is the <a href="https://github.com/google-deepmind/mujoco_menagerie/tree/main/boston_dynamics_spot" target="_blank" rel="noopener noreferrer">Spot model from MuJoCo Menagerie</a>, and Boston Dynamics is not involved.</p>
+
+            <h2>First it learned to stand still</h2>
+            <p>The first job was walking on flat ground. The dog learns by trial and error, using a method called <a href="https://arxiv.org/abs/1707.06347" target="_blank" rel="noopener noreferrer">PPO</a>, and 2,048 copies of it practice at the same time in <a href="https://mujoco.org/" target="_blank" rel="noopener noreferrer">MuJoCo</a>. Practicing in bulk makes a huge difference. A <a href="https://arxiv.org/abs/2109.11978" target="_blank" rel="noopener noreferrer">2021 paper</a> used thousands of simulated robots on one graphics card to get a robot dog walking on flat ground in under four minutes.</p>
+            <p>The first run looked great on paper. Falls dropped to about zero almost right away. The dog had worked out that if you never take a step, you never fall over.</p>
+
+            <figure class="post-figure post-chart post-wide">
+                <p class="post-chart-title">The run that stopped falling had also stopped walking</p>
+                <div class="post-legend"><span data-s="a">first run</span><span data-s="b">run that learned to walk</span></div>
+                <div class="post-pair">
+                    <div class="post-panel" data-panel="fell"><p>Tries that ended in a fall</p><svg viewBox="0 0 400 200" role="img" aria-label="Falls over 11 million training steps. The first run drops to zero falls within 2 million steps. The run that learned to walk falls almost every time until 4 million steps, then drops to about 1 percent."><line class="grid" x1="34" x2="392" y1="178.0" y2="178.0"/><text x="28" y="182.0" text-anchor="end">0%</text><line class="grid" x1="34" x2="392" y1="94.0" y2="94.0"/><text x="28" y="98.0" text-anchor="end">50%</text><line class="grid" x1="34" x2="392" y1="10.0" y2="10.0"/><text x="28" y="14.0" text-anchor="end">100%</text><text x="34.0" y="196" text-anchor="start">0</text><text x="196.7" y="196" text-anchor="middle">5 million steps</text><text x="359.5" y="196" text-anchor="middle">10</text><path data-s="a" d="M49.9 10.0 L58.1 10.0 L65.9 10.0 L74.0 12.7 L81.8 131.0 L90.0 178.0 L98.1 178.0 L105.9 176.3 L114.1 176.3 L121.9 177.0 L130.0 178.0 L137.8 178.0 L146.0 178.0 L154.1 178.0 L161.9 178.0 L170.0 178.0 L177.9 178.0 L186.0 178.0 L194.1 178.0 L201.9 178.0 L210.1 178.0 L217.9 177.7 L226.0 177.2 L233.8 177.2 L242.0 177.7 L250.1 178.0 L257.9 178.0 L266.0 178.0 L273.9 178.0 L282.0 178.0 L289.8 178.0 L297.9 178.0 L306.1 178.0 L313.9 178.0 L322.0 178.0 L329.8 178.0 L338.0 178.0 L345.8 176.3 L353.9 174.6 L362.1 175.8 L369.9 178.0 L378.0 177.3 L385.8 172.3 L394.0 168.9"/><circle data-s="a" cx="394.0" cy="168.9" r="5"/><path data-s="b" d="M49.9 10.0 L58.1 10.0 L65.9 10.0 L74.0 10.7 L81.8 12.4 L90.0 12.5 L98.1 11.2 L105.9 10.8 L114.1 11.0 L121.9 11.7 L130.0 14.4 L137.8 19.2 L146.0 22.3 L154.1 27.8 L161.9 32.2 L170.0 47.1 L177.9 67.1 L186.0 95.8 L194.1 120.5 L201.9 141.0 L210.1 153.8 L217.9 163.4 L226.0 166.4 L233.8 169.9 L242.0 172.0 L250.1 173.6 L257.9 172.8 L266.0 168.3 L273.9 169.4 L282.0 172.0 L289.8 174.6 L297.9 174.6 L306.1 173.5 L313.9 174.5 L322.0 173.8 L329.8 174.5 L338.0 171.4 L345.8 174.5 L353.9 175.3 L362.1 176.3 L369.9 176.0 L378.0 176.7 L385.8 175.1 L394.0 176.0"/><circle data-s="b" cx="394.0" cy="176.0" r="5"/><line class="cursor" y1="10" y2="178" x1="0" x2="0" visibility="hidden"/></svg><div class="post-tip" hidden></div></div>
+                    <div class="post-panel" data-panel="prog"><p>Distance covered, out of the distance asked for</p><svg viewBox="0 0 400 200" role="img" aria-label="Distance covered over 11 million training steps. The first run shrinks to 2 percent. The run that learned to walk stays between 40 and 50 percent."><line class="grid" x1="34" x2="392" y1="178.0" y2="178.0"/><text x="28" y="182.0" text-anchor="end">0%</text><line class="grid" x1="34" x2="392" y1="94.0" y2="94.0"/><text x="28" y="98.0" text-anchor="end">50%</text><line class="grid" x1="34" x2="392" y1="10.0" y2="10.0"/><text x="28" y="14.0" text-anchor="end">100%</text><text x="34.0" y="196" text-anchor="start">0</text><text x="196.7" y="196" text-anchor="middle">5 million steps</text><text x="359.5" y="196" text-anchor="middle">10</text><path data-s="a" d="M49.9 77.2 L58.1 75.4 L65.9 77.0 L74.0 77.4 L81.8 116.0 L90.0 136.8 L98.1 140.0 L105.9 142.4 L114.1 142.7 L121.9 158.0 L130.0 164.2 L137.8 165.4 L146.0 166.9 L154.1 166.9 L161.9 168.3 L170.0 169.8 L177.9 171.4 L186.0 172.5 L194.1 172.5 L201.9 172.8 L210.1 174.1 L217.9 174.3 L226.0 174.1 L233.8 174.0 L242.0 174.8 L250.1 175.0 L257.9 174.6 L266.0 174.6 L273.9 174.6 L282.0 175.0 L289.8 174.8 L297.9 175.1 L306.1 175.5 L313.9 175.5 L322.0 175.3 L329.8 175.6 L338.0 175.6 L345.8 175.1 L353.9 174.8 L362.1 174.8 L369.9 175.3 L378.0 175.0 L385.8 173.8 L394.0 172.6"/><circle data-s="a" cx="394.0" cy="172.6" r="5"/><path data-s="b" d="M49.9 80.1 L58.1 95.3 L65.9 113.8 L74.0 107.1 L81.8 100.4 L90.0 102.4 L98.1 99.7 L105.9 98.9 L114.1 98.9 L121.9 99.5 L130.0 99.4 L137.8 101.1 L146.0 103.4 L154.1 104.1 L161.9 108.3 L170.0 105.6 L177.9 105.6 L186.0 104.8 L194.1 104.1 L201.9 95.5 L210.1 96.7 L217.9 94.2 L226.0 100.6 L233.8 99.2 L242.0 98.9 L250.1 95.8 L257.9 101.2 L266.0 102.4 L273.9 97.9 L282.0 105.6 L289.8 103.9 L297.9 101.7 L306.1 105.8 L313.9 103.2 L322.0 104.8 L329.8 102.6 L338.0 104.6 L345.8 106.3 L353.9 106.8 L362.1 104.1 L369.9 104.4 L378.0 106.3 L385.8 107.3 L394.0 109.6"/><circle data-s="b" cx="394.0" cy="109.6" r="5"/><line class="cursor" y1="10" y2="178" x1="0" x2="0" visibility="hidden"/></svg><div class="post-tip" hidden></div></div>
+                </div>
+                <figcaption>Distance is measured in a straight line, and the dog is also asked to turn, so a dog that walks well still lands well under 100%.</figcaption>
+                <details class="post-table"><summary>see the numbers</summary><table><thead><tr><th>training steps</th><th>falls, first run</th><th>falls, walking run</th><th>distance, first run</th><th>distance, walking run</th></tr></thead><tbody><tr><td>1.0 million</td><td>100%</td><td>100%</td><td>60%</td><td>38%</td></tr><tr><td>2.0 million</td><td>0%</td><td>99%</td><td>23%</td><td>47%</td></tr><tr><td>3.9 million</td><td>0%</td><td>87%</td><td>6%</td><td>42%</td></tr><tr><td>5.9 million</td><td>0%</td><td>7%</td><td>2%</td><td>46%</td></tr><tr><td>8.1 million</td><td>0%</td><td>2%</td><td>2%</td><td>45%</td></tr><tr><td>11.1 million</td><td>5%</td><td>1%</td><td>3%</td><td>41%</td></tr></tbody></table></details>
+            </figure>
+
+            <p>The fix was to pay it for covering ground and to make a fall cost less. Three short runs side by side settled the mix, and after about five minutes of training the dog could trot.</p>
+
+            <figure class="case-feature post-figure post-wide">
+                <div class="case-feature-media" style="aspect-ratio: 960 / 540">
+                    <video src="assets/videos/medidog/walking.mp4" poster="assets/images/web/medidog/walking.jpg"
+                        width="960" height="540" muted loop playsinline preload="none"
+                        aria-label="The robot topples over at training iteration 50, then trots steadily at iteration 400"></video>
+                </div>
+                <figcaption>The same dog twice. At iteration 50 it lasts 0.7 seconds. At iteration 400 it trots.</figcaption>
+            </figure>
+
+            <h2>A valley instead of a hallway</h2>
+            <p>The original plan was one collapsed building. Partway through I started to doubt that a single building was a good test of anything useful, so I asked for open, rough ground instead. The world became a 48 by 48 meter valley with a ruined city on one side, a forest on the other and a river in between. Every map number builds a different one.</p>
+
+            <figure class="post-figure post-wide">
+                <div class="post-stills">
+                    <img src="assets/images/web/medidog/city.jpg" width="960" height="640" loading="lazy" alt="The robot walking past broken walls and hanging steel in the ruined city">
+                    <img src="assets/images/web/medidog/river.jpg" width="960" height="640" loading="lazy" alt="The robot stepping onto a wooden bridge over the river">
+                    <img src="assets/images/web/medidog/forest.jpg" width="960" height="640" loading="lazy" alt="The robot climbing a grassy hill between trees toward a green marker">
+                </div>
+                <figcaption>One trip, from the hospital in the city to the camp on the ridge.</figcaption>
+            </figure>
+
+            <p>There are four ways over the water: a bridge, a narrow beam, stepping stones, and slabs that sink while you stand on them. The river keeps rising, and that is what makes being slow dangerous. A planner picks the route, one neural network moves the legs 50 times a second, and a second one sets the pace five times a second.</p>
+            <p>The building is still there. The pace network has never practiced in it, and in 72 tries on an easier setting it got through every time. I think that says more about the setting than about the dog.</p>
+
+            <figure class="case-feature post-figure post-wide">
+                <div class="case-feature-media">
+                    <video src="assets/videos/medidog/building.mp4" poster="assets/images/web/medidog/building.jpg"
+                        width="1280" height="742" muted loop playsinline preload="none"
+                        aria-label="The robot crossing rubble, a ramp, a plank, sinking slabs and hanging steel in a collapsed building"></video>
+                </div>
+                <figcaption>Rubble, a plank, sinking slabs and hanging steel in a row, with the ceiling coming down behind it.</figcaption>
+            </figure>
+
+            <h2>The dog that could not see the gaps</h2>
+            <p>Stepping stones were the worst part. In an early test, about half of all falls happened on them, and they were 0.5% of the distance. The dog senses the ground as a grid of heights, with points 9 to 12 cm apart. Some of the gaps between stones were only 3 cm wide. They slipped between the points, so as far as the dog knew, the ground was solid.</p>
+            <p>After a fix that made every gap show up, falls on the stones went from 17 to 7 out of 48 tries. The number of dogs reaching the goal barely moved. Now they could see the gaps, so they walked up to them and froze. Falling had a price and standing around did not, which is the first run all over again.</p>
+            <p>So a new rule went in: three seconds without progress counts as a failure. By a later check, 27 of 48 were making it across to the goal, up from 15.</p>
+
+            <figure class="case-feature post-figure post-wide">
+                <div class="case-feature-media">
+                    <video src="assets/videos/medidog/stones.mp4" poster="assets/images/web/medidog/stones.jpg"
+                        width="1280" height="742" muted loop playsinline preload="none"
+                        aria-label="The robot drops a white box on the road, then crosses a river on stepping stones and walks up the far bank"></video>
+                </div>
+                <figcaption>A good crossing. It does lose a box on the road beforehand, which was supposed to be the easy part.</figcaption>
+            </figure>
+
+            <p>Real robots have a harder version of this problem. A <a href="https://arxiv.org/abs/2201.08117" target="_blank" rel="noopener noreferrer">team that took a robot dog hiking in the Alps</a> points out that snow, plants and water can all look like solid obstacles to its sensors, and that a robot going by feel alone has to slow down. Medidog reads its heights straight from the simulator, which is a luxury.</p>
+
+            <h2>Making speed cost something</h2>
+            <p>Then the opposite problem showed up. The dog got so smooth at carrying that speed stopped mattering. In one test it delivered as much at 1.4 m/s as it did at 0.9. That is good news for the dog and bad news for the whole idea.</p>
+            <p>The supplies ride in an open tray, held by friction and a low rim, so the rim came down. It went from 24 mm to 10. At 5 mm things slid off at any speed. That makes the rim a difficulty setting, picked by hand, and every number below depends on it.</p>
+
+            <figure class="case-feature post-figure post-wide">
+                <div class="case-feature-media">
+                    <video src="assets/videos/medidog/load.mp4" poster="assets/images/web/medidog/load.jpg"
+                        width="1280" height="742" muted loop playsinline preload="none"
+                        aria-label="Looking down at the tray while the robot crosses a plank over the river and climbs a hill; near the end one item slides off"></video>
+                </div>
+                <figcaption>Nothing is strapped down. Three supplies make this trip and one slides off near the end.</figcaption>
+            </figure>
+
+            <h2>Does it beat a steady walk?</h2>
+            <p>With both risks in place, the pace network finally has a real job. The fair comparison is the same dog on the same maps at one fixed speed.</p>
+
+            <figure class="post-figure post-chart post-wide">
+                <p class="post-chart-title">Choosing its own pace delivers more than any steady speed I tried</p>
+                <div class="post-legend"><span data-s="a">supplies delivered</span><span data-s="b">trips that reached camp</span></div>
+                <div class="post-rows">
+                    <div class="post-row"><span>steady 0.4 m/s</span><div class="post-track"><i style="--from: 42; --to: 49"></i><b data-s="a" style="--at: 42"><span>42%</span></b><b data-s="b" style="--at: 49"><span>49%</span></b></div></div>
+                    <div class="post-row"><span>steady 0.6 m/s</span><div class="post-track"><i style="--from: 60; --to: 77"></i><b data-s="a" style="--at: 60"><span>60%</span></b><b data-s="b" style="--at: 77"><span>77%</span></b></div></div>
+                    <div class="post-row"><span>steady 0.9 m/s</span><div class="post-track"><i style="--from: 67; --to: 83"></i><b data-s="a" style="--at: 67"><span>67%</span></b><b data-s="b" style="--at: 83"><span>83%</span></b></div></div>
+                    <div class="post-row"><span>steady 1.5 m/s</span><div class="post-track"><i style="--from: 51; --to: 82"></i><b data-s="a" style="--at: 51"><span>51%</span></b><b data-s="b" style="--at: 82"><span>82%</span></b></div></div>
+                    <div class="post-row is-learned"><span>its own pace</span><div class="post-track"><i style="--from: 79; --to: 86"></i><b data-s="a" style="--at: 79"><span>79%</span></b><b data-s="b" style="--at: 86"><span>86%</span></b></div></div>
+                </div>
+                <figcaption>12 maps it never trained on. 192 missions each for its own pace and 0.9 m/s, 128 for the others.</figcaption>
+            </figure>
+
+            <p>At 0.4 m/s the river catches it on 28% of trips. At 1.5 m/s it gets to camp about as often as it does at 0.9, with a lot less left in the tray. Left to pick, it walked at around 1.3 m/s on easy ground and slowed to 0.9 on stairs. Nobody told it to do that.</p>
+            <p>I would not call this final. Those 12 maps were never used for training, but they were used to choose between versions of the dog, so they are not a clean test. I paused the project before running the one that is.</p>
+
+            <h2>What still goes wrong</h2>
+            <p>It falls on 12% of those trips, mostly on the forest floor. Here is one. It crosses the stepping stones that took all that work, reaches a gentle grassy hill, swings a front leg into a tree and goes down. All four supplies are still on the tray.</p>
+
+            <figure class="case-feature post-figure post-wide">
+                <div class="case-feature-media">
+                    <video src="assets/videos/medidog/fall.mp4" poster="assets/images/web/medidog/fall.jpg"
+                        width="1280" height="742" muted loop playsinline preload="none"
+                        aria-label="The robot crosses stepping stones, walks up a grassy hill, catches a front leg on a tree and falls flat with its supplies still on its back"></video>
+                </div>
+                <figcaption>Fourteen seconds in, with camp in sight.</figcaption>
+            </figure>
+
+            <p>The bigger gap is reality. Boston Dynamics <a href="https://bostondynamics.com/blog/starting-on-the-right-foot-with-reinforcement-learning/" target="_blank" rel="noopener noreferrer">has written about using this kind of learning on the real Spot</a>. They train over more than a million simulations, and then they still test on a fleet of robots that together run for over 2,000 hours a week. <a href="https://arxiv.org/abs/2504.17857" target="_blank" rel="noopener noreferrer">Another team</a> got a real Spot past 5.2 m/s, partly by measuring how far their simulator was from the robot and closing the gap. Medidog has done none of that. Its river is a rising water level with no current, and it has never touched a real robot.</p>
+
+            <h2>Watching it all</h2>
+            <p>I asked for a web app so I could see the data and the dog together, from different cameras. Then I asked for a window with all the runs in it at once, so dogs from different stages of training can walk the same lanes side by side.</p>
+
+            <div class="post-wide post-pair">
+                <figure class="case-feature post-figure ">
+                <div class="case-feature-media">
+                    <video src="assets/videos/medidog/control.mp4" poster="assets/images/web/medidog/control.jpg"
+                        width="1280" height="742" muted loop playsinline preload="none"
+                        aria-label="The Medidog web app: route choices, a live 3D view of the robot, and its speed, flood margin, supplies and joint load"></video>
+                </div>
+                <figcaption>Pick a route, change the pace, shake the ground or shove the dog.</figcaption>
+            </figure>
+                <figure class="case-feature post-figure ">
+                <div class="case-feature-media">
+                    <video src="assets/videos/medidog/fleet.mp4" poster="assets/images/web/medidog/fleet.jpg"
+                        width="1280" height="742" muted loop playsinline preload="none"
+                        aria-label="Several robots walking side by side on lanes of rubble, stairs, logs and slabs"></video>
+                </div>
+                <figcaption>Several training runs, one set of lanes.</figcaption>
+            </figure>
+            </div>
+
+            <h2>What is next</h2>
+            <p>The final test comes first, on maps that were set aside for it. After that, the planner can price each kind of ground by how often the dog really falls on it. Right now those prices are guesses, and forest ground is priced as only slightly harder than pavement.</p>
+
+            <h2>If you want to read more</h2>
+            <ul class="post-reading">
+                <li><a href="https://bostondynamics.com/blog/starting-on-the-right-foot-with-reinforcement-learning/" target="_blank" rel="noopener noreferrer">Starting on the Right Foot with Reinforcement Learning</a>Boston Dynamics on adding learning to the controller that Spot already had, and how they test it.</li>
+                <li><a href="https://arxiv.org/abs/2109.11978" target="_blank" rel="noopener noreferrer">Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning</a>Rudin and others. Flat ground in under four minutes, rough ground in twenty.</li>
+                <li><a href="https://leggedrobotics.github.io/rl-perceptiveloco/" target="_blank" rel="noopener noreferrer">Learning robust perceptive locomotion for quadrupedal robots in the wild</a>Miki and others. What to do when a robot cannot fully trust what it sees. The project page has video.</li>
+                <li><a href="https://arxiv.org/abs/1707.06347" target="_blank" rel="noopener noreferrer">Proximal Policy Optimization Algorithms</a>Schulman and others. The training method used here.</li>
+                <li><a href="https://mujoco.readthedocs.io/en/stable/python.html#rollout" target="_blank" rel="noopener noreferrer">MuJoCo rollout</a>The part of the physics engine that steps thousands of dogs at once on an ordinary processor.</li>
+            </ul>
+        </article>
+
+        <footer class="case-footer">
+            <a href="projects.html">back to projects</a>
+        </footer>
+    </main>
+
+    <script src="assets/js/script.js?v=4" defer></script>
+    <script src="assets/js/case-study.js?v=3" defer></script>
+    <script src="assets/js/post.js?v=1" defer></script>
+    <script type="application/json" id="post-data">{"box":{"width":400,"left":34,"right":392,"top":10,"bottom":178},"xMax":11,"names":{"a":"first run","b":"walking run"},"steps":[0.49,0.74,0.98,1.23,1.47,1.72,1.97,2.21,2.46,2.7,2.95,3.19,3.44,3.69,3.93,4.18,4.42,4.67,4.92,5.16,5.41,5.65,5.9,6.14,6.39,6.64,6.88,7.13,7.37,7.62,7.86,8.11,8.36,8.6,8.85,9.09,9.34,9.58,9.83,10.08,10.32,10.57,10.81,11.06],"panels":{"fell":{"a":[100,100,100,98.4,28.0,0.0,0.0,1.0,1.0,0.6,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.2,0.5,0.5,0.2,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,2.0,1.3,0.0,0.4,3.4,5.4],"b":[100,100,100,99.6,98.6,98.5,99.3,99.5,99.4,99.0,97.4,94.5,92.7,89.4,86.8,77.9,66.0,48.9,34.2,22.0,14.4,8.7,6.9,4.8,3.6,2.6,3.1,5.8,5.1,3.6,2.0,2.0,2.7,2.1,2.5,2.1,3.9,2.1,1.6,1.0,1.2,0.8,1.7,1.2]},"prog":{"a":[60.0,61.1,60.1,59.9,36.9,24.5,22.6,21.2,21.0,11.9,8.2,7.5,6.6,6.6,5.8,4.9,3.9,3.3,3.3,3.1,2.3,2.2,2.3,2.4,1.9,1.8,2.0,2.0,2.0,1.8,1.9,1.7,1.5,1.5,1.6,1.4,1.4,1.7,1.9,1.9,1.6,1.8,2.5,3.2],"b":[58.3,49.2,38.2,42.2,46.2,45.0,46.6,47.1,47.1,46.7,46.8,45.8,44.4,44.0,41.5,43.1,43.1,43.6,44.0,49.1,48.4,49.9,46.1,46.9,47.1,48.9,45.7,45.0,47.7,43.1,44.1,45.4,43.0,44.5,43.6,44.9,43.7,42.7,42.4,44.0,43.8,42.7,42.1,40.7]}}}</script>
+</body>
+
+</html>

@@ -291,7 +291,7 @@ test.describe('Portfolio Website Tests', () => {
       await page.goto('/projects.html');
 
       await expect(page.locator('.nav-link[aria-current="page"]')).toHaveText('projects');
-      await expect(page.locator('.project')).toHaveCount(6);
+      await expect(page.locator('.project')).toHaveCount(8);
       const stem = page.locator('.project').first();
       await expect(stem.locator('.project-name img')).toHaveAttribute('alt', 'stem');
       await expect(stem.locator('.project-line')).toHaveText('A visual design research tool for creatives.');
@@ -337,20 +337,23 @@ test.describe('Portfolio Website Tests', () => {
     await expect(page.locator('.bio-header')).not.toContainText(/\d{3}[-. ]\d{3}[-. ]\d{4}/);
   });
 
-  test('Projects page lists the four new projects after stem, each opening its case study', async ({ page }) => {
+  test('Projects page lists the other projects after stem, each opening its case study', async ({ page }) => {
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/projects.html');
-    await expect(page.locator('.project')).toHaveCount(6);
+    await expect(page.locator('.project')).toHaveCount(8);
     const hrefs = await page.locator('.project-link').evaluateAll(els => els.map(e => e.getAttribute('href')));
     // Projects with a real logo show it on the card; the others show their name
-    await expect(page.locator('.project-logo')).toHaveCount(4);
+    await expect(page.locator('.project-logo')).toHaveCount(5);
     await expect(page.locator('#togmi .project-media img')).toHaveAttribute('src', /togmi-mascots/);
     await expect(page.locator('#togmi .project-media video')).toHaveCount(0);
     await expect(page.locator('#prism .project-name')).toHaveText('prism');
-    expect(hrefs).toEqual(['stem.html', 'driftfix.html', 'togmi.html', 'basket.html', 'prism.html', 'mario.html']);
+    await expect(page.locator('#anvil .project-repo')).toHaveAttribute('href', 'https://github.com/sjanney/Anvil');
+    expect(hrefs).toEqual(['stem.html', 'anvil.html', 'medidog.html', 'driftfix.html', 'togmi.html', 'basket.html', 'prism.html', 'mario.html']);
     const pages = [
+      { slug: 'anvil', logo: 'Anvil', link: 'https://github.com/sjanney/Anvil' },
+      { slug: 'medidog', text: 'medidog', link: null, clips: 7 },
       { slug: 'driftfix', logo: 'Driftfix', link: 'https://driftfix-app.vercel.app/demo' },
       { slug: 'togmi', logo: 'Togmi', link: 'https://claude.ai/artifact/Lfbdh6ZaJkz4DBX725o1y7' },
       { slug: 'prism', text: 'prism', link: 'https://github.com/sjanney/prism' },
@@ -362,7 +365,7 @@ test.describe('Portfolio Website Tests', () => {
       if (p.logo) await expect(page.locator('.case-title img')).toHaveAttribute('alt', p.logo);
       else await expect(page.locator('.case-title')).toHaveText(p.text);
       await expect(page.locator('.case-hero video')).toHaveAttribute('src', `assets/videos/${p.slug}-teaser.mp4`);
-      await expect(page.locator('.case-feature')).toHaveCount(4);
+      await expect(page.locator('.case-feature')).toHaveCount(p.clips ?? 4);
       if (p.paper) await expect(page.locator('.case-facts a', { hasText: 'read the paper' })).toHaveAttribute('href', p.paper);
       if (p.paper) {
         const pdf = await page.request.get('/' + p.paper);
@@ -379,6 +382,23 @@ test.describe('Portfolio Website Tests', () => {
       expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
     }
     expect(errors).toEqual([]);
+  });
+
+  test('medidog post has working chart tooltips and outside links', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/medidog.html');
+    const panel = page.locator('.post-panel').first();
+    await panel.scrollIntoViewIfNeeded();
+    await expect(panel.locator('.post-tip')).toBeHidden();
+    await panel.locator('svg').hover();
+    await expect(panel.locator('.post-tip')).toContainText('million steps');
+    await expect(panel.locator('.post-tip span')).toHaveCount(2);
+    const outside = await page.locator('.post a[href^="http"]').evaluateAll(as => as.map(a => [a.target, a.rel]));
+    expect(outside.length).toBeGreaterThan(5);
+    for (const [target, rel] of outside) {
+      expect(target).toBe('_blank');
+      expect(rel).toContain('noopener');
+    }
   });
 
   test('stem card opens the stem case study', async ({ page }) => {

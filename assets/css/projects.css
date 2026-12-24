@@ -103,6 +103,22 @@
     line-height: 1.25;
 }
 
+/* A repository link beside the card's text; outside the card link, since links can't nest */
+.project-card {
+    position: relative;
+}
+
+.project-repo {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    color: var(--text-primary);
+    font-size: clamp(0.92rem, 1.2vw, 1.4rem);
+    line-height: 1.25;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
 /* Grow into view: scroll-linked, so it runs on the compositor with no JS.
    Browsers without scroll timelines (and reduced-motion users) see the static layout. */
 @supports (animation-timeline: view()) {
@@ -113,7 +129,8 @@
             animation-range: entry 0% cover 40%;
         }
 
-        .project-text {
+        .project-text,
+        .project-repo {
             animation: project-rise linear both;
             animation-timeline: view();
             animation-range: entry 0% entry 100%;
@@ -189,6 +206,14 @@
         margin-top: 0.4em;
         font-size: 0.92rem;
         color: var(--text-secondary);
+    }
+
+    .project-repo {
+        position: static;
+        display: inline-block;
+        margin-top: 0.35rem;
+        padding: 0.35rem 0;
+        font-size: 0.92rem;
     }
 }
 
