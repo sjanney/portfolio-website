@@ -352,8 +352,8 @@ test.describe('Portfolio Website Tests', () => {
     await expect(page.locator('#anvil .project-repo')).toHaveAttribute('href', 'https://github.com/sjanney/Anvil');
     expect(hrefs).toEqual(['stem.html', 'anvil.html', 'medidog.html', 'driftfix.html', 'togmi.html', 'basket.html', 'prism.html', 'mario.html']);
     const pages = [
-      { slug: 'anvil', logo: 'Anvil', link: 'https://github.com/sjanney/Anvil' },
-      { slug: 'medidog', text: 'medidog', link: null, clips: 7 },
+      { slug: 'anvil', logo: 'Anvil', link: 'https://github.com/sjanney/Anvil', clips: 8 },
+      { slug: 'medidog', text: 'medidog', link: null, clips: 10 },
       { slug: 'driftfix', logo: 'Driftfix', link: 'https://driftfix-app.vercel.app/demo' },
       { slug: 'togmi', logo: 'Togmi', link: 'https://claude.ai/artifact/Lfbdh6ZaJkz4DBX725o1y7' },
       { slug: 'prism', text: 'prism', link: 'https://github.com/sjanney/prism' },
@@ -384,7 +384,7 @@ test.describe('Portfolio Website Tests', () => {
     expect(errors).toEqual([]);
   });
 
-  test('medidog post has working chart tooltips and outside links', async ({ page }) => {
+  test('medidog page has working chart tooltips and outside links', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/medidog.html');
     const panel = page.locator('.post-panel').first();
@@ -393,7 +393,7 @@ test.describe('Portfolio Website Tests', () => {
     await panel.locator('svg').hover();
     await expect(panel.locator('.post-tip')).toContainText('million steps');
     await expect(panel.locator('.post-tip span')).toHaveCount(2);
-    const outside = await page.locator('.post a[href^="http"]').evaluateAll(as => as.map(a => [a.target, a.rel]));
+    const outside = await page.locator('main a[href^="http"]').evaluateAll(as => as.map(a => [a.target, a.rel]));
     expect(outside.length).toBeGreaterThan(5);
     for (const [target, rel] of outside) {
       expect(target).toBe('_blank');
