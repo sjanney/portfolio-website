@@ -352,7 +352,7 @@ test.describe('Portfolio Website Tests', () => {
     await expect(page.locator('#anvil .project-repo')).toHaveAttribute('href', 'https://github.com/sjanney/Anvil');
     expect(hrefs).toEqual(['stem.html', 'anvil.html', 'medidog.html', 'driftfix.html', 'togmi.html', 'basket.html', 'prism.html', 'mario.html']);
     const pages = [
-      { slug: 'anvil', logo: 'Anvil', link: 'https://github.com/sjanney/Anvil', clips: 8 },
+      { slug: 'anvil', logo: 'Anvil', link: 'https://github.com/sjanney/Anvil', site: 'https://anvil-ide.vercel.app', clips: 8 },
       { slug: 'medidog', text: 'medidog', link: null, clips: 10 },
       { slug: 'driftfix', logo: 'Driftfix', link: 'https://driftfix-app.vercel.app/demo' },
       { slug: 'togmi', logo: 'Togmi', link: 'https://claude.ai/artifact/Lfbdh6ZaJkz4DBX725o1y7' },
@@ -372,6 +372,7 @@ test.describe('Portfolio Website Tests', () => {
         expect(pdf.status()).toBe(200);
         expect(pdf.headers()['content-type']).toContain('pdf');
       }
+      if (p.site) await expect(page.locator('.case-facts a', { hasText: 'visit the website' })).toHaveAttribute('href', p.site);
       if (p.link) await expect(page.locator('.case-facts a').last()).toHaveAttribute('href', p.link);
       else await expect(page.locator('.case-facts a')).toHaveCount(0);
       for (const src of await page.locator('video').evaluateAll(v => v.map(x => x.getAttribute('src')))) {
