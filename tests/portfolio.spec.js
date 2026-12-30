@@ -430,7 +430,7 @@ test.describe('Togmi deck and contact photo', () => {
     await expect(page.locator('.case-facts a', { hasText: 'pitch deck' })).toHaveCount(1);
     await deck.scrollIntoViewIfNeeded();
     await expect(deck.locator('img')).toBeVisible();
-    expect(await deck.locator('img').evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
+    await expect.poll(() => deck.locator('img').evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
   });
 
   for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
@@ -516,5 +516,85 @@ test.describe('Project menu on the home page', () => {
     const item = page.locator('.project-menu-item').first();
     await item.hover();
     expect(await item.locator('video').evaluate(video => video.paused)).toBe(true);
+  });
+});
+
+test.describe('Peeling the home page back', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('permissionsPrompted', 'false'));
+  });
+
+  const pullCorner = async (page, x, y) => {
+    const { width, height } = page.viewportSize();
+    await page.mouse.move(width - 30, height - 30);
+    await page.mouse.down();
+    await page.mouse.move(x, y, { steps: 10 });
+    for (let i = 0; i < 8; i++) await page.mouse.move(x + (i % 2), y);
+    await page.mouse.up();
+  };
+
+  test('pulling the corner shows every project, and folding it back restores the page', async ({ page }) => {
+    await page.goto('/index.html');
+    const under = page.locator('#pageUnder');
+    await expect(under).toBeHidden();
+    expect(await under.locator('video[src]').count()).toBe(0);
+
+    await pullCorner(page, 300, 200);
+    await expect(under).toBeVisible();
+    await expect(page.locator('.page-grip')).toHaveAttribute('aria-expanded', 'true');
+    const links = await under.locator('.page-under-item').evaluateAll(items => items.map(item => item.getAttribute('href')));
+    expect(links).toEqual(await page.locator('.project-menu-item').evaluateAll(items => items.map(item => item.getAttribute('href'))));
+    expect(links).toHaveLength(8);
+
+    await under.getByRole('button', { name: 'fold it back' }).click();
+    await expect(under).toBeHidden();
+    await expect(page.locator('#homeSheet')).toHaveCSS('clip-path', 'none');
+    await page.locator('.nav-link', { hasText: 'contact' }).click();
+    await expect(page).toHaveURL(/contact\.html/);
+  });
+
+  test('a short pull falls back, and a tile opens its project', async ({ page }) => {
+    await page.goto('/index.html');
+    const { width, height } = page.viewportSize();
+    const under = page.locator('#pageUnder');
+    await pullCorner(page, width - 160, height - 140);
+    await expect(page.locator('.page-grip')).toHaveAttribute('aria-expanded', 'false');
+    await page.mouse.move(200, 200);
+    await expect(under).toBeHidden();
+
+    await pullCorner(page, 300, 200);
+    await under.locator('.page-under-item', { hasText: 'Togmi' }).click();
+    await expect(page).toHaveURL(/togmi\.html/);
+  });
+
+  test('works from the keyboard and stays still for reduced motion', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/index.html');
+    const under = page.locator('#pageUnder');
+    await page.locator('.page-grip').focus();
+    await page.keyboard.press('Enter');
+    await expect(under).toBeVisible();
+    await expect(under.getByRole('button', { name: 'fold it back' })).toBeFocused();
+    expect(await under.locator('video').evaluateAll(videos => videos.every(video => video.paused && video.poster))).toBe(true);
+    await page.keyboard.press('Escape');
+    await expect(under).toBeHidden();
+    await expect(page.locator('.page-grip')).toBeFocused();
+  });
+
+  test('opens on a tap, also after scrolling a phone', async ({ browser }) => {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+    const page = await context.newPage();
+    await page.addInitScript(() => localStorage.setItem('permissionsPrompted', 'false'));
+    await page.goto('/index.html');
+    await page.evaluate(() => scrollTo(0, 200));
+    await page.locator('.page-grip').tap();
+    const under = page.locator('#pageUnder');
+    await expect(under).toBeVisible();
+    await expect(page).toHaveURL(/index\.html/);
+    expect(await under.evaluate(element => element.scrollHeight - element.clientHeight)).toBeLessThanOrEqual(0);
+    await under.getByRole('button', { name: 'fold it back' }).tap();
+    await expect(under).toBeHidden();
+    expect(await page.evaluate(() => [scrollY, document.documentElement.scrollWidth - innerWidth])).toEqual([200, 0]);
+    await context.close();
   });
 });
