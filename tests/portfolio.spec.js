@@ -450,3 +450,71 @@ test.describe('Togmi deck and contact photo', () => {
   }
 });
 
+
+test.describe('Project menu on the home page', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('permissionsPrompted', 'false'));
+  });
+
+  test('opens on hover, links every project and closes again', async ({ page }) => {
+    await page.goto('/index.html');
+    const menu = page.locator('#projectMenu');
+    const trigger = page.locator('.nav-link', { hasText: 'projects' });
+    await expect(menu).toBeHidden();
+    expect(await menu.locator('video[src]').count()).toBe(0);
+
+    await trigger.hover();
+    await expect(menu).toBeVisible();
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    const links = await menu.locator('.project-menu-item').evaluateAll(items => items.map(item => item.getAttribute('href')));
+    expect(links).toHaveLength(8);
+    for (const link of links) expect((await page.request.get(`/${link}`)).ok()).toBe(true);
+    const media = await menu.locator('video').evaluateAll(videos => videos.flatMap(video => [video.src, video.poster]));
+    for (const url of media) expect((await page.request.head(url)).ok()).toBe(true);
+
+    await page.mouse.move(700, 600);
+    await expect(menu).toBeHidden();
+    await trigger.click();
+    await expect(page).toHaveURL(/projects\.html/);
+  });
+
+  test('works from the keyboard', async ({ page }) => {
+    await page.goto('/index.html');
+    const menu = page.locator('#projectMenu');
+    for (let i = 0; i < 4; i++) await page.keyboard.press('Tab');
+    await expect(menu).toBeVisible();
+    await page.keyboard.press('Tab');
+    await expect(menu.locator('.project-menu-item').first()).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(menu).toBeHidden();
+    await expect(page.locator('.nav-link', { hasText: 'projects' })).toBeFocused();
+  });
+
+  test('opens on the first tap and follows the link on the second', async ({ browser }) => {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+    const page = await context.newPage();
+    await page.addInitScript(() => localStorage.setItem('permissionsPrompted', 'false'));
+    await page.goto('/index.html');
+    const menu = page.locator('#projectMenu');
+    const trigger = page.locator('.nav-link', { hasText: 'projects' });
+    await trigger.tap();
+    await expect(menu).toBeVisible();
+    await expect(menu.locator('.project-menu-all')).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    await page.touchscreen.tap(200, 700);
+    await expect(menu).toBeHidden();
+    await trigger.tap();
+    await trigger.tap();
+    await expect(page).toHaveURL(/projects\.html/);
+    await context.close();
+  });
+
+  test('keeps the clips still for reduced motion', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/index.html');
+    await page.locator('.nav-link', { hasText: 'projects' }).hover();
+    const item = page.locator('.project-menu-item').first();
+    await item.hover();
+    expect(await item.locator('video').evaluate(video => video.paused)).toBe(true);
+  });
+});

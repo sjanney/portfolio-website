@@ -23,6 +23,7 @@
     <title>Shane Janney Portfolio</title>
     <link rel="stylesheet" href="assets/css/styles.css?v=9">
     <link rel="stylesheet" href="assets/css/home.css?v=5">
+    <link rel="stylesheet" href="assets/css/project-menu.css?v=1">
 </head>
 <body class="bio-page">
 
@@ -30,8 +31,54 @@
         <a href="index.html" class="nav-link" aria-current="page">home</a>
         <a href="work.html" class="nav-link" data-index="2">creative work</a>
         <a href="contact.html" class="nav-link" data-index="3">contact</a>
-        <a href="projects.html" class="nav-link" data-index="4">projects</a>
+        <a href="projects.html" class="nav-link" data-index="4" aria-controls="projectMenu">projects</a>
     </nav>
+
+    <div class="project-menu" id="projectMenu">
+        <div class="project-menu-row">
+            <a href="stem.html" class="project-menu-item">
+                <video data-src="assets/videos/menu/stem.mp4" data-poster="assets/images/web/menu/stem.jpg" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+                <span>stem</span>
+                <small>A visual design research tool for creatives.</small>
+            </a>
+            <a href="anvil.html" class="project-menu-item">
+                <video data-src="assets/videos/menu/anvil.mp4" data-poster="assets/images/web/menu/anvil.jpg" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+                <span>Anvil</span>
+                <small>An open source app for training models with coding agents.</small>
+            </a>
+            <a href="medidog.html" class="project-menu-item">
+                <video data-src="assets/videos/menu/medidog.mp4" data-poster="assets/images/web/menu/medidog.jpg" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+                <span>medidog</span>
+                <small>Teaching a robot dog to carry medical supplies through a flood.</small>
+            </a>
+            <a href="driftfix.html" class="project-menu-item">
+                <video data-src="assets/videos/menu/driftfix.mp4" data-poster="assets/images/web/menu/driftfix.jpg" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+                <span>Driftfix</span>
+                <small>Every breaking API change, delivered as a tested pull request.</small>
+            </a>
+            <a href="togmi.html" class="project-menu-item">
+                <video data-src="assets/videos/menu/togmi.mp4" data-poster="assets/images/web/menu/togmi.jpg" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+                <span>Togmi</span>
+                <small>A whiteboard with everyone on it.</small>
+            </a>
+            <a href="basket.html" class="project-menu-item">
+                <video data-src="assets/videos/menu/basket.mp4" data-poster="assets/images/web/menu/basket.jpg" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+                <span>Basket</span>
+                <small>A notes app that keeps the shopping list for you.</small>
+            </a>
+            <a href="prism.html" class="project-menu-item">
+                <video data-src="assets/videos/menu/prism.mp4" data-poster="assets/images/web/menu/prism.jpg" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+                <span>prism</span>
+                <small>Search driving data by describing what you want.</small>
+            </a>
+            <a href="mario.html" class="project-menu-item">
+                <video data-src="assets/videos/menu/mario.mp4" data-poster="assets/images/web/menu/mario.jpg" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+                <span>mario rl</span>
+                <small>How the reward shapes what an RL agent learns to see.</small>
+            </a>
+        </div>
+        <a href="projects.html" class="project-menu-all">all projects</a>
+    </div>
 
     <div class="meta-info" id="metaInfo">
         <div class="meta-time" id="metaTime">--:-- --</div>
@@ -168,5 +215,6 @@
     </main>
 
     <script src="assets/js/script.js?v=4" defer></script>
+    <script src="assets/js/project-menu.js?v=1" defer></script>
 </body>
 </html>

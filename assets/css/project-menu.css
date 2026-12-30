@@ -1,0 +1,131 @@
+/* The strip of project clips that opens from "projects" in the home page nav */
+.project-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 18; /* under the nav (20) and its header band (19) */
+    padding: calc(env(safe-area-inset-top, 0px) + 7rem) var(--page-padding) 1.5rem;
+    background: var(--bg, #FDFBF7);
+    border-bottom: 1px solid rgba(26, 26, 26, 0.1);
+    transform: translateY(-100%);
+    visibility: hidden;
+    transition: transform 0.45s var(--transition-smooth), visibility 0s 0.45s;
+}
+
+.project-menu.is-open {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.45s var(--transition-smooth);
+}
+
+.project-menu-row {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.project-menu-item {
+    flex: 1 1 0;
+    min-width: 0;
+    color: var(--text-primary);
+    font-size: 0.875rem;
+    text-decoration: none;
+    transition: flex-grow 0.45s var(--transition-smooth);
+}
+
+.project-menu-item video {
+    display: block;
+    width: 100%;
+    height: 9.5rem;
+    object-fit: cover;
+    border-radius: 6px;
+    background: #eeece7;
+}
+
+.project-menu-item span,
+.project-menu-item small {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.project-menu-item span {
+    margin-top: 0.5rem;
+}
+
+.project-menu-item small {
+    height: 1.2rem;
+    color: #666;
+    font-size: 0.75rem;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.project-menu-item:focus-visible {
+    outline: 2px solid var(--text-primary);
+    outline-offset: 4px;
+}
+
+.project-menu-all {
+    display: none;
+}
+
+@media (min-width: 769px) {
+    .project-menu-item:hover,
+    .project-menu-item:focus-visible {
+        flex-grow: 2.6;
+    }
+
+    .project-menu-item:hover small,
+    .project-menu-item:focus-visible small {
+        opacity: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .project-menu {
+        padding: calc(env(safe-area-inset-top, 0px) + 5.25rem) 0 0.5rem;
+    }
+
+    .project-menu-row {
+        overflow-x: auto;
+        padding: 0 1rem;
+        scroll-padding: 1rem;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+    }
+
+    .project-menu-row::-webkit-scrollbar {
+        display: none;
+    }
+
+    .project-menu-item {
+        flex: 0 0 68%;
+        scroll-snap-align: start;
+    }
+
+    .project-menu-item small {
+        opacity: 1;
+    }
+}
+
+/* Touch screens open the strip on the first tap, so the page itself needs a link */
+@media (max-width: 768px), (hover: none) {
+    .project-menu-all {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.75rem;
+        margin-left: 1rem;
+        color: var(--text-primary);
+        font-size: 0.875rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-menu,
+    .project-menu.is-open,
+    .project-menu-item {
+        transition: none;
+    }
+}
