@@ -18,8 +18,23 @@ test.describe('Portfolio Website Tests', () => {
     await expect(page.locator('.bio-image')).toBeVisible();
   });
 
+  test('shows the city without asking the visitor for anything', async ({ page }) => {
+    await page.route('https://api.bigdatacloud.net/**', route => route.fulfill({ json: { city: 'New York', principalSubdivisionCode: 'US-NY' } }));
+    await page.addInitScript(() => {
+      window.locationRequests = 0;
+      navigator.geolocation.getCurrentPosition = () => { window.locationRequests += 1; };
+    });
+    await page.clock.install();
+    for (const path of ['/index.html', '/projects.html']) {
+      await page.goto(path);
+      await expect(page.locator('#metaLocation')).toHaveText('New York, NY');
+      await page.clock.runFor(5000);
+      await expect(page.locator('.permission-popup')).toHaveCount(0);
+      expect(await page.evaluate(() => window.locationRequests)).toBe(0);
+    }
+  });
+
   test('Home bio scrolls on phones with readable type and nothing cut off', async ({ page }) => {
-    await page.addInitScript(() => localStorage.setItem('permissionsPrompted', 'false'));
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/');
     const layout = await page.evaluate(() => ({
@@ -39,7 +54,6 @@ test.describe('Portfolio Website Tests', () => {
 
   for (const viewport of [{ width: 1280, height: 720 }, { width: 1440, height: 900 }]) {
     test(`Home bio fits one ${viewport.width}x${viewport.height} screen on the beige background`, async ({ page }) => {
-      await page.addInitScript(() => localStorage.setItem('permissionsPrompted', 'false'));
       await page.setViewportSize(viewport);
       await page.goto('/');
 
@@ -452,10 +466,6 @@ test.describe('Togmi deck and contact photo', () => {
 
 
 test.describe('Project menu on the home page', () => {
-  test.beforeEach(async ({ page }) => {
-    await page.addInitScript(() => localStorage.setItem('permissionsPrompted', 'false'));
-  });
-
   test('opens on hover, links every project and closes again', async ({ page }) => {
     await page.goto('/index.html');
     const menu = page.locator('#projectMenu');
@@ -493,7 +503,6 @@ test.describe('Project menu on the home page', () => {
   test('opens on the first tap and follows the link on the second', async ({ browser }) => {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
     const page = await context.newPage();
-    await page.addInitScript(() => localStorage.setItem('permissionsPrompted', 'false'));
     await page.goto('/index.html');
     const menu = page.locator('#projectMenu');
     const trigger = page.locator('.nav-link', { hasText: 'projects' });
@@ -520,10 +529,6 @@ test.describe('Project menu on the home page', () => {
 });
 
 test.describe('Peeling the home page back', () => {
-  test.beforeEach(async ({ page }) => {
-    await page.addInitScript(() => localStorage.setItem('permissionsPrompted', 'false'));
-  });
-
   const pullCorner = async (page, x, y) => {
     const { width, height } = page.viewportSize();
     await page.mouse.move(width - 30, height - 30);
@@ -584,7 +589,6 @@ test.describe('Peeling the home page back', () => {
   test('opens on a tap, also after scrolling a phone', async ({ browser }) => {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
     const page = await context.newPage();
-    await page.addInitScript(() => localStorage.setItem('permissionsPrompted', 'false'));
     await page.goto('/index.html');
     await page.evaluate(() => scrollTo(0, 200));
     await page.locator('.page-grip').tap();

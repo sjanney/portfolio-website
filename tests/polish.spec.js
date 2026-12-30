@@ -30,10 +30,6 @@ async function waitForPolish(page) {
 }
 
 test.describe('Site polish', () => {
-  test.beforeEach(async ({ page }) => {
-    await page.addInitScript(() => localStorage.setItem('permissionsPrompted', 'false'));
-  });
-
   test('rendered site pages and titles contain no emoji, decorative arrows, or dash punctuation', async ({ page }) => {
     for (const path of sitePages) {
       await page.goto(path);
