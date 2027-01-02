@@ -8,6 +8,8 @@ const sitePages = [
   '/contact.html',
   '/projects.html',
   '/stem.html',
+  '/pullstart.html',
+  '/pocketbox.html',
   '/anvil.html',
   '/medidog.html',
   '/driftfix.html',

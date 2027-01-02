@@ -305,7 +305,7 @@ test.describe('Portfolio Website Tests', () => {
       await page.goto('/projects.html');
 
       await expect(page.locator('.nav-link[aria-current="page"]')).toHaveText('projects');
-      await expect(page.locator('.project')).toHaveCount(8);
+      await expect(page.locator('.project')).toHaveCount(10);
       const stem = page.locator('.project').first();
       await expect(stem.locator('.project-name img')).toHaveAttribute('alt', 'stem');
       await expect(stem.locator('.project-line')).toHaveText('A visual design research tool for creatives.');
@@ -356,16 +356,18 @@ test.describe('Portfolio Website Tests', () => {
     page.on('pageerror', e => errors.push(e.message));
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/projects.html');
-    await expect(page.locator('.project')).toHaveCount(8);
+    await expect(page.locator('.project')).toHaveCount(10);
     const hrefs = await page.locator('.project-link').evaluateAll(els => els.map(e => e.getAttribute('href')));
     // Projects with a real logo show it on the card; the others show their name
-    await expect(page.locator('.project-logo')).toHaveCount(5);
+    await expect(page.locator('.project-logo')).toHaveCount(7);
     await expect(page.locator('#togmi .project-media img')).toHaveAttribute('src', /togmi-mascots/);
     await expect(page.locator('#togmi .project-media video')).toHaveCount(0);
     await expect(page.locator('#prism .project-name')).toHaveText('prism');
     await expect(page.locator('#anvil .project-repo')).toHaveAttribute('href', 'https://github.com/sjanney/Anvil');
-    expect(hrefs).toEqual(['stem.html', 'anvil.html', 'medidog.html', 'driftfix.html', 'togmi.html', 'basket.html', 'prism.html', 'mario.html']);
+    expect(hrefs).toEqual(['stem.html', 'pullstart.html', 'pocketbox.html', 'anvil.html', 'medidog.html', 'driftfix.html', 'togmi.html', 'basket.html', 'prism.html', 'mario.html']);
     const pages = [
+      { slug: 'pullstart', logo: 'Pullstart', link: 'https://pullstart.vercel.app/research/', site: 'https://pullstart.vercel.app', clips: 2 },
+      { slug: 'pocketbox', logo: 'Pocketbox', link: 'https://pullstart.vercel.app/waitlist/', site: 'https://pullstart.vercel.app/pocketbox/' },
       { slug: 'anvil', logo: 'Anvil', link: 'https://github.com/sjanney/Anvil', site: 'https://anvil-ide.vercel.app', clips: 8 },
       { slug: 'medidog', text: 'medidog', link: null, clips: 10 },
       { slug: 'driftfix', logo: 'Driftfix', link: 'https://driftfix-app.vercel.app/demo' },
@@ -477,7 +479,7 @@ test.describe('Project menu on the home page', () => {
     await expect(menu).toBeVisible();
     await expect(trigger).toHaveAttribute('aria-expanded', 'true');
     const links = await menu.locator('.project-menu-item').evaluateAll(items => items.map(item => item.getAttribute('href')));
-    expect(links).toHaveLength(8);
+    expect(links).toHaveLength(10);
     for (const link of links) expect((await page.request.get(`/${link}`)).ok()).toBe(true);
     const media = await menu.locator('video').evaluateAll(videos => videos.flatMap(video => [video.src, video.poster]));
     for (const url of media) expect((await page.request.head(url)).ok()).toBe(true);
@@ -549,7 +551,7 @@ test.describe('Peeling the home page back', () => {
     await expect(page.locator('.page-grip')).toHaveAttribute('aria-expanded', 'true');
     const links = await under.locator('.page-under-item').evaluateAll(items => items.map(item => item.getAttribute('href')));
     expect(links).toEqual(await page.locator('.project-menu-item').evaluateAll(items => items.map(item => item.getAttribute('href'))));
-    expect(links).toHaveLength(8);
+    expect(links).toHaveLength(10);
 
     await under.getByRole('button', { name: 'fold it back' }).click();
     await expect(under).toBeHidden();
