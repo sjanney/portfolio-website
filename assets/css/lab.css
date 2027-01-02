@@ -1,8 +1,8 @@
 /* ========================================
-   RESEARCH (pullstart.html)
-   Two studies on top of the longer case study layout: a question with its three
-   numbers, then a chart for each finding. Blue is what held up, orange is what
-   was repeated, unknown or lucky, and grey is the baseline.
+   PULLSTART (pullstart.html)
+   The lab in three parts on top of the longer case study layout: its mission,
+   its research and its products. In the charts, blue is what held up, orange is
+   what was unknown or lucky, and grey is the rest.
    ======================================== */
 /* The cover's captions sit at its left edge, so a narrow window crops the right */
 .case-hero-media video {
@@ -27,20 +27,21 @@
     }
 }
 
-.lab-study {
-    padding-top: clamp(3rem, 9vh, 6rem);
-}
-
-.lab-study + .lab-study {
-    margin-top: clamp(4rem, 12vh, 8rem);
+/* ---------- The three parts ---------- */
+.lab-part {
+    padding: clamp(4rem, 11vh, 7.5rem) var(--page-padding) 0;
 }
 
 .lab-head {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: end;
-    gap: 2.5rem clamp(1.5rem, 3vw, 3rem);
-    padding: 0 var(--page-padding) clamp(2.5rem, 7vh, 4.5rem);
+    gap: 1.25rem clamp(1.5rem, 3vw, 3rem);
+    padding-bottom: clamp(2.25rem, 6vh, 3.75rem);
+}
+
+.lab-head .case-body {
+    margin: 0;
 }
 
 .lab-kicker {
@@ -49,35 +50,91 @@
     font-size: 0.82rem;
 }
 
-.lab-head .case-lede {
-    max-width: 32rem;
+.lab-title {
+    font-size: clamp(1.9rem, 4vw, 3.75rem);
     font-weight: 400;
-    font-size: clamp(1.6rem, 3vw, 2.9rem);
-    line-height: 1.12;
-    letter-spacing: -0.025em;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
     text-wrap: balance;
 }
 
-.lab-numbers div {
+.lab-steps {
     display: grid;
-    grid-template-columns: minmax(7.5rem, 2fr) 3fr;
-    align-items: baseline;
-    gap: 1rem;
-    padding: 0.9rem 0;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1.25rem, 2vw, 2rem);
+    counter-reset: step;
+    list-style: none;
+}
+
+.lab-steps li {
+    padding-top: 1rem;
     border-top: 1px solid var(--post-line);
-}
-
-.lab-numbers dt {
-    font-size: clamp(1.5rem, 2.4vw, 2.3rem);
-    line-height: 1.1;
-    letter-spacing: -0.03em;
-    white-space: nowrap;
-}
-
-.lab-numbers dd {
     color: var(--text-secondary);
-    font-size: 0.9rem;
-    line-height: 1.4;
+    font-size: 0.92rem;
+    line-height: 1.45;
+    counter-increment: step;
+}
+
+.lab-steps li::before {
+    content: counter(step);
+    color: var(--post-muted);
+    font-size: 0.82rem;
+}
+
+.lab-steps b {
+    display: block;
+    margin: 1.5rem 0 0.3rem;
+    color: var(--text-primary);
+    font-size: 1.1rem;
+    font-weight: 400;
+}
+
+/* A picture with its story beside it */
+.lab-row {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 5rem);
+}
+
+.lab-row + .lab-row {
+    margin-top: clamp(3.5rem, 9vh, 6rem);
+}
+
+.lab-row figcaption {
+    margin: 0;
+}
+
+.lab-row .case-feature-media {
+    display: block;
+    aspect-ratio: 1600 / 840;
+}
+
+.lab-question {
+    margin-bottom: 0.9rem;
+    font-size: clamp(1.35rem, 2vw, 2rem);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+
+.lab-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.5rem;
+    margin-top: 1.25rem;
+    font-size: 0.88rem;
+}
+
+.lab-links a {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: rgba(26, 26, 26, 0.35);
+    text-underline-offset: 3px;
+}
+
+.lab-links a:hover {
+    text-decoration-color: currentColor;
 }
 
 /* ---------- Charts ---------- */
@@ -89,7 +146,6 @@
 .lab-chart [data-s='a'] { --c: var(--post-a); }
 .lab-chart [data-s='b'] { --c: var(--post-b); }
 .lab-chart [data-s='n'] { --c: var(--post-n); }
-.lab-chart [data-s='ok'] { --c: #b3cdee; }
 
 .lab-chart .post-legend [data-s='o']::before {
     border: 1.5px solid #8d8a84;
@@ -121,24 +177,17 @@
     font-size: inherit;
 }
 
-.lab-dots,
-.lab-squares {
+.lab-dots {
     display: grid;
     grid-template-columns: repeat(40, minmax(0, 1fr));
 }
 
-.lab-squares {
-    grid-template-columns: repeat(25, minmax(0, 1fr));
-}
-
-.lab-dots i,
-.lab-squares i {
+.lab-dots i {
     --c: var(--post-a);
     padding: 1px;
 }
 
-.lab-dots i::before,
-.lab-squares i::before {
+.lab-dots i::before {
     content: '';
     display: block;
     aspect-ratio: 1;
@@ -146,182 +195,8 @@
     background: var(--c);
 }
 
-.lab-squares i::before {
-    aspect-ratio: 5 / 4;
-    border-radius: 2px;
-}
-
-.lab-squares i:not([data-s]) {
-    --c: #b3cdee;
-}
-
-.lab-dots i:hover::before,
-.lab-squares i:hover::before {
+.lab-dots i:hover::before {
     box-shadow: 0 0 0 2px var(--post-surface), 0 0 0 3.5px var(--c);
-}
-
-/* A plot that stretches to its card, with its labels in ordinary text */
-.lab-plot {
-    position: relative;
-    flex: 1;
-    min-height: 11rem;
-    margin: 0.6rem 0.75rem 1.6rem 2.75rem;
-}
-
-.lab-plot svg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-}
-
-.lab-plot .grid {
-    stroke: var(--post-line);
-}
-
-.lab-plot rect {
-    fill: var(--c, var(--post-n));
-}
-
-.lab-plot .hit {
-    fill: transparent;
-}
-
-.lab-plot .hit:hover {
-    fill: rgba(26, 26, 26, 0.07);
-}
-
-.lab-path {
-    fill: none;
-    stroke: var(--c);
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    vector-effect: non-scaling-stroke;
-}
-
-.lab-band {
-    fill: var(--c);
-    opacity: 0.28;
-}
-
-.lab-y,
-.lab-x,
-.lab-say,
-.lab-mark {
-    position: absolute;
-    color: var(--post-muted);
-    font-size: 0.78rem;
-    line-height: 1;
-    white-space: nowrap;
-    pointer-events: none;
-}
-
-.lab-y {
-    right: calc(100% + 0.6rem);
-    transform: translateY(-50%);
-}
-
-.lab-x {
-    top: calc(100% + 0.6rem);
-    transform: translateX(-50%);
-}
-
-.lab-x.is-first {
-    transform: none;
-}
-
-.lab-x.is-last {
-    transform: translateX(-100%);
-}
-
-.lab-say {
-    color: var(--text-primary);
-}
-
-.lab-mark {
-    top: 0;
-    bottom: 0;
-    padding: 0.15rem 0 0 0.45rem;
-    border-left: 1.5px dashed var(--post-muted);
-    color: var(--text-primary);
-}
-
-.lab-dot {
-    position: absolute;
-    width: 10px;
-    height: 10px;
-    margin: -5px 0 0 -5px;
-    border-radius: 50%;
-    background: var(--c);
-    box-shadow: 0 0 0 2px var(--post-surface);
-    pointer-events: none;
-}
-
-/* Three stops around one email */
-.lab-gap {
-    display: grid;
-    gap: 1.1rem;
-}
-
-.lab-stop {
-    display: grid;
-    grid-template-columns: 8rem minmax(0, 1fr) 4.5rem;
-    align-items: center;
-    gap: 1rem;
-    font-size: 0.88rem;
-}
-
-.lab-stop small {
-    color: var(--post-muted);
-    font-size: 0.8rem;
-}
-
-.lab-line {
-    position: relative;
-    height: 2.2rem;
-    background:
-        linear-gradient(var(--post-muted), var(--post-muted)) 34% 0 / 1.5px 100% no-repeat,
-        linear-gradient(var(--post-muted), var(--post-muted)) 68% 0 / 1.5px 100% no-repeat,
-        linear-gradient(var(--post-line), var(--post-line)) center / 100% 1px no-repeat;
-}
-
-.lab-line i {
-    position: absolute;
-    top: 50%;
-    left: 0;
-    height: 4px;
-    margin-top: -2px;
-    background: rgba(26, 26, 26, 0.3);
-}
-
-.lab-line b {
-    position: absolute;
-    top: 50%;
-    width: 14px;
-    height: 14px;
-    margin: -7px 0 0 -7px;
-    border-radius: 50%;
-    background: var(--c);
-    box-shadow: 0 0 0 2px var(--post-surface);
-}
-
-.lab-events {
-    position: relative;
-    height: 1.1rem;
-    margin: 0 5.5rem 0 9rem;
-    color: var(--post-muted);
-    font-size: 0.78rem;
-}
-
-.lab-events span {
-    position: absolute;
-    bottom: 0;
-    transform: translateX(-50%);
-    line-height: 1.2;
-    text-align: center;
-    white-space: nowrap;
 }
 
 /* A hundred scores */
@@ -409,49 +284,6 @@
     line-height: 1.4;
 }
 
-/* Eight changes, run again */
-.lab-audit {
-    gap: 0;
-}
-
-.lab-audit .post-row {
-    grid-template-columns: 11.5rem minmax(0, 1fr) 4.6rem;
-    font-size: 0.82rem;
-}
-
-.lab-audit .post-row > span {
-    display: flex;
-    justify-content: space-between;
-    gap: 0.5rem;
-}
-
-.lab-audit .post-track {
-    height: 1.85rem;
-    margin-right: 0;
-    background: linear-gradient(var(--post-muted), var(--post-muted)) calc(var(--zero) * 1%) 0 / 1.5px 100% no-repeat;
-}
-
-.lab-axis > div {
-    position: relative;
-    height: 1.2rem;
-    color: var(--post-muted);
-    font-size: 0.78rem;
-}
-
-.lab-axis > div span {
-    position: absolute;
-    bottom: 0;
-    transform: translateX(-50%);
-}
-
-.lab-axis > div span:last-child {
-    transform: translateX(-100%);
-}
-
-.lab-audit .lab-axis:hover {
-    background: none;
-}
-
 /* ---------- Motion: each chart draws itself once, when it's reached ---------- */
 .lab-chart [style*='--i'] {
     transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), fill 0.3s ease, stroke 0.3s ease;
@@ -460,18 +292,8 @@
     transform-origin: center;
 }
 
-.lab-chart .lab-grow {
-    transform-origin: bottom;
-}
-
 .lab-chart.is-drawn [style*='--i'] {
     transition-delay: 0s;
-}
-
-.lab-chart .lab-path,
-.lab-chart .lab-band {
-    clip-path: inset(-10% 0 -10% 0);
-    transition: clip-path 1.1s cubic-bezier(0.3, 0.6, 0.2, 1);
 }
 
 .lab-chart.is-waiting [style*='--i'] {
@@ -479,45 +301,28 @@
     transform: scale(0.2);
 }
 
-.lab-chart.is-waiting .lab-grow {
-    opacity: 1;
-    transform: scaleY(0);
-}
+@media (max-width: 1000px) {
+    .lab-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+    }
 
-.lab-chart.is-waiting .lab-path,
-.lab-chart.is-waiting .lab-band {
-    clip-path: inset(-10% 100% -10% 0);
+    .lab-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .lab-steps b {
+        margin-top: 0.6rem;
+    }
 }
 
 @media (max-width: 768px) {
     .lab-head {
         grid-template-columns: minmax(0, 1fr);
-        gap: 2rem;
-    }
-
-    .lab-numbers div {
-        grid-template-columns: 6.5rem minmax(0, 1fr);
     }
 
     .lab-dots {
         grid-template-columns: repeat(32, minmax(0, 1fr));
-    }
-
-    .lab-stop {
-        grid-template-columns: 4.6rem minmax(0, 1fr) 3.9rem;
-        gap: 0.6rem;
-        font-size: 0.8rem;
-        line-height: 1.25;
-    }
-
-    .lab-events {
-        height: 2rem;
-        margin: 0 4.5rem 0 5.2rem;
-    }
-
-    .lab-events span {
-        width: 4.2rem;
-        white-space: normal;
     }
 
     .lab-try {
@@ -525,20 +330,5 @@
         align-items: flex-start;
         gap: 0.7rem;
         min-height: 6.4rem;
-    }
-
-    .lab-audit .post-row {
-        grid-template-columns: 6rem minmax(0, 1fr) 4.2rem;
-        padding: 0.15rem 0;
-        line-height: 1.25;
-    }
-
-    .lab-audit .post-row > span {
-        display: block;
-    }
-
-    .lab-audit .post-row > span small {
-        display: block;
-        text-align: left;
     }
 }

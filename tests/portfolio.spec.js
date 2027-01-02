@@ -366,7 +366,7 @@ test.describe('Portfolio Website Tests', () => {
     await expect(page.locator('#anvil .project-repo')).toHaveAttribute('href', 'https://github.com/sjanney/Anvil');
     expect(hrefs).toEqual(['stem.html', 'pullstart.html', 'pocketbox.html', 'anvil.html', 'medidog.html', 'driftfix.html', 'togmi.html', 'basket.html', 'prism.html', 'mario.html']);
     const pages = [
-      { slug: 'pullstart', logo: 'Pullstart', link: 'https://pullstart.vercel.app/research/', site: 'https://pullstart.vercel.app', clips: 8 },
+      { slug: 'pullstart', logo: 'Pullstart', link: 'https://pullstart.vercel.app/research/', site: 'https://pullstart.vercel.app', clips: 3 },
       { slug: 'pocketbox', logo: 'Pocketbox', link: 'https://pullstart.vercel.app/waitlist/', site: 'https://pullstart.vercel.app/pocketbox/' },
       { slug: 'anvil', logo: 'Anvil', link: 'https://github.com/sjanney/Anvil', site: 'https://anvil-ide.vercel.app', clips: 8 },
       { slug: 'medidog', text: 'medidog', link: null, clips: 10 },
@@ -418,12 +418,13 @@ test.describe('Portfolio Website Tests', () => {
     }
   });
 
-  test('pullstart research charts show their values and can be sampled', async ({ page }) => {
+  test('pullstart page covers the mission, research and products, with working charts', async ({ page }) => {
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/pullstart.html');
-    await expect(page.locator('.lab-study')).toHaveCount(2);
+    await expect(page.locator('.lab-kicker')).toHaveText(['our mission', 'our research', 'our products']);
+    await expect(page.locator('#products a[href="pocketbox.html"]')).toHaveCount(2);
     // The small logo waits while the cover shows the big one
     const coverAt = time => page.locator('.case-hero video').evaluate((video, t) => {
       Object.defineProperty(video, 'currentTime', { configurable: true, get: () => t });
@@ -436,12 +437,12 @@ test.describe('Portfolio Website Tests', () => {
     await expect(page.locator('.lab-dots i')).toHaveCount(316);
     await expect(page.locator('.lab-swarm circle')).toHaveCount(100);
 
-    const chart = page.locator('.lab-chart', { has: page.locator('.lab-plot') }).first();
+    const chart = page.locator('.lab-chart', { has: page.locator('.lab-dots') });
     await chart.scrollIntoViewIfNeeded();
     await expect(chart).not.toHaveClass(/is-waiting/);
     await expect(chart.locator('.post-tip')).toBeHidden();
-    await chart.locator('.hit').nth(49).hover();
-    await expect(chart.locator('.post-tip')).toHaveText('Stop 50 of 100. 4 of 4 requests repeated.');
+    await chart.locator('.lab-dots i').nth(49).hover();
+    await expect(chart.locator('.post-tip')).toHaveText('Stop 50 of 100. The job still ended right.');
 
     await page.locator('.lab-try button').click();
     await expect(page.locator('.lab-swarm .is-base')).toHaveCount(1);

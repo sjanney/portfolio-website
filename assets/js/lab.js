@@ -1,5 +1,5 @@
 /**
- * Research charts: pointing at a run or a place on a line shows its values,
+ * Research charts: pointing at a run shows what happened to it,
  * each chart draws itself once when it's reached, and the 100 scores can be
  * sampled. The small logo also waits while the cover shows the big one. The charts are in the page already, so nothing here is needed to
  * read them.
