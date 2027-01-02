@@ -424,6 +424,15 @@ test.describe('Portfolio Website Tests', () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/pullstart.html');
     await expect(page.locator('.lab-study')).toHaveCount(2);
+    // The small logo waits while the cover shows the big one
+    const coverAt = time => page.locator('.case-hero video').evaluate((video, t) => {
+      Object.defineProperty(video, 'currentTime', { configurable: true, get: () => t });
+      video.dispatchEvent(new Event('timeupdate'));
+    }, time);
+    await coverAt(0.5);
+    await expect(page.locator('.case-title')).toHaveCSS('opacity', '0');
+    await coverAt(6);
+    await expect(page.locator('.case-title')).toHaveCSS('opacity', '1');
     await expect(page.locator('.lab-dots i')).toHaveCount(316);
     await expect(page.locator('.lab-swarm circle')).toHaveCount(100);
 

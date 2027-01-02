@@ -1,11 +1,18 @@
 /**
  * Research charts: pointing at a run or a place on a line shows its values,
  * each chart draws itself once when it's reached, and the 100 scores can be
- * sampled. The charts are in the page already, so nothing here is needed to
+ * sampled. The small logo also waits while the cover shows the big one. The charts are in the page already, so nothing here is needed to
  * read them.
  */
 (function () {
     'use strict';
+
+    // The cover opens and closes on the logo: seconds into pullstart-teaser.mp4
+    const cover = document.querySelector('.case-hero video');
+    const title = document.querySelector('.case-title');
+    const follow = () => title.classList.toggle('is-on-cover', cover.currentTime < 1.5 || cover.currentTime > 17.3);
+    cover.addEventListener('timeupdate', follow);
+    follow();
 
     const charts = document.querySelectorAll('.lab-chart');
 

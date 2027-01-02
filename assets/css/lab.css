@@ -9,6 +9,24 @@
     object-position: left center;
 }
 
+/* While the cover shows the big logo, the small one in the corner waits for it */
+@media (min-width: 769px) {
+    .case-title {
+        transition: opacity 0.6s ease;
+    }
+
+    .case-title.is-on-cover {
+        opacity: 0;
+    }
+}
+
+/* On an upright tablet the cover is only as tall as the video, so the logo fits */
+@media (min-width: 769px) and (max-aspect-ratio: 1/1) {
+    .case-hero {
+        height: 62vw;
+    }
+}
+
 .lab-study {
     padding-top: clamp(3rem, 9vh, 6rem);
 }
